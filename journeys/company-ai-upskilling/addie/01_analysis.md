@@ -1,56 +1,7 @@
 # 01 Analysis — My AI journey
 
-Status: draft (hypothesis for review). Revision: v7.
-Change from v6: added Learning Problem, Is Training the Right Fix?, Constraints and Goals; existing skills stated. Change in v6: needs phrased as "The audience needs to ..." and limited to what training can deliver; a Design Handoff section added in the format `addie-design` reads; open questions removed.
-
-## Learning Problem
-**Statement:** colleagues across role families either avoid AI assistants or use them without method: they cannot tell which tasks AI suits, trust output without checking it, and share data they should not. Value is lost and risk (unchecked output, data exposure) is unmanaged.
-
-| Gap | Now (observed or reported) | Needed on the job | Evidence |
-|---|---|---|---|
-| G1 Task judgment | Avoid AI, or use it on any task; cannot see where it helps or harms | Choose tasks deliberately, test them | Jagged-frontier field experiment; task-dependent gains (strong) |
-| G2 Checking output | Fluent output accepted; accuracy worry in service staff | Verify before use, calibrated trust | Microsoft/CMU survey; Capterra (strong to indicative) |
-| G3 Data decisions | Sensitive data pasted into unapproved tools; many do not know how to use AI safely | Correct share, redact or withhold calls | Shadow-AI and Salesforce surveys (indicative) |
-| G4 Prompting and refining | Short vague requests; clean-up work afterwards | Clear prompts, iteration, net-time awareness | Call-centre and writing studies (indicative) |
-| G5 Mental model and vocabulary | Little understanding of what AI is or how models differ | Working mental model and key terms | Sponsor requirement; frameworks (assumed) |
-| G6 Review of AI-assisted work | Leads lack a method and confidence | Review lens and coaching questions | Gallup, CMI (strong to indicative) |
-| G7 Role anxiety | Job worry, highest in admin and frontline roles | Understand what stays human and own accountability | BCG survey (indicative) |
-| G8 Adoption friction | Unclear use cases, no time, no approved tool or training | Time, tools and clear policy | Gallup, BCG (strong to indicative) |
-
-## Is Training the Right Fix?
-| Gap | Main cause | Verdict | Reasoning |
-|---|---|---|---|
-| G1 | Knowledge and skill | Training | A learnable method with practice; no tool change needed |
-| G2 | Skill and habit | Training | Verification routines are practised; calibration needs feedback |
-| G3 | Knowledge, habit, and environment (no approved tool or clear policy) | Training plus enabler | Training builds the decision skill; without an approved tool and a policy people will still use shortcuts |
-| G4 | Skill | Training | Short, learnable structure; practice on real tasks |
-| G5 | Knowledge | Training | Direct instruction with applied use |
-| G6 | Skill and role expectations | Training plus enabler | Training gives a review method; manager time and expectations sit outside it |
-| G7 | Confidence and organisational facts | Partly training | Training can inform and build agency; it cannot change job risk, so it will not promise it |
-| G8 | Environment, tools, policy, time | Not training | These are enablers owned by the organisation; training will not fix them |
-
-**Verdict:** training is the right fix for G1, G2, G4 and G5, and a necessary part for G3, G6 and G7. It will not fix G8. Enablers assumed (outside training, not designed for): an approved AI assistant, a company AI and data policy, and time to practise. Needs below cover only what training can deliver.
-
-## Constraints
-| Constraint | Detail | Effect on design |
-|---|---|---|
-| Time and format | Five sessions of 90 minutes (450 minutes), optional 10-minute break | Fewer topics practised well; no encyclopedic coverage |
-| Delivery | Live, trainer-led; up to about 100 attendees | Interactions must scale and be observable in aggregate |
-| Audience | Non-technical, mixed comfort, five role families | Role-based task bank; no assumed jargon |
-| Tools and data | Approved assistant and data rules not yet known | Practice on non-sensitive, learner-supplied tasks; keep tool-neutral |
-| Regulation | Regulated insurer with customer data | Data decisions and accountability weigh more |
-| Language | English only | Single language content |
-| Evidence | No role-specific studies for several roles | Needs poll before S1 to confirm role families and assumed needs |
-
-## Goals
-Business and performance goals (proposed, to confirm with the sponsor):
-1. Learners use an approved AI assistant on real tasks in their role after the training. Measure: share who report a committed task in use within weeks.
-2. Learners check AI output before use. Measure: planted-error detection rate; reported checking habit.
-3. Fewer risky data decisions. Measure: correct share, redact or withhold rate in scenarios; reported incidents if available.
-4. Calibrated confidence. Measure: confidence rating matched to accuracy at the end of each session.
-5. Net time saved on routine tasks. Measure: learners' estimates with and without AI.
-
-Learning objectives O1 to O7 below turn these into observable capabilities.
+Status: draft (hypothesis for review). Revision: v8.
+Change from v7: sections ordered from the clearest (audience) to the least clear (learning need); the right-fix check removed; constraints limited to what is given. Earlier: needs phrased as "The audience needs to ..." and limited to what training can deliver; a Design Handoff section added in the format `addie-design` reads; open questions removed.
 
 ## Target Audience & Context
 - **Who:** general, non-technical employees of an insurance organisation, in five role families (below). Exact roles to be confirmed.
@@ -72,6 +23,40 @@ The whole audience, by role. Role families are hypotheses to confirm; no role is
 
 **Shared across roles:** written and document-based daily work; wish to avoid errors reaching customers or files; uncertainty about when AI is worth using; worry about data and about roles.
 **Largest differences:** how consequential an error is, how much customer data is handled, whether the person reviews others' work.
+
+## Constraints
+Only what is given or fixed by the journey. No others specified.
+
+| Constraint | Detail | Effect on design |
+|---|---|---|
+| Time and format | Five sessions of 90 minutes (450 minutes), optional 10-minute break | Fewer topics practised well; no encyclopedic coverage |
+| Delivery | Live, trainer-led; up to about 100 attendees | Interactions must scale and be observable in aggregate |
+| Language | English only | Single-language content |
+
+## Goals
+Business and performance goals (proposed, to confirm with the sponsor):
+1. Learners use an approved AI assistant on real tasks in their role after the training. Measure: share who report a committed task in use within weeks.
+2. Learners check AI output before use. Measure: planted-error detection rate; reported checking habit.
+3. Fewer risky data decisions. Measure: correct share, redact or withhold rate in scenarios; reported incidents if available.
+4. Calibrated confidence. Measure: confidence rating matched to accuracy at the end of each session.
+5. Net time saved on routine tasks. Measure: learners' estimates with and without AI.
+
+Learning objectives O1 to O7 below turn these into observable capabilities.
+
+## Learning Problem & Gaps
+**Statement:** colleagues across role families either avoid AI assistants or use them without method: they cannot tell which tasks AI suits, trust output without checking it, and share data they should not. Value is lost and risk (unchecked output, data exposure) is unmanaged.
+
+| Gap | Now (observed or reported) | Needed on the job | Evidence |
+|---|---|---|---|
+| G1 Task judgment | Avoid AI, or use it on any task; cannot see where it helps or harms | Choose tasks deliberately, test them | Jagged-frontier field experiment; task-dependent gains (strong) |
+| G2 Checking output | Fluent output accepted; accuracy worry in service staff | Verify before use, calibrated trust | Microsoft/CMU survey; Capterra (strong to indicative) |
+| G3 Data decisions | Sensitive data pasted into unapproved tools; many do not know how to use AI safely | Correct share, redact or withhold calls | Shadow-AI and Salesforce surveys (indicative) |
+| G4 Prompting and refining | Short vague requests; clean-up work afterwards | Clear prompts, iteration, net-time awareness | Call-centre and writing studies (indicative) |
+| G5 Mental model and vocabulary | Little understanding of what AI is or how models differ | Working mental model and key terms | Sponsor requirement; frameworks (assumed) |
+| G6 Review of AI-assisted work | Leads lack a method and confidence | Review lens and coaching questions | Gallup, CMI (strong to indicative) |
+| G7 Role anxiety | Job worry, highest in admin and frontline roles | Understand what stays human and own accountability | BCG survey (indicative) |
+
+Assumed enablers (outside training, not designed for): an approved AI assistant, a company AI and data policy, and time to practise.
 
 ## Hypothesis Register
 Framing: a learning plan on **AI fluency and confidence** for **general, non-technical employees in five role families**. Hypotheses come from a literature scan (sources in the appendix); each is falsifiable, has a so-what, and has a test inside the journey. Confidence: strong, indicative, assumed.
