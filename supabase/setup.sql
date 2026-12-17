@@ -1,5 +1,4 @@
--- Bulb: paste this whole file into the Supabase SQL editor and press Run. Safe to run more than once.
--- It is 0001_core.sql followed by the pathway row from seed.sql.
+-- Bulb: step 1 of the Supabase setup. Safe to run more than once.
 
 -- Bulb training app: core schema, row-level security and the reveal function.
 -- Safe to run more than once. Runs on Supabase (auth.uid(), roles anon and authenticated, publication supabase_realtime exist there).
@@ -46,6 +45,7 @@ create table if not exists session_state (
   since timestamptz,
   spent jsonb not null default '{}',
   revealed text[] not null default '{}',
+  results jsonb not null default '{}',   -- group tallies the trainer publishes with a reveal
   updated_at timestamptz not null default now()
 );
 
@@ -84,7 +84,7 @@ create table if not exists scratchpads (
 create table if not exists content_private (
   pathway_slug text not null references pathways on delete cascade,
   node_id text not null,
-  kind text not null check (kind in ('trainer_html', 'primitive_key')),
+  kind text not null check (kind in ('trainer_html', 'primitive_key', 'primitive_trainer')),
   body jsonb not null,
   primary key (pathway_slug, node_id, kind)
 );
@@ -221,6 +221,3 @@ do $$ begin
     alter publication supabase_realtime add table session_state;
   end if;
 end $$;
-
--- Pathway row
-insert into pathways (slug, title) values ('company-ai-upskilling', 'My AI journey') on conflict do nothing;

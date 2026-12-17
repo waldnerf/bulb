@@ -38,3 +38,7 @@ Other chart sources (for example mermaid `xychart`) stop publication until a spe
 4. Validate against the schemas in `packages/content-schema` (run `npm run validate:content`) and fix errors before reporting.
 5. Record the published screen revs in `versions.jsonl` (`reason: "publish"`).
 6. Summarize: nodes published, nodes skipped and why, validation result, and the next step (rebuild and deploy the app).
+
+
+## Private output
+The converter writes trainer notes and answer keys to `apps/training/content-private/<slug>/` (git-ignored), never to the learner package: `<id>.trainer.html`, `<id>.key.json`, `<id>.trainer.json`. Pass `--emit-sql supabase/private_<slug>.sql` to get the same content as SQL for the `content_private` table (also git-ignored; it holds answer keys). `npm run validate:content` fails if an answer field or a trainer file appears in the learner package.

@@ -8,10 +8,14 @@ Reads  journeys/<slug>/ (journey.yaml, 02_blueprint.xlsx, modules/<S>/screens/*.
 Writes apps/training/content/pathways/<slug>/:
   manifest.json                 sessions, topics, node list (the navigation panel is built from this)
   nodes/<id>.html               attendee view (prose HTML, no scripts)
-  nodes/<id>.trainer.html       trainer notes and facilitation cue (never shown to attendees)
-  primitives/<id>.json          the interaction block (authored keys and feedback live here)
+  primitives/<id>.json          the public part of the interaction: prompt, items, options (no keys, no feedback)
   graphics/<id>.json            interactive graphic specs (rendered by the app, never SVG)
-Contract: docs/prd/training-app.md section 11, packages/content-schema.
+Writes apps/training/content-private/<slug>/ (git-ignored, never deployed with the learner bundle):
+  <id>.trainer.html             trainer notes and facilitation cue
+  <id>.key.json                 answer keys, per-item feedback and model answers (released to a learner after answering)
+  <id>.trainer.json             what the interaction senses and what the trainer does with it (trainer only)
+  --emit-sql FILE writes the same private content as SQL for the content_private table.
+Contract: docs/prd/training-app.md sections 5 and 12, packages/content-schema.
 Never edits the journey. Fails loudly, naming the screen and field.
 """
 import argparse, json, re, shutil, sys
@@ -179,6 +183,7 @@ CONTROL_PREFIXES = ("button:", "after submitting", "after comparing", "after che
                     "after reveal", "each statement has", "each item has", "items: (1)", "checks:",
                     "write the rewrite in the box")
 STRIPPED: list[tuple[str, str]] = []
+PRIVATE_ROWS: list[tuple[str, str, object]] = []
 
 
 def _norm(s: str) -> str:
@@ -218,7 +223,33 @@ def strip_controls(sid: str, av: str, prim: dict) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip()
 
 
-def publish_screen(sc: dict, out: Path) -> dict:
+TRAINER_ONLY = ("senses", "trainer_use", "feedback")   # never reaches a learner, even after answering
+PRIVATE_TOP = ("model_rewrite",)                        # released to a learner after answering or after the reveal
+PRIVATE_LISTS = {"items": ("key", "why", "consequence"), "options": ("consequence",), "statements": ("verdict", "why"),
+                 "omissions": ("key",), "checklist": ("why",)}
+
+
+def split_primitive(prim: dict) -> tuple[dict, dict, dict]:
+    """Public part (what a learner sees before answering), key part (released after answering) and trainer part (trainer only)."""
+    pub = json.loads(json.dumps(prim))
+    priv: dict = {}
+    trainer = {k: pub.pop(k) for k in TRAINER_ONLY if k in pub}
+    for k in PRIVATE_TOP:
+        if k in pub:
+            priv[k] = pub.pop(k)
+    for lst, fields in PRIVATE_LISTS.items():
+        for it in pub.get(lst) or []:
+            moved = {f: it.pop(f) for f in fields if f in it}
+            if moved:
+                priv.setdefault(lst, {})[str(it["id"])] = moved
+    if pub.get("type") == "compare_and_rank":
+        # the choices a learner picks from are public; which choice fits which item is not
+        keys = [str(v["key"]) for v in (priv.get("items") or {}).values() if "key" in v]
+        pub["choices"] = list(dict.fromkeys(keys))
+    return pub, priv, trainer
+
+
+def publish_screen(sc: dict, out: Path, priv_out: Path) -> dict:
     meta, sec, f = sc["meta"], sc["sec"], sc["file"]
     sid = str(meta["screen_id"])
     ity = str(meta.get("interaction_type", ""))
@@ -267,11 +298,17 @@ def publish_screen(sc: dict, out: Path) -> dict:
             raise PublishError(f"{sid}: unsafe markup in {label}")
     (out / "nodes").mkdir(parents=True, exist_ok=True)
     (out / "nodes" / f"{sid}.html").write_text(html + "\n", encoding="utf-8")
-    (out / "nodes" / f"{sid}.trainer.html").write_text(trainer + "\n", encoding="utf-8")
+    priv_out.mkdir(parents=True, exist_ok=True)
+    (priv_out / f"{sid}.trainer.html").write_text(trainer + "\n", encoding="utf-8")
+    PRIVATE_ROWS.append((sid, "trainer_html", trainer))
     if prim is not None:
         (out / "primitives").mkdir(exist_ok=True)
-        prim = {"screenId": sid, **prim}
-        (out / "primitives" / f"{sid}.json").write_text(json.dumps(prim, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        pub, key, tr = split_primitive({"screenId": sid, **prim})
+        (out / "primitives" / f"{sid}.json").write_text(json.dumps(pub, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        (priv_out / f"{sid}.key.json").write_text(json.dumps(key, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        (priv_out / f"{sid}.trainer.json").write_text(json.dumps(tr, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        PRIVATE_ROWS.append((sid, "primitive_key", key))
+        PRIVATE_ROWS.append((sid, "primitive_trainer", tr))
     for gid, spec in graphics.items():
         (out / "graphics").mkdir(exist_ok=True)
         (out / "graphics" / f"{gid}.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -288,11 +325,14 @@ def main():
     ap.add_argument("--session", action="append", help="session id to publish; repeat; default all")
     ap.add_argument("--include-unapproved", action="store_true")
     ap.add_argument("--out", default="./apps/training/content/pathways")
+    ap.add_argument("--private-out", default="./apps/training/content-private")
+    ap.add_argument("--emit-sql", help="also write the private content as SQL for the content_private table")
     a = ap.parse_args()
     J = Path(a.journey)
     jy = yaml.safe_load((J / "journey.yaml").read_text(encoding="utf-8"))
     slug = str(jy["slug"])
     out = Path(a.out) / slug
+    priv_out = Path(a.private_out) / slug
     ws = openpyxl.load_workbook(J / "addie" / "02_blueprint.xlsx")["Blueprint"]
     h = [c.value for c in ws[1]]
     topics = {}
@@ -303,6 +343,7 @@ def main():
     if out.exists():
         for sub in ("nodes", "primitives", "graphics"):
             shutil.rmtree(out / sub, ignore_errors=True)
+    shutil.rmtree(priv_out, ignore_errors=True)
     out.mkdir(parents=True, exist_ok=True)
     sessions, skipped, errors = [], [], []
     for s in jy["sessions"]:
@@ -316,7 +357,7 @@ def main():
                 st = str(sc["meta"].get("status", "draft"))
                 if st not in PUBLISHABLE and not a.include_unapproved:
                     skipped.append((p.stem, st)); continue
-                nodes.append(publish_screen(sc, out))
+                nodes.append(publish_screen(sc, out, priv_out))
             except PublishError as e:
                 errors.append(str(e))
         tids = []
@@ -345,6 +386,14 @@ def main():
           f"{len(list((out/'graphics').glob('*.json'))) if (out/'graphics').exists() else 0} graphics; skipped {len(skipped)}")
     for sid, st in skipped[:5]:
         print(f"  skipped {sid} ({st})")
+    if a.emit_sql:
+        def lit(v):
+            return "$bulb$" + json.dumps(v, ensure_ascii=False) + "$bulb$::jsonb"
+        lines = ["-- Generated by scripts/publish_journey.py. Contains trainer notes and answer keys: do not commit.", f"insert into pathways (slug, title) values ('{slug}', $bulb${jy.get('title', slug)}$bulb$) on conflict do nothing;"]
+        for nid, kind, body in PRIVATE_ROWS:
+            lines.append(f"insert into content_private (pathway_slug, node_id, kind, body) values ('{slug}', '{nid}', '{kind}', {lit(body)}) on conflict (pathway_slug, node_id, kind) do update set body = excluded.body;")
+        Path(a.emit_sql).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        print(f"  wrote {len(PRIVATE_ROWS)} private rows to {a.emit_sql}")
     if STRIPPED:
         print(f"  dropped {len(STRIPPED)} control lines the widget replaces (widget shows them):")
         for sid, ln in STRIPPED:

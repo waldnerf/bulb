@@ -77,20 +77,23 @@ One folder per pathway at `apps/training/content/pathways/<slug>/`. Built and va
 |---|---|---|
 | `manifest.json` | schemaVersion 2, sessions, topics (id, title, minutes), ordered nodes (id, nav_label, duration, topic, `interactive`, `hasPrimitive`, interaction type) | Both |
 | `nodes/<id>.html` | Attendee View, with `data-graphic` placeholders. No scripts, iframes, objects or SVG | Learner |
-| `nodes/<id>.trainer.html` | Script, trainer screen, engagement KPIs, deep dive, sources, facilitation cue | **Trainer only** |
-| `primitives/<id>.json` | Interaction config: prompt, items, feedback, keys, `senses`, `trainer_use` | Public part learner, keys trainer until reveal |
+| `primitives/<id>.json` | Public part of an interaction: prompt, items, options, choices. No keys, feedback, `senses` or `trainer_use` | Learner |
 | `graphics/<id>.json` | Graphic spec: `diagram`, `mock`, `figure_cards` | Learner |
 | `theme.json` | Design tokens | Both |
 
-Invalid packages fail the build with the screen id and field.
+Trainer notes and answer keys are not in this folder. The publisher writes them to `apps/training/content-private/<slug>/` (git-ignored): `<id>.trainer.html`, `<id>.key.json` (keys, per-item feedback, model answers) and `<id>.trainer.json` (what the interaction senses, what the trainer does). `--emit-sql` writes the same content as SQL for the `content_private` table. A deployed build has no `content-private` folder, so nothing private is bundled; the app reads it from the database instead.
+
+Invalid packages fail the build with the screen id and field. The validator also fails if a trainer file or any answer field is found in the learner bundle.
 
 ### 5.2 Realtime broker (Supabase Realtime)
 One channel per live session carries `active_node_id`, timer state, `revealed` interaction ids and trainer messages. Presence gives the connected count. A late joiner reads current state, then follows events. Latency target under 1 s.
 
 ### 5.3 Answer keys and trainer content stay off the learner's device
-**Problem found in the preview:** the build bundles every file, so keys (`key`, `verdict`, `why`, `model_rewrite`) and trainer HTML reach every browser. The DOM hides them, the network does not.
+**Problem found in the preview (fixed, see below):** the build bundled every file, so keys (`key`, `verdict`, `why`, `model_rewrite`) and trainer HTML reach every browser. The DOM hides them, the network does not.
 
 **Requirement:** a learner session never receives trainer HTML or answer keys before a reveal.
+
+**Built:** the publisher splits each interaction into public, key and trainer parts. The app loads the key part only after the learner submits (or after a trainer reveal), and the trainer part only in the trainer cockpit. In local mode these come from `content-private`; with a backend, from `content_private` through `reveal_feedback`. Checked in a browser: a learner's page makes no request for trainer notes and holds no verdict text before answering.
 - The publisher splits each primitive into a **public part** (prompt, items, options) and a **private part** (keys, feedback text, model answers).
 - Trainer HTML and private parts are not in the learner bundle. They load into a Supabase table `content_private(pathway_slug, node_id, kind, body)` at deploy time.
 - Row-level security: trainers and admins read all of it. Learners read a private part only when the session's `revealed` list contains that interaction, through a function that returns the feedback for that item only.
@@ -208,7 +211,7 @@ Also ruled: Vercel plus Supabase; Supabase free plan for now.
 | 0 Done | Package v2, publisher, schemas, interactive graphics, six interaction widgets, preview | n/a |
 | 1 **Done** | Learner, stage and trainer cockpit on package v2 with local sync (one browser): generated navigation panel with time per topic, timer, timestamped script cues, KPI, deep dive and cue panes, connected count, start and end. The Reveal button waits for phase 3 (no responses yet). D1 done | n/a |
 | 2 **Code done, not yet tested live** | Schema, row-level security and reveal function pass 25 database tests (`npm run test:db`). The app has magic-link sign-in, role gating, session rows, a Realtime channel on `session_state`, Presence for the connected count, and reconnect by polling. Without project keys it runs in local mode. The live project is untested: it needs the migration run in the Supabase SQL editor and the anon key in the app's environment | 1 to 2 for live testing |
-| 3 | Responses, tallies, KPI pane, private content and keys with reveal, publisher split (5.3) | 4 to 5 |
+| 3 **Done in local mode, backend path written** | Responses captured per learner and shown live to the trainer (submitted share, option distribution); Reveal publishes the group result to learners and the stage display; private content and keys split from the learner bundle; trainer-only `senses` and `trainer_use` shown in the KPI pane. With a backend the same flow uses `responses`, `content_private` and `reveal_feedback` (untested live) | 1 for live testing |
 | 4 | Scratchpad and export, admin tables, assignments, theme tokens | 3 to 4 |
 | 5 | Remaining primitives, chart component, accessibility pass, 100-attendee rehearsal | 3 to 4 |
 

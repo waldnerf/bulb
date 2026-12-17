@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "./auth";
 import { hasBackend, supabase } from "./supabase";
+import type { Tally } from "./responses";
 
 /** Live session state shared by the trainer, learner and display windows (one browser, phase 1; Supabase Realtime replaces the transport in phase 2). */
 export type SessionState = {
@@ -11,10 +12,11 @@ export type SessionState = {
   since: number | null;    // timestamp the timer last started
   spent: Record<string, number>;
   revealed: string[];
+  results: Record<string, Tally>;   // group tallies the trainer published with a reveal
 };
 
 export const initialState = (first: string): SessionState =>
-  ({ status: "idle", nodeId: first, running: false, baseMs: 0, since: null, spent: {}, revealed: [] });
+  ({ status: "idle", nodeId: first, running: false, baseMs: 0, since: null, spent: {}, revealed: [], results: {} });
 
 export const elapsedMs = (s: SessionState, now = Date.now()) => s.baseMs + (s.running && s.since ? now - s.since : 0);
 
@@ -70,16 +72,17 @@ export const actions = {
   pause: (s: SessionState): SessionState => s.running ? ({ ...s, running: false, baseMs: elapsedMs(s), since: null }) : s,
   resume: (s: SessionState): SessionState => s.running ? s : ({ ...s, running: true, since: Date.now() }),
   resetTimer: (s: SessionState): SessionState => ({ ...s, baseMs: 0, since: s.running ? Date.now() : null }),
-  reveal: (id: string) => (s: SessionState): SessionState => s.revealed.includes(id) ? s : ({ ...s, revealed: [...s.revealed, id] }),
+  reveal: (id: string, tally: Tally) => (s: SessionState): SessionState =>
+    ({ ...s, revealed: s.revealed.includes(id) ? s.revealed : [...s.revealed, id], results: { ...s.results, [id]: tally } }),
 };
 
 const fromRow = (r: Record<string, unknown>, status: SessionState["status"]): SessionState => ({
   status, nodeId: String(r.active_node_id), running: !!r.running, baseMs: Number(r.base_ms ?? 0),
-  since: r.since ? Date.parse(String(r.since)) : null, spent: (r.spent as Record<string, number>) ?? {}, revealed: (r.revealed as string[]) ?? [],
+  since: r.since ? Date.parse(String(r.since)) : null, spent: (r.spent as Record<string, number>) ?? {}, revealed: (r.revealed as string[]) ?? [], results: (r.results as Record<string, Tally>) ?? {},
 });
 const toRow = (s: SessionState) => ({
   active_node_id: s.nodeId, running: s.running, base_ms: Math.round(s.baseMs), since: s.since ? new Date(s.since).toISOString() : null,
-  spent: s.spent, revealed: s.revealed, updated_at: new Date().toISOString(),
+  spent: s.spent, revealed: s.revealed, results: s.results, updated_at: new Date().toISOString(),
 });
 
 function useRemoteLive(slug: string, first: string, role: Role): Live {

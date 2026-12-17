@@ -116,3 +116,9 @@ textarea, input { font: inherit; color: inherit; background: var(--bg); border: 
 
 @media (max-width: 900px) { .cockpit, .preview { grid-template-columns: 1fr; height: auto; } .stage { padding: 1.25rem; } .navpanel { max-height: none; border-right: 0; border-bottom: 1px solid var(--line); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Group results */
+.group { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; } .group h4 { margin-bottom: .5rem; }
+.bar2 { display: grid; grid-template-columns: 7rem 1fr 3rem; align-items: center; gap: .6rem; margin: .25rem 0; font-size: .9rem; }
+.bar2 i { display: block; height: .6rem; background: var(--text); border-radius: 999px; min-width: 2px; } .bar2 b { text-align: right; font-variant-numeric: tabular-nums; }
+.kpis .note { margin-top: .6rem; }

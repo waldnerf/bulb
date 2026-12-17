@@ -43,6 +43,7 @@ create table if not exists session_state (
   since timestamptz,
   spent jsonb not null default '{}',
   revealed text[] not null default '{}',
+  results jsonb not null default '{}',   -- group tallies the trainer publishes with a reveal
   updated_at timestamptz not null default now()
 );
 
@@ -81,7 +82,7 @@ create table if not exists scratchpads (
 create table if not exists content_private (
   pathway_slug text not null references pathways on delete cascade,
   node_id text not null,
-  kind text not null check (kind in ('trainer_html', 'primitive_key')),
+  kind text not null check (kind in ('trainer_html', 'primitive_key', 'primitive_trainer')),
   body jsonb not null,
   primary key (pathway_slug, node_id, kind)
 );

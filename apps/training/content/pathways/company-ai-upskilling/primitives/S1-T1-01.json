@@ -4,9 +4,6 @@
   "prompt": "Rate each item from 1 (low) to 5 (high).",
   "anonymous": true,
   "reveal": "trainer_reveals",
-  "feedback": {
-    "mode": "authored"
-  },
   "items": [
     {
       "id": "r1",
@@ -18,8 +15,7 @@
         3,
         4,
         5
-      ],
-      "key": "none"
+      ]
     },
     {
       "id": "r2",
@@ -31,8 +27,7 @@
         3,
         4,
         5
-      ],
-      "key": "none"
+      ]
     },
     {
       "id": "r3",
@@ -44,11 +39,8 @@
         3,
         4,
         5
-      ],
-      "key": "none"
+      ]
     }
   ],
-  "after_submit_text": "Thanks. These ratings come back in the last session.",
-  "senses": "baseline distribution of confidence, comfort and worry; kept unchanged for the retake in the last session",
-  "trainer_use": "read out the anonymity line; do not comment on results"
+  "after_submit_text": "Thanks. These ratings come back in the last session."
 }

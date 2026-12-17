@@ -10,6 +10,13 @@ const check = (label: string, r: { success: boolean; error?: { message: string }
   return r.success;
 };
 
+const PRIVATE = new Set(["key", "verdict", "why", "consequence", "model_rewrite", "senses", "trainer_use", "feedback"]);
+const leaks = (v: unknown, out = new Set<string>()): string[] => {
+  if (Array.isArray(v)) v.forEach((x) => leaks(x, out));
+  else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (PRIVATE.has(k)) out.add(k); leaks(x, out); }
+  return [...out];
+};
+
 for (const f of readdirSync(dir)) {
   const p = join(dir, f);
   if (f.endsWith(".json")) { // legacy single-file journeys
@@ -20,12 +27,15 @@ for (const f of readdirSync(dir)) {
     let n = 0, prims = 0, graphics = new Set<string>();
     for (const s of m.data.sessions) for (const node of s.nodes) {
       n++;
-      for (const ext of [".html", ".trainer.html"]) {
-        if (!existsSync(join(p, "nodes", node.id + ext))) { console.log(`FAIL  ${f}: missing nodes/${node.id}${ext}`); failed = true; }
-      }
+      if (!existsSync(join(p, "nodes", node.id + ".html"))) { console.log(`FAIL  ${f}: missing nodes/${node.id}.html`); failed = true; }
+      if (existsSync(join(p, "nodes", node.id + ".trainer.html"))) { console.log(`FAIL  ${f}: trainer notes for ${node.id} are in the learner bundle (they belong in content-private)`); failed = true; }
       const pf = join(p, "primitives", node.id + ".json");
       if (node.interactive !== existsSync(pf)) { console.log(`FAIL  ${f}: ${node.id} interactive=${node.interactive} but primitive file ${existsSync(pf) ? "exists" : "missing"}`); failed = true; }
-      if (existsSync(pf)) { prims++; check(`${f}/primitives/${node.id}.json`, PrimitiveSchema.safeParse(read(pf))); }
+      if (existsSync(pf)) {
+        prims++; check(`${f}/primitives/${node.id}.json`, PrimitiveSchema.safeParse(read(pf)));
+        const leaked = leaks(read(pf));
+        if (leaked.length) { console.log(`FAIL  ${f}: ${node.id} public primitive carries answer data: ${leaked.join(", ")}`); failed = true; }
+      }
       for (const g of node.graphics) graphics.add(g);
       const html = readFileSync(join(p, "nodes", node.id + ".html"), "utf8");
       if (/<\s*(script|iframe|svg)\b|\son\w+\s*=/i.test(html)) { console.log(`FAIL  ${f}: unsafe markup in ${node.id}`); failed = true; }

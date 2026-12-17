@@ -74,7 +74,8 @@ export const GraphicSchema = z.discriminatedUnion("kind", [
 ]);
 
 const Feedback = z.object({ mode: z.literal("authored") }).passthrough();
-const base = { screenId: Id, prompt: z.string().optional(), senses: z.string(), trainer_use: z.string(), feedback: Feedback.optional() };
+// senses, trainer_use and feedback are trainer-only and live in the private part, so they are optional here
+const base = { screenId: Id, prompt: z.string().optional(), senses: z.string().optional(), trainer_use: z.string().optional(), feedback: Feedback.optional() };
 
 const PrimitiveUnion = z.discriminatedUnion("type", [
   z.object({
@@ -85,25 +86,25 @@ const PrimitiveUnion = z.discriminatedUnion("type", [
   z.object({
     ...base, type: z.literal("decision_scenario"),
     situation: z.string(), rationale_prompt: z.string().optional(),
-    options: z.array(z.object({ id: Id, text: z.string(), consequence: z.string() })).optional(),
-    items: z.array(z.object({ id: Id, text: z.string(), choices: z.array(z.string()).min(2), key: z.unknown(), consequence: z.string() })).optional(),
+    options: z.array(z.object({ id: Id, text: z.string(), consequence: z.string().optional() })).optional(),
+    items: z.array(z.object({ id: Id, text: z.string(), choices: z.array(z.string()).min(2), key: z.unknown(), consequence: z.string().optional() })).optional(),
   }).passthrough(),
   z.object({
     ...base, type: z.literal("spot_the_flaw"),
     artifact: z.string(),
-    statements: z.array(z.object({ id: Id, text: z.string(), verdict: z.enum(["supported", "unsupported"]), why: z.string() })).min(1),
+    statements: z.array(z.object({ id: Id, text: z.string(), verdict: z.enum(["supported", "unsupported"]).optional(), why: z.string().optional() })).min(1),
     confidence: z.object({ scale: z.tuple([z.number(), z.number()]) }).optional(),
-    omissions: z.array(z.object({ id: Id, prompt: z.string(), key: z.string() })).optional(),
+    omissions: z.array(z.object({ id: Id, prompt: z.string(), key: z.string().optional() })).optional(),
   }).passthrough(),
   z.object({
     ...base, type: z.literal("compare_and_rank"),
-    constraint: z.string(),
-    items: z.array(z.object({ id: Id, text: z.string(), key: z.unknown(), why: z.string() })).min(2),
+    constraint: z.string(), choices: z.array(z.string()).optional(),
+    items: z.array(z.object({ id: Id, text: z.string(), key: z.unknown(), why: z.string().optional() })).min(2),
   }).passthrough(),
   z.object({
     ...base, type: z.literal("before_after_rewrite"),
-    rough_draft: z.string(), model_rewrite: z.string(),
-    checklist: z.array(z.object({ id: Id, text: z.string(), why: z.string() })).min(1),
+    rough_draft: z.string(), model_rewrite: z.string().optional(),
+    checklist: z.array(z.object({ id: Id, text: z.string(), why: z.string().optional() })).min(1),
   }).passthrough(),
   z.object({
     ...base, type: z.literal("commitment_card"),

@@ -2,30 +2,19 @@
   "screenId": "S1-T2-09",
   "type": "spot_the_flaw",
   "prompt": "Mark each statement of the answer as supported or unsupported by the excerpt.",
-  "feedback": {
-    "mode": "authored"
-  },
   "artifact": "Water damage from a burst pipe is covered. Gradual leaks over time are not covered.",
   "statements": [
     {
       "id": "f1",
-      "text": "The policy covers water damage from a burst pipe.",
-      "verdict": "supported",
-      "why": "The excerpt says it in its first sentence: 'Water damage from a burst pipe is covered.'"
+      "text": "The policy covers water damage from a burst pipe."
     },
     {
       "id": "f2",
-      "text": "Claims must be reported within 14 days.",
-      "verdict": "unsupported",
-      "why": "The excerpt has no deadline. The number is invented, yet it reads like a real rule."
+      "text": "Claims must be reported within 14 days."
     },
     {
       "id": "f3",
-      "text": "Gradual leaks are covered if repaired promptly.",
-      "verdict": "unsupported",
-      "why": "It contradicts the excerpt: 'Gradual leaks over time are not covered.'"
+      "text": "Gradual leaks are covered if repaired promptly."
     }
-  ],
-  "senses": "share who mark statement 2 as unsupported; share who mark statement 3 as unsupported",
-  "trainer_use": "teach to the statement most often missed; ask one person to name the sentence that supports statement 1"
+  ]
 }

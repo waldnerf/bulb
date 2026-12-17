@@ -4,42 +4,32 @@
   "prompt": "Mark each statement as true or false.",
   "anonymous": true,
   "reveal": "after_submit",
-  "feedback": {
-    "mode": "authored"
-  },
   "items": [
     {
       "id": "s1",
       "text": "It browses the web to answer.",
-      "kind": "true_false",
-      "key": "none"
+      "kind": "true_false"
     },
     {
       "id": "s2",
       "text": "It looks facts up like a database.",
-      "kind": "true_false",
-      "key": "none"
+      "kind": "true_false"
     },
     {
       "id": "s3",
       "text": "It knows the company's information.",
-      "kind": "true_false",
-      "key": "none"
+      "kind": "true_false"
     },
     {
       "id": "s4",
       "text": "If it sounds sure, it is right.",
-      "kind": "true_false",
-      "key": "none"
+      "kind": "true_false"
     },
     {
       "id": "s5",
       "text": "It gives the same answer every time.",
-      "kind": "true_false",
-      "key": "none"
+      "kind": "true_false"
     }
   ],
-  "after_submit_text": "Thanks. Each statement is explained in the next topics.",
-  "senses": "share of the group holding each belief; confidence rating against score, matched to the earlier ratings screen",
-  "trainer_use": "show the group share per statement only; do not reveal the key now"
+  "after_submit_text": "Thanks. Each statement is explained in the next topics."
 }

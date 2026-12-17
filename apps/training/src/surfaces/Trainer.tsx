@@ -1,11 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { loadDeck, type Deck } from "../lib/deck";
-import { getTrainerHtml } from "../lib/pathway";
+import { getPrimitive } from "../lib/pathway";
+import { fetchTrainerHtml, fetchTrainerInfo } from "../lib/privateStore";
+import { tallyNode, useResponses } from "../lib/responses";
 import { actions, elapsedMs, mmss, useLive, useNow, usePresence } from "../lib/session";
 import { parseCues, splitTrainer } from "../lib/trainerPanes";
 import { NavPanel } from "./NavPanel";
 import { NodeView } from "./NodeView";
+import { Group } from "./Primitive";
 
 const TABS = [["script", "Script"], ["engagement kpis", "Engagement KPIs"], ["deep dive", "Deep dive"], ["trainer screen", "Trainer screen"], ["facilitation cue", "Facilitation cue"], ["sources and checks", "Sources"]] as const;
 
@@ -26,7 +29,13 @@ function TrainerView({ slug, deck }: { slug: string; deck: Deck }) {
   const [tab, setTab] = useState<(typeof TABS)[number][0]>("script");
   const idx = Math.max(0, all.findIndex((n) => n.id === state.nodeId));
   const cur = all[idx];
-  const panes = useMemo(() => splitTrainer(getTrainerHtml(slug, cur.id)), [slug, cur.id]);
+  const [notes, setNotes] = useState("");
+  const [info, setInfo] = useState<{ senses?: string; trainer_use?: string } | null>(null);
+  useEffect(() => { setNotes(""); setInfo(null); void fetchTrainerHtml(slug, cur.id).then(setNotes); if (cur.hasPrimitive) void fetchTrainerInfo(slug, cur.id).then(setInfo); }, [slug, cur.id, cur.hasPrimitive]);
+  const panes = useMemo(() => splitTrainer(notes), [notes]);
+  const resps = useResponses(slug, sessionId);
+  const tally = useMemo(() => tallyNode(resps, cur.id), [resps, cur.id]);
+  const prim = cur.hasPrimitive ? getPrimitive(slug, cur.id) : undefined;
   const cues = useMemo(() => parseCues(panes["script"] ?? ""), [panes]);
   const el = elapsedMs(state, now);
   const sec = el / 1000;
@@ -54,17 +63,23 @@ function TrainerView({ slug, deck }: { slug: string; deck: Deck }) {
           <button type="button" disabled={idx === 0} onClick={() => go(idx - 1)}>Previous</button>
           <span>Screen {idx + 1} of {all.length}</span>
           <button type="button" disabled={idx === all.length - 1} onClick={() => go(idx + 1)}>Next</button>
-          {cur.hasPrimitive && <button type="button" disabled title="Group results need responses, built in phase 3">Reveal results (phase 3)</button>}
+          {cur.hasPrimitive && <button type="button" disabled={!live} onClick={() => commit(actions.reveal(cur.id, tally))}>{state.revealed.includes(cur.id) ? "Update shown results" : "Reveal results"}</button>}
           <span className="links"><Link to={`/display/${slug}`} target="_blank">Stage display</Link> · <Link to={`/learner/${slug}`} target="_blank">Learner screen</Link></span>
         </div>
-        <section className="mirror" aria-label="Stage preview"><NodeView key={cur.id} slug={slug} nodeId={cur.id} hasPrimitive={cur.hasPrimitive} /></section>
+        <section className="mirror" aria-label="Stage preview"><NodeView key={cur.id} slug={slug} nodeId={cur.id} hasPrimitive={cur.hasPrimitive} interactive={false} tally={state.results[cur.id]} /></section>
       </main>
       <aside className="cnotes">
         <div className="tabs" role="tablist">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>)}</div>
         {tab === "script" && cues.length > 0
           ? <ol className="cues">{cues.map((c, k) => <li key={k} className={k === activeCue ? "now" : k < activeCue ? "done" : ""}><b>{mmss(c.at * 1000)}</b> {c.text}</li>)}</ol>
           : <div className="prose" dangerouslySetInnerHTML={{ __html: panes[tab] ?? "<p>Nothing written for this screen.</p>" }} />}
-        {tab === "engagement kpis" && <p className="note">Live metrics (submitted share, option distribution) appear here once responses are collected (phase 3). The triggers above are the authored guide.</p>}
+        {tab === "engagement kpis" && cur.hasPrimitive && (
+          <div className="kpis">
+            <p><b>{tally.n}</b> of <b>{connected}</b> connected have submitted{connected > 0 ? ` (${Math.round((tally.n / connected) * 100)}%)` : ""}.</p>
+            {prim && <Group p={prim} tally={tally} />}
+            {info?.senses && <p className="note"><b>Senses:</b> {info.senses}</p>}
+            {info?.trainer_use && <p className="note"><b>Trainer use:</b> {info.trainer_use}</p>}
+          </div>)}
       </aside>
     </div>
   );
