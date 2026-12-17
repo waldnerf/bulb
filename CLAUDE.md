@@ -9,6 +9,7 @@
 
 ## Working method
 - Before drafting or changing course content, read the journey's knowledge base and voice file, trace facts to sources, and benchmark how comparable courses teach the same idea. Agree the method with the owner, then draft, then ask for opinions in chat with numbered choices.
+- The method has seven steps, in order, for every session: concept map, benchmark, evidence, sequencing, draft with checks and a simulated audience read, the owner's opinion, then visuals (full text in the `addie-design` skill, Phase C). Stop after each step and wait for the owner's go. Do not draft or reorder content until the concept map, benchmark and evidence files exist. Every draft starts with a status line naming the steps done.
 - Do not create claude.ai artifacts or docs unless asked. Keep drafts in the repository.
 
 ## Secrets

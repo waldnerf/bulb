@@ -44,6 +44,17 @@ Do not interrogate the user for structural inputs: they cannot judge a session i
 3. **Apply reactions one change at a time,** logging each as a comment (`--add-comment --level design_option` or `topic`/`session`), and restate only the changed parts.
 4. Once a variant is chosen (or mixed), refine it in order, each time recommending first and reacting: (a) primitives per topic with the hands-on / hands-off split, `hands_on_type` and media; (b) the assessment plan (per objective: evidence, when, who sees it; self-ratings; delayed follow-up); (c) topics with `topic_duration_min`. Then write the blueprint (see Execution Steps) and ask for review.
 
+## Phase C — Session Content Method (required for every session, in order)
+Run these seven steps for each session. Stop after each step, show the result in chat and wait for the owner's go. Never draft or reorder a session's content before steps 1 to 3 exist as files.
+1. **Concept map** (`addie/02_concept_map_<session>.md`): the concepts the audience needs and what each depends on. Dependencies only, no teaching order.
+2. **Benchmark** (`kb/`): how comparable courses teach the same ideas, with sources.
+3. **Evidence** (`kb/`): trace each fact to a source; list what is missing and search for it.
+4. **Sequencing** (`addie/02_sequencing_<session>.md`): two or three orders with a recommendation. The owner picks.
+5. **Draft** (`addie/02_narrative_<session>.md`) in the voice file's style, then the voice, fluff, coverage and density checks, then the simulated audience read (`learner-panel`).
+6. **Owner's opinion** in chat, one question at a time, then revise.
+7. **Visuals**, after the draft is agreed and before screens: mark each idea that is easier to see than to read, propose the visual (what it must make clear, what the learner does with it, why a visual beats text, interactive graph, never SVG), check it against the voice file, accessibility and what the app can show, list what must be built, and bring the set to the owner.
+Every draft file starts with a status line naming the steps done, for example `Method: steps 1-3 done; 4-7 pending`. A draft without that line, or one that skips a step, is not reviewable.
+
 ## Execution Steps
 1. Read `./style/learning_principles.md`, `journey.yaml`, `addie/01_analysis.md` (check its `Status:`; proceed when `in_review` or `approved`, otherwise stop and say so), `style/voice_and_style.md`, optional `kb/`, existing `addie/02_blueprint.xlsx`, and `reviews/comments.jsonl`.
 2. Run **Phase A** and write the brief.

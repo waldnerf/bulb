@@ -1,5 +1,7 @@
 # Session 1 storyline: draft 3 (employee's seat)
 
+Method: UNCHECKED. Written from earlier material and the owner's reframing. Steps 1 to 3 were not re-run, and the voice, fluff, coverage, density and audience checks have not run. Do not use it for screens.
+
 Status: draft for the owner's opinion. Replaces the concept-first order in `02_sequencing_s1.md` and `02_narrative_s1.md` once agreed.
 
 ## The promise
