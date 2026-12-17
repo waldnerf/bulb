@@ -126,24 +126,24 @@ Status: proposed, not yet reacted to by the owner.
 
 ## Session plan v4 (foundation first) — draft for review
 
-Status: draft (Gate 2 not approved). Supersedes plan v3 (same content-led rules; new order). The full plan is the table in `02_session_walkthrough.md`, generated from `02_blueprint.xlsx` (revision v9).
+Status: draft (Gate 2 not approved). Supersedes plan v3 (same content-led rules; new order). The full plan is the table in `02_session_walkthrough.md`, generated from `02_blueprint.xlsx` (revision v10).
 
-**Why v4.** The owner approved a foundation-first order: right after the introduction the first session now teaches the working loop (with its four step names, Delegation, Description, Discernment, Diligence) and the first clear request, matching how other AI-literacy courses sequence (foundation and prompting before tasks). Later sessions deepen one part of the loop each. Panel fixes applied: the long-document topic opens with the problem; the fast-or-thinking topic is conditional on the company tool; Team work gets 12 minutes; role blocks are taken by own role. The content-led rules still hold: the owner decided that this journey is content-led: most time is teaching, interactions are dedicated consolidation moments (not learning by doing), and the table must be self-contained for the Develop step. Segments that only opened or recapped a topic were removed, and every teaching segment now carries its facts, sources, definitions, examples and exact prompts. The principle is recorded in `style/learning_principles.md` (section 5) and enforced by a validator warning; `delivery_style: content_led` is set in `journey.yaml`.
+**Why v4.** The owner approved a foundation-first order: right after the introduction the first session now teaches the working loop (with its four step names, Delegation, Description, Discernment, Diligence) and the first clear request, matching how other AI-literacy courses sequence (foundation and prompting before tasks). Later sessions deepen one part of the loop each. First panel fixes applied: the long-document topic opens with the problem; Team work gets 12 minutes; role blocks are taken by own role. Second panel run (five agents) fixes: the fast-or-thinking topic is folded into the long-document habits; a transcription practice is added to scans; a clause-comparison pass is added to the worked example; a team-lead block is added; Staying safe is cut to 6 minutes with evidence on the handout; Before pasting gets a short share-redact-withhold practice; the data categories now come before the regulator rules. The content-led rules still hold: the owner decided that this journey is content-led: most time is teaching, interactions are dedicated consolidation moments (not learning by doing), and the table must be self-contained for the Develop step. Segments that only opened or recapped a topic were removed, and every teaching segment now carries its facts, sources, definitions, examples and exact prompts. The principle is recorded in `style/learning_principles.md` (section 5) and enforced by a validator warning; `delivery_style: content_led` is set in `journey.yaml`.
 
 | Session | Teaching | Interaction | Interactions | Topics |
 |---|---|---|---|---|
 | AI in context | 74 min | 16 min (18%) | 3 | 6 |
-| Writing and communicating | 80 min | 10 min (11%) | 1 | 5 |
-| Reading and making sense of documents | 78 min | 12 min (13%) | 1 | 5 |
+| Writing and communicating | 76 min | 14 min (16%) | 2 | 5 |
+| Reading and making sense of documents | 72 min | 18 min (20%) | 2 | 4 |
 | Judging and deciding responsibly | 72 min | 18 min (20%) | 2 | 6 |
 | AI in my work | 72 min | 18 min (20%) | 2 | 4 |
-| **Total** | 376 min | 74 min (16%) | 9 | 26 |
+| **Total** | 366 min | 84 min (19%) | 11 | 25 |
 
-**Interactions and what each consolidates:** starting poll (baseline, before teaching); spot the flaw on a cited answer (hallucination); before-and-after prompt rewrite (the five prompt parts, first session); spot the flaw on a customer reply (checking before sending); spot the flaw on a policy summary (four error types); spot the flaw drill with confidence (calibration); share, redact or withhold cases (data decisions); commitment card; retake of the baseline with three test items.
+**Interactions and what each consolidates:** starting poll (baseline, before teaching); spot the flaw on a cited answer (hallucination); before-and-after prompt rewrite (the five prompt parts, first session); share, redact or withhold on a constructed thread (before pasting); spot the flaw on a transcribed scan (checkbox, date, amount); spot the flaw on a customer reply (checking before sending); spot the flaw on a policy summary (four error types); spot the flaw drill with confidence (calibration); share, redact or withhold cases (data decisions); commitment card; retake of the baseline with three test items.
 
 ### Review against the principles
 
-- **Content-led ceiling:** interactions use 16% of the journey and at most 20% of any session; no topic has more than one interaction. The validator reports no warning.
+- **Content-led ceiling:** interactions use 19% of the journey and at most 20% of any session; no topic has more than one interaction. The validator reports no warning.
 - **Fluff test:** no scene, opener or generic wrap-up remains; the wrap-up rules were folded into the last teaching segment of each session or into the working-loop page in the last session.
 - **Self-contained for Develop:** constructed samples (policy excerpt, customer reply, claims memo, citation excerpt), exact prompts, interaction items, answer keys and sources are in the table. Where a real output from the company tool is needed, the table says so and labels the fallback as constructed.
 - **Evidence strength is stated inline** for every figure; indicative and weak sources are flagged, and two items are marked to confirm before quoting (the insurance claims-question paper and the amendment status of the EU AI Act).
@@ -153,13 +153,13 @@ Status: draft (Gate 2 not approved). Supersedes plan v3 (same content-led rules;
 | Need | Planned min | Target | Status |
 |---|---|---|---|
 | Understand AI | 28 | 35 | under target |
-| Know what assistants can do | 68 | 35 | meets target |
-| Feel less fear | 47 | 35 | meets target |
-| Judge which tasks suit AI | 83 | 35 | meets target |
-| Write and refine prompts | 56 | 35 | meets target |
-| Check with calibrated trust | 84 | 35 | meets target |
+| Know what assistants can do | 66 | 35 | meets target |
+| Feel less fear | 39 | 35 | meets target |
+| Judge which tasks suit AI | 91 | 35 | meets target |
+| Write and refine prompts | 58 | 35 | meets target |
+| Check with calibrated trust | 85 | 35 | meets target |
 | Estimate net time | 16 | 15 | meets target |
-| Decide what data to share | 42 | 35 | meets target |
+| Decide what data to share | 40 | 35 | meets target |
 | Work as a team with AI | 13 | 15 | under target |
 
 Needs under target are decisions for the owner, not defects to hide.
