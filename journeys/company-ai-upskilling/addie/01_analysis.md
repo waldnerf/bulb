@@ -1,7 +1,7 @@
 # 01 Analysis — My AI journey
 
-Status: draft (hypothesis for review). Revision: v9.
-Change from v8: sponsor goal added (literacy, fluency, comfort; demystify and reduce fear), fear and comfort ratings added as measures. Earlier: sections ordered from the clearest (audience) to the least clear (learning need); the right-fix check removed; constraints limited to what is given. Earlier: needs phrased as "The audience needs to ..." and limited to what training can deliver; a Design Handoff section added in the format `addie-design` reads; open questions removed.
+Status: draft (hypothesis for review). Revision: v10.
+Change from v9: overall objective stated as using an AI assistant with confidence for day-to-day tasks. Earlier: sponsor goal added (literacy, fluency, comfort; demystify and reduce fear), fear and comfort ratings added as measures. Earlier: sections ordered from the clearest (audience) to the least clear (learning need); the right-fix check removed; constraints limited to what is given. Earlier: needs phrased as "The audience needs to ..." and limited to what training can deliver; a Design Handoff section added in the format `addie-design` reads; open questions removed.
 
 ## Target Audience & Context
 - **Who:** general, non-technical employees of an insurance organisation, in five role families (below). Exact roles to be confirmed.
@@ -96,7 +96,7 @@ Assumed enablers (outside training, not designed for): an approved AI assistant 
 | HB5 | Checking (discernment) and data decisions belong together as the "trust" session, after learners have felt AI's value. | HN2, HN5; confidence in own skill first. Assumed | S4 follows S3 | Verification plus data decisions in one session | Detection and call rates |
 
 ## Objectives & How We Reach Them
-Overall aim: **AI fluency and calibrated confidence**: colleagues who understand what AI is, choose and use it deliberately, check what it produces, and use it responsibly in their own work.
+**Overall objective: use an AI assistant with confidence for day-to-day work tasks.** O1 to O6 build the enabling knowledge and skills (understand, choose, prompt, check, protect data); O7 is the capstone where learners do it on their own tasks.
 
 | # | Objective (observable) | Rests on | How we reach it | Evidence it worked |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ Overall aim: **AI fluency and calibrated confidence**: colleagues who understand
 | O4 | Write clear prompts, refine results, judge net time saved | HN3, HN8, HT4 | S3: guided prompting; timed with-and-without | Refined output meets a brief; net time estimate |
 | O5 | Check AI output for errors, gaps and weak reasoning; leads review and coach | HN2, HN6, HT5 | S4: spot-the-flaw; lead review task | Planted flaws found; verification steps named |
 | O6 | Make correct share, redact or do-not-share calls and stay accountable | HN5, HT6 | S4: decision scenarios | Correct calls; explains accountability |
-| O7 | Use AI with calibrated confidence and comfort on a real task and keep learning | HN2, HN4, HT7 | S5: personal use cases and commitment; self-ratings throughout | Calibrated ratings; committed task and trigger |
+| O7 | Use an AI assistant with confidence, and comfort, for their own day-to-day tasks, and keep learning | HN2, HN4, HT7 | S5: personal use cases and commitment; self-ratings throughout | Calibrated ratings; committed task and trigger |
 
 ## Session Grouping (proposal for `addie-design`)
 From HB1-HB5. Types: F foundation, A applied, J judgment. Minutes are rough shares of 90.
