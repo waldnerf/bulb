@@ -38,7 +38,7 @@ updated: 2026-12-17
 | 5. The second moment | 18 | 10 | 0.56 | Dense, with one sort and a case. |
 | 6. Handoff | 8 | 2 | 0.25 | Light. Recap. |
 
-Reading: part 4 is the overload risk. Candidates to relieve it: move "the tools compared" to a deep dive or to the handoff, and cut provider names to one slide. Part 5 holds the common questions about the role, which may need their own time.
+Reading: part 4 is the overload risk. Candidates to relieve it: move "the tools compared" to a deep dive or to the handoff, and cut provider names to one slide. The common questions about the role moved to Session 5, so part 5 no longer carries them.
 
 ## Interaction share
 

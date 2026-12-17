@@ -41,7 +41,7 @@ Dependencies from the map set what can come before what. The language model need
 | What changed | 1, 2 | 6 | Teaching | What generative AI changed |
 | Place it | 1 | 18 | Teaching, one vote | Rule-based software, AI, machine learning, model, predictive analytics, generative AI, chatbot, the tools compared |
 | How a model produces text and what it sees | 2 | 34 | Teaching, two short checks | Token, language model, small language model, next-text prediction, context window, why tokens matter, prompt, system prompt, AI assistant, what the model sees, providers and model families, plausible not checked, hallucination, variation, no lookup, does it think, reasoning models |
-| What changes next | 3 | 18 | Teaching, one short check | Autonomy, AI agent, agentic AI, what stays with the person, oversight, common questions about the role, why it matters in a working day |
+| What changes next | 3 | 18 | Teaching, one short check | Autonomy, AI agent, agentic AI, what stays with the person, oversight, why it matters (common questions about the role moved to Session 5, 2026-12-17) in a working day |
 | Handoff | all | 8 | Teaching | Recap, what Session 2 answers |
 
 Interactive share is informational: about 12 to 18 minutes of 90, set later in the draft.

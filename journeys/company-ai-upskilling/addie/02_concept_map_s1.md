@@ -42,7 +42,7 @@ AI is not new, but generative AI changed what it produces: words, not scores. Th
 
 Deferred to Session 2: the working loop, the three quick checks, the 4D names, the five parts of a request. Session 2's load must be checked before this is final.
 
-Scope to confirm: the common questions about the role (replacement, errors, safety, skill). They fold into objective 3 as "what stays with the person".
+Moved to Session 5 by the owner (2026-12-17): the common questions about the role (replacement, errors, safety, skill). Session 1 keeps "what stays with the person" only.
 
 ## The ideas, with what each depends on
 
@@ -82,7 +82,7 @@ Objective numbers show which objective each idea serves. "Found in" is a pointer
 | Agentic AI | The approach in which agents plan and act with some autonomy and hand back to a person where needed. | AI agent | 3 | Recognise | 11 | `course_benchmark.md` (vendors) |
 | What stays with the person | The decision and the accountability. | Hallucination, Autonomy | 3 | Target | 10 | Not found in Session 1 notes |
 | Oversight of agents | A person stays accountable for what an agent does, so oversight scales with how much it can do alone. | Agentic AI, What stays with the person | 3 | Recognise | 12 | `course_benchmark.md` (arXiv: oversight required by law) |
-| Common questions about the role | Replacement, errors, safety, skill: plain, evidenced answers that build familiarity. **Scope to confirm.** | Plausible, not checked, What stays with the person | 3 | Target | 11 | Analysis only (indicative) |
+| Common questions about the role | Replacement, errors, safety, skill: plain, evidenced answers that build familiarity. **Moved to Session 5 (owner, 2026-12-17); not taught in Session 1.** | Plausible, not checked, What stays with the person | 3 | Target | 11 | Analysis only (indicative) |
 | What generative AI changed | Anyone can work with language tasks by asking in plain words. The output is new content, not a score. It arrives fluent, without a check. | Generative AI, AI assistant, Plausible, not checked | 1, 2 | Target | 9 | **Not found** as one claim; the owner's framing |
 | What agentic AI adds | The step from answering to acting: more done for the person, more that can go wrong unseen. | Agentic AI, What generative AI changed | 3 | Target | 12 | **Not found** as one claim |
 | Why it matters in a working day | Where the learner meets these tools in their own work and what they now decide. | What generative AI changed, What agentic AI adds, What stays with the person | 3 | Target | 13 | Needs role evidence from the analysis |
@@ -102,6 +102,6 @@ Objective numbers show which objective each idea serves. "Found in" is a pointer
 
 ## Open points for the owner
 
-1. Do the common questions about the role stay in Session 1, folded into objective 3?
+1. ~~Do the common questions about the role stay in Session 1?~~ Answered: moved to Session 5.
 2. Can Session 2 take the working loop, the 4D names and writing a request? Its load is unchecked.
 3. Is "does it think" taught as "not the way people do, and debated"?

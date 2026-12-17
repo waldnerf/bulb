@@ -122,13 +122,13 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 
 ## Part 5. The second moment: it acts (18 min, objective 3)
 
-- **Ideas:** autonomy; AI agent; agentic AI; what agentic AI adds; what stays with the person; oversight of agents; the suggestion the person accepts; common questions about the role; two moments; why it matters in a working day.
+- **Ideas:** autonomy; AI agent; agentic AI; what agentic AI adds; what stays with the person; oversight of agents; the suggestion the person accepts; two moments; why it matters in a working day.
 - **How it is told:**
   1. Generative AI is reactive: it responds to an input and waits for further direction [IBM]. An AI agent perceives, decides and acts toward a goal. It uses a language model as one tool [IBM]. Agentic AI is the approach, and agents are one part of it [IBM].
   2. Autonomy is a scale. One course describes three ways of engaging with AI: automation, augmentation and agency [AI Fluency course, labelled as that course's framing].
   3. Two moments, side by side. In 2022 the tool began to write. Now it begins to act: it opens a file, drafts, books and may send.
   4. What does not change. A person decides what to hand over, and answers for the result. A dated case: a company held answerable for what its chatbot told a customer [Moffatt v Air Canada, 2024; search summary only, open the decision before use].
-  5. Common questions about the role, answered plainly: replacement, errors, safety, skill [sources to find; scope to confirm].
+  5. Oversight of agents, in plain steps: what an agent was asked, what it did, what the person checks before it goes further. This takes the minutes freed by moving the common questions about the role to Session 5 [role evidence to add].
   6. Why it matters in a working day: where the learner will meet these tools and what they now decide [role evidence to add].
 - **Interaction (3 min, `compare_and_rank`): reactive or acting?** Five short cases, each placed on a three-step scale (answers, drafts and waits for approval, acts alone). The cases: an assistant answers a question; an assistant drafts a reply and waits for approval; an assistant sends emails by itself; an assistant updates a customer record after a call (customer-facing); an assistant pulls figures from three reports into a table (analyst). The key marks where the person decides in each. Insurance appears in none of the five, so the case mix stays everyday.
 - **What it senses:** whether "acts" is understood as a change in who decides, not as a threat.
@@ -154,10 +154,10 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 | Date | Question | Choice |
 |---|---|---|
 | 2026-12-17 | Interaction pass: which moments get a primitive | Seven, listed in the table under Minutes. None in part 1. No closing quiz. Total 21 of 90 min (23%), slightly above the 20% target in the method. Owner kept all seven (2026-12-17). |
+| 2026-12-17 | Common questions about the role (replacement, errors, safety, skill) | Moved to Session 5, "AI in my work", by the owner. Part 5 uses the freed minutes for oversight of agents. |
 | 2026-12-17 | Baseline rating name | "Familiarity" replaces "worry" in the starting poll, per the positive-framing rule. |
 
 ## Open points for the owner
 
-1. The common questions about the role stay in part 5, as set out. Confirm scope.
-2. Dates and figures marked "to source" need a page read: the late-2022 marker, the Pew figure, the Moffatt decision, and the evidence for moment two.
-3. The baseline rating "familiarity" is new. Check that it matches how the design table measures the starting point.
+1. Dates and figures marked "to source" need a page read: the late-2022 marker, the Pew figure, the Moffatt decision, and the evidence for moment two.
+2. The baseline rating "familiarity" is new. Check that it matches how the design table measures the starting point.
