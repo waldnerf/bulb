@@ -115,9 +115,10 @@ def ensure_workbooks(journey_dir: Path) -> None:
     addie_dir.mkdir(parents=True, exist_ok=True)
 
     bp_headers = [
-        "session_id", "session_title", "session_budget_min", "suggested_break_min",
-        "session_rev", "new_skills", "learning_outcomes", "topic_id", "topic_name",
-        "core_content", "hands_on_type", "topic_duration_min", "topic_rev", "status", "reviewer_notes"
+        "session_id", "session_title", "session_format", "session_goal", "session_budget_min",
+        "suggested_break_min", "session_rev", "new_skills", "learning_outcomes", "assessment_plan",
+        "topic_id", "topic_name", "core_content", "hands_on_type", "media", "topic_duration_min",
+        "topic_rev", "status", "reviewer_notes"
     ]
     sp_headers = [
         "screen_id", "session_id", "topic_id", "screen_title", "interaction_type",
