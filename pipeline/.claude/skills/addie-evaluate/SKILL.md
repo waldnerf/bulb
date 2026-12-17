@@ -13,7 +13,7 @@ Use this skill to evaluate learning outcomes, participant feedback, and session 
 - **Lightweight & practical:** Focus on what worked, where learners got stuck or disengaged, how skills/outcomes showed up, and what to refine next.
 
 ## Execution Steps
-1. Read `journey.yaml`, `addie/01_analysis.md`, `addie/02_blueprint.xlsx`, `addie/03_screen_plan.xlsx`, relevant `modules/**/screens/*.md`, and `reviews/comments.jsonl`.
+1. Read `./style/learning_principles.md` (shared workspace principles), `journey.yaml`, `addie/01_analysis.md`, `addie/02_blueprint.xlsx`, `addie/03_screen_plan.xlsx`, relevant `modules/**/screens/*.md`, and `reviews/comments.jsonl`.
 2. Write or update `addie/03_eval_notes.md` (with version snapshot in `history/eval/` if updating an existing evaluation file) covering:
    - **Skills & Outcomes Observed** (what learners could actually do vs. gaps)
    - **Pacing & Budget Reflection** (per-session budget fit, optional break effectiveness, reported active ratio)

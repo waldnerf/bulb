@@ -22,7 +22,7 @@ Use this skill to turn approved/designed topics (`addie/02_blueprint.xlsx`) into
   - When addressing a comment, record `resolution_note` and mark the comment `resolved` (leaving final `approved` status to human review).
 
 ## Execution Steps
-1. Read `journey.yaml`, `addie/01_analysis.md`, `addie/02_blueprint.xlsx`, `style/voice_and_style.md`, optional `kb/`, existing `03_screen_plan.xlsx` and `modules/**/screens/*.md`, and `reviews/comments.jsonl`.
+1. Read `./style/learning_principles.md` (shared workspace principles), `journey.yaml`, `addie/01_analysis.md`, `addie/02_blueprint.xlsx`, `style/voice_and_style.md`, optional `kb/`, existing `03_screen_plan.xlsx` and `modules/**/screens/*.md`, and `reviews/comments.jsonl`.
 2. **Tier 3 — Screen Plan (`addie/03_screen_plan.xlsx`):**
    - Create or update screen rows for the target session/topics: `screen_id`, `session_id`, `topic_id`, `screen_title`, `interaction_type`, `what_it_is_about`, `displayed_elements`, `screen_duration_min`, `content_rev`, `status`, `upstream_state`, `reviewer_notes`.
 3. **Tier 4 — Exact Screen Content (`modules/<session_id>/screens/<screen_id>.md`):**

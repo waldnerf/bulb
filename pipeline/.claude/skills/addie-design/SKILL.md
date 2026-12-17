@@ -17,7 +17,7 @@ Use this skill to design high-level session blueprints (`addie/02_design_options
 - **Comments & Late Feedback:** Read open comments at `design`, `design_option`, `session`, or `topic` levels (supporting any `format` such as `quick_note`, `excel_cell`, `transcript_paste`, `eval_flag`). If feedback arrives after a topic/session was already approved or developed, mark it `timing: "late_feedback"` and cascade `stale_upstream` to linked Tier 3/4 items.
 
 ## Execution Steps
-1. Read `journey.yaml`, `addie/01_analysis.md`, `style/voice_and_style.md`, optional `kb/` files, existing `addie/02_blueprint.xlsx` (if present), and `reviews/comments.jsonl`.
+1. Read `./style/learning_principles.md` (shared workspace principles), `journey.yaml`, `addie/01_analysis.md`, `style/voice_and_style.md`, optional `kb/` files, existing `addie/02_blueprint.xlsx` (if present), and `reviews/comments.jsonl`.
 2. **Creative Brainstorm (`addie/02_design_options.md`):**
    - If no design direction is chosen yet or user asks for options, propose 2–3 distinct creative learning experience options blending `kb/` material with fresh ideas, noting trade-offs and per-session pacing.
 3. **Version Snapshot Before Changes:**

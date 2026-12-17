@@ -13,7 +13,7 @@ Use this skill to prepare a session or journey for delivery and capture practica
 - **KB optional:** Reference `kb/` materials if helpful for facilitator/learner handouts, never treating `kb/` as a blocker.
 
 ## Execution Steps
-1. Read `journey.yaml`, `addie/02_blueprint.xlsx`, `addie/03_screen_plan.xlsx`, screen files under `modules/**/screens/*.md`, and `reviews/comments.jsonl`.
+1. Read `./style/learning_principles.md` (shared workspace principles), `journey.yaml`, `addie/02_blueprint.xlsx`, `addie/03_screen_plan.xlsx`, screen files under `modules/**/screens/*.md`, and `reviews/comments.jsonl`.
 2. Compile a clean delivery bundle under `dist/<session_id>_bundle.json` (and/or readable facilitator run-sheet Markdown `dist/<session_id>_runsheet.md`) containing the latest screen content, versions, and per-session budget summary.
 3. Snapshot the bundle metadata in `versions.jsonl`.
 4. If implementation feedback or adjustments are provided, append them to `reviews/comments.jsonl` (with `timing: "late_feedback"` when targeting previously reviewed/approved items) and run `python3 scripts/sync_addie.py --journey ./journeys/<slug> --cascade-from implement` if upstream items are affected.

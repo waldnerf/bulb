@@ -36,7 +36,7 @@ Use this skill to initialize a new learning journey workspace on disk (`./journe
    - `history/`
    - `dist/`
 3. Write `journey.yaml` with `slug`, `title`, `audience`, `industry_overlay`, `kb_optional: true`, `active_ratio_constraint: false`, and `sessions` (each having `session_id`, `title`, `session_budget_min`, `suggested_break_min`, `rev: "v1"`).
-4. Write `style/voice_and_style.md` with clear, non-restrictive guidance on tone, clarity, and optional banned terms.
+4. Confirm the shared `./style/learning_principles.md` exists in the workspace (do not copy it per journey; every ADDIE skill reads it from there). Then write the journey's `style/voice_and_style.md` with clear, non-restrictive guidance on tone, clarity, and optional banned terms.
 5. Write `addie/01_analysis.md` (starter template), `addie/02_design_options.md` (starter template), and initialize `reviews/comments.jsonl` and `versions.jsonl` (empty JSONL files).
 6. Run `python3 scripts/sync_addie.py --journey ./journeys/<journey_slug> --init-sheets` if the script is available so `02_blueprint.xlsx` and `03_screen_plan.xlsx` exist cleanly.
 7. Summarize what was created and prompt the user to run `addie-analyze`.
