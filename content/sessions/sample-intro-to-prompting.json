@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "sample-intro-to-prompting",
+  "title": "Intro to Prompting (sample)",
+  "summary": "Placeholder session so the UI has something to render until the pipeline output is wired in.",
+  "language": "en",
+  "profiles": [
+    { "id": "beginner", "label": "Beginner" },
+    { "id": "expert", "label": "Technical expert" }
+  ],
+  "objectives": ["Write a clear prompt", "Iterate on a weak prompt"],
+  "sections": [
+    {
+      "id": "s1",
+      "title": "What is a prompt?",
+      "durationMin": 10,
+      "trainerNotes": "Open with a live demo. Ask for a show of hands on prior experience.",
+      "blocks": [
+        { "type": "text", "markdown": { "default": "A prompt is the instruction you give an AI model.", "expert": "A prompt is the full context window input: system, user and tool messages." } },
+        { "type": "quiz", "question": "Which prompt is clearer?", "options": ["Write something", "Write a 3-bullet summary of this memo for a busy manager"], "answerIndex": 1, "explanation": "Specific audience, format and length." }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Hands-on",
+      "durationMin": 15,
+      "blocks": [
+        { "type": "exercise", "prompt": { "default": "Rewrite the weak prompt 'Help me with email'.", "expert": "Add constraints and an output schema to 'Help me with email'." }, "durationMin": 10 },
+        { "type": "discussion", "prompt": "What changed in the output when you added constraints?" }
+      ]
+    }
+  ]
+}
