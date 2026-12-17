@@ -95,3 +95,16 @@ Status: draft, for reaction. Hands-on = interactive primitives, hands-off = deep
 | | | Close and final self-ratings (5) | debrief_and_synthesis 5 |
 
 Rationale: S1 carries the most explanation to demystify AI; S2 to S4 keep explanation short and in front of practice; S4 is the most hands-off after S1 because errors, trust and data decisions need worked examples before learners judge; S5 is almost all practice.
+
+## Refinement 2 — Knowledge-base-driven changes to Variant B
+Status: draft, for reaction. Source: `kb/` (index in `kb/00_index.md`). The primitives and split in Refinement 1 stay as proposed unless you change them; the changes below are to the topics taught.
+
+| Session | Change | Why (KB) |
+|---|---|---|
+| S1 | Teach a one-minute "predict the next word" model and link it directly to hallucination; add "AI versus search, including cited answers" with a check of one citation; introduce only three terms: model, prompt, hallucination | Same mechanism gives fluent answers and confident mistakes; about half of generative-search statements were not fully supported by their citations (kb/s1) |
+| S2 | Start practice from the learner's own text (edit, rewrite, summarise, translate) rather than a blank page; add a timed test on one summarising and one email task; first verification habit: check names, numbers, dates | Writing is the top work use and mostly editing own text; gains vary by task (kb/s2) |
+| S3 | Add long-document habits (key instruction at start or end, split long files, ask for quotes with locations, check the middle); verify scan and image transcription on risky fields; teach the model choice as a rule (fast option for rewrites and lookups, thinking option for multi-step or complex documents) without model names; tokens and context windows introduced here, with a document | Lost in the middle; AI summaries missed nuance in a regulator trial; OCR and vision models differ by document type (kb/s3) |
+| S4 | Verification practice must include errors of omission (what is missing), not only wrong statements; do not use the AI's own explanation as a check; plant a fabricated reference, a changed number, a dropped condition and a bland summary; keep data rules short and tied to the company policy, practised with fictional or redacted data | Automation bias; explanations did not reduce overreliance; real cases of fabricated citations (kb/s4) |
+| S5 | Add the 30 and 60 day follow-up pulse to the plan; keep S5 almost entirely practice on own tasks | Spacing and transfer evidence; fear reduction is a hypothesis (kb/s5) |
+
+Evidence gaps carried forward: no insurance-document accuracy data, no employee-workshop trial on fear reduction, no source that states in terms what staff may type into a chatbot (the data rule is an inference from GDPR principles).
