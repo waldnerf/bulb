@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Bulb layout: Vercel style, light</title>
 <style>
-:root{--bg:#fff;--bg2:#fafafa;--line:#eaeaea;--line2:#d4d4d8;--tx:#171717;--mut:#666;--blue:#0070f3;--blueb:#ebf4ff;--grn:#0a7d33;--grnb:#e6f6ec;--amb:#9a6700;--ambb:#fff6e0}
+:root{--bg:#fff;--bg2:#fafafa;--line:#eaeaea;--line2:#d4d4d8;--tx:#171717;--mut:#666;--brand:#FFB800;--brandt:#FFF4CC;--brandd:#6B4A00;--blue:#171717;--grn:#171717;--grnb:#f4f4f5;--amb:#6B4A00;--ambb:#FFF4CC}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Geist,Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--tx);background:#f4f4f5;padding:32px;font-size:14px;line-height:1.5}
 h1.pg{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
@@ -15,9 +15,9 @@ p.pg{color:var(--mut);margin-bottom:28px;max-width:760px}
 .top .ttl{font-weight:600;letter-spacing:-.01em}
 .top .sub{color:var(--mut)}
 .sp{flex:1}
-.live{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--grn);background:var(--grnb);border-radius:999px;padding:3px 10px}
-.live i{width:6px;height:6px;border-radius:50%;background:var(--grn);display:block}
-.prog{height:3px;background:var(--line);flex:none}.prog b{display:block;height:3px;background:var(--tx)}
+.live{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--brand);display:block}
+.prog{height:3px;background:var(--line);flex:none}.prog b{display:block;height:3px;background:var(--brand)}
 .proginfo{display:flex;justify-content:space-between;padding:8px 20px;color:var(--mut);font-size:12px;border-bottom:1px solid var(--line);flex:none}
 .stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 120px;min-height:0}
 .eyebrow{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:18px}
@@ -25,7 +25,7 @@ p.pg{color:var(--mut);margin-bottom:28px;max-width:760px}
 .stage p.lead{font-size:20px;line-height:1.6;color:#404040;max-width:860px;margin-bottom:26px}
 .tok{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .tok span{font:500 18px/1 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.08)}
-.t1{background:#e0efff}.t2{background:#e6f6ec}.t3{background:#fff0d6}.t4{background:#f3e8ff}.t5{background:#ffe5e5}
+.t1{background:#FFF4CC}.t2{background:#f1f1f1}.t3{background:#FFF4CC}.t4{background:#f1f1f1}.t5{background:#FFF4CC}
 .cap{color:var(--mut);font-size:13px}
 .dd{border-top:1px solid var(--line);padding:14px 20px;display:flex;gap:10px;align-items:center;flex:none;background:var(--bg2)}
 .dd .k{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
@@ -41,7 +41,7 @@ p.pg{color:var(--mut);margin-bottom:28px;max-width:760px}
 .deep .side{border-left:1px solid var(--line);background:var(--bg2);padding:24px 20px}
 .deep .side h4{font-size:12px;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:12px}
 .opt{border:1px solid var(--line);background:#fff;border-radius:8px;padding:12px;margin-bottom:10px}
-.opt.on{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}
+.opt.on{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx);background:var(--brandt)}
 .opt b{display:block;font-size:14px}.opt small{color:var(--mut)}
 .box{border:1px solid var(--line);border-radius:8px;overflow:hidden;max-width:720px;margin:6px 0 16px}
 .box table{width:100%;border-collapse:collapse;font-size:15px}
@@ -58,9 +58,9 @@ p.pg{color:var(--mut);margin-bottom:28px;max-width:760px}
 .nav .pg i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line2);flex:none}
 .nav .pg.done i{background:var(--tx);border-color:var(--tx)}
 .nav .pg.cur{background:#fff;border:1px solid var(--line2);font-weight:600;color:var(--tx)}
-.nav .pg.cur i{border-color:var(--blue);background:var(--blue)}
+.nav .pg.cur i{border-color:var(--brand);background:var(--brand)}
 .nav .pg em{margin-left:auto;font:11px ui-monospace,Menlo,monospace;color:var(--mut);font-style:normal}
-.nav .pg.poll em{color:var(--blue)}
+.nav .pg.poll em{color:var(--brandd);background:var(--brandt);border-radius:4px;padding:1px 5px}
 .centre{display:flex;flex-direction:column;min-width:0;background:#f4f4f5;padding:16px 20px;gap:12px}
 .bar{display:flex;align-items:center;gap:10px;flex:none}
 .mini{flex:1;background:#fff;border:1px solid var(--line2);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
@@ -72,7 +72,7 @@ p.pg{color:var(--mut);margin-bottom:28px;max-width:760px}
 .notes{border-left:1px solid var(--line);padding:16px 16px;overflow:hidden;background:#fff}
 .notes .blk{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.55}
 .notes .blk b{display:block;font:600 11px/1 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:8px}
-.notes .cue{background:var(--ambb);border-color:#f3d899}
+.notes .cue{background:var(--brandt);border-color:var(--brand)}
 .notes .dd2{display:flex;gap:6px;flex-wrap:wrap}
 .kpi{height:128px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr) 1.6fr;flex:none}
 .kpi>div{padding:14px 18px;border-right:1px solid var(--line)}
@@ -80,12 +80,12 @@ p.pg{color:var(--mut);margin-bottom:28px;max-width:760px}
 .kpi small{color:var(--mut);font-size:12px;display:block}
 .kpi .n{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.2}
 .kpi .n span{font-size:15px;color:var(--mut);font-weight:400}
-.mb{height:8px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}.mb b{display:block;height:8px;background:var(--tx)}
+.mb{height:8px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}.mb b{display:block;height:8px;background:var(--brand)}
 .poll .r{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:5px}
-.poll .r span{width:84px;color:#404040}.poll .r div{height:8px;background:var(--tx);border-radius:2px}.poll .r em{font-style:normal;color:var(--mut);width:18px}
+.poll .r span{width:84px;color:#404040}.poll .r div{height:8px;background:var(--tx);border-radius:2px;background:var(--brand)}.poll .r em{font-style:normal;color:var(--mut);width:18px}
 </style></head><body>
 <h1 class="pg">Bulb layout, Vercel style, light</h1>
-<p class="pg">One layout for learners and one for the instructor. Sample content is Session 1, part 1. Geist-style type, 1 px borders, white and near-white surfaces, one blue accent, no animation.</p>
+<p class="pg">Palette: black, white, four greys and one amber (#FFB800, tint #FFF4CC, dark text #6B4A00). Amber marks the live state, the current position, progress and highlights. Nothing else is coloured. One layout for learners and one for the instructor. Sample content is Session 1, part 1. Geist-style type, 1 px borders, white and near-white surfaces, one blue accent, no animation.</p>
 
 <div class="label">1 · Learner: the page the trainer is on</div>
 <div class="frame">
@@ -107,7 +107,7 @@ p.pg{color:var(--mut);margin-bottom:28px;max-width:760px}
 
 <div class="label">2 · Learner: a deep dive opened, it takes the central screen</div>
 <div class="frame">
-  <div class="top"><a href="#">← Home</a><span class="ttl">My AI journey</span><span class="sub">Session 1 · AI in context</span><span class="sp"></span><span class="live" style="color:var(--amb);background:var(--ambb)"><i style="background:var(--amb)"></i>Trainer is on page 9</span><a href="#" style="color:var(--tx)">Back to page 9</a></div>
+  <div class="top"><a href="#">← Home</a><span class="ttl">My AI journey</span><span class="sub">Session 1 · AI in context</span><span class="sp"></span><span class="live" style="background:var(--brandt);border-color:var(--brand)"><i></i>Trainer is on page 9</span><a href="#" style="color:var(--tx)">Back to page 9</a></div>
   <div class="prog"><b style="width:28%"></b></div>
   <div class="proginfo"><span>Deep dive · Part 2 · How tokens are counted</span><span>Page 9 of 32 stays saved</span></div>
   <div class="deep">
@@ -140,9 +140,9 @@ p.pg{color:var(--mut);margin-bottom:28px;max-width:760px}
       <div class="pg poll"><i></i>Vote: what fits<em>poll</em></div>
       <div class="part">Part 3 · Models and providers</div>
       <div class="pg"><i></i>Model families<em>11</em></div>
-      <div class="pg"><i></i>Predict poll<em>poll</em></div>
+      <div class="pg poll"><i></i>Predict poll<em>poll</em></div>
       <div class="part">Part 4 · Checking output</div>
-      <div class="pg"><i></i>Spot the flaw<em>poll</em></div>
+      <div class="pg poll"><i></i>Spot the flaw<em>poll</em></div>
       <div class="part">Part 5 · Agents</div><div class="part">Part 6 · Close</div></div>
     <div class="centre">
       <div class="bar"><span class="btn o">← Previous</span><span class="btn">Next page →</span><span class="sp"></span><span class="chip">Show learners this page <small>on</small></span><span class="chip">Open deep dive <small>3</small></span></div>
