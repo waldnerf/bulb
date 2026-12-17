@@ -28,3 +28,24 @@ body { margin: 0; }
 .choices button.on{background:#e8f0fe;border-color:#1a56db}.item{margin:.8rem 0}.fb{background:#f6f7f9;border-left:4px solid #889;padding:.4rem .7rem;border-radius:4px}
 .fb.good{border-color:#1a7f37;background:#eaf6ec}.fb.bad{border-color:#b42318;background:#fdecea}.artifact{background:#f6f7f9;padding:.6rem .9rem;border-radius:6px}
 .primitive textarea,.primitive input{display:block;width:100%;font:inherit;padding:.4rem;box-sizing:border-box;margin:.3rem 0}.model{white-space:pre-wrap;background:#f6f7f9;padding:.6rem;border-radius:6px}
+
+/* Live surfaces */
+.center{text-align:center;padding-top:20vh}
+.navbtn{display:block;width:100%;text-align:left;background:none;border:0;padding:.15rem .3rem;border-radius:4px;color:inherit;font:inherit;cursor:pointer}
+.navbtn:hover{background:#f0f2f5}.navbtn.on{background:#e8f0fe;font-weight:600}
+.learner{display:flex;flex-direction:column;min-height:100vh}
+.lhead,.lfoot{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 1rem;font-size:.8rem;color:#555;background:#f6f7f9}
+.lbody{flex:1;padding:1rem;max-width:42rem;width:100%;margin:0 auto}
+.display{min-height:100vh;padding:3rem 5vw;font-size:1.6rem;line-height:1.5;background:#fff;color:#111}
+.display .primitive{font-size:1.3rem}
+.cockpit{display:grid;grid-template-columns:260px minmax(0,1fr) 380px;height:100vh}
+.cockpit .navpanel{max-height:100vh}
+.cstage{overflow:auto;padding:.75rem 1rem}.cnotes{overflow:auto;border-left:1px solid #ddd;padding:.75rem 1rem;font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.6rem}.bar .links{margin-left:auto}
+.bar .over{color:#b3261e;font-weight:600}
+.mirror{border:2px solid #333;border-radius:6px;padding:1rem;background:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem}.tabs button{font-size:.8rem}.tabs button.on{background:#e8f0fe;font-weight:600}
+.cues{list-style:none;padding:0;margin:0}.cues li{padding:.4rem .5rem;border-left:3px solid transparent;margin-bottom:.3rem}
+.cues li.now{border-left-color:#1a73e8;background:#e8f0fe}.cues li.done{opacity:.5}.cues b{font-variant-numeric:tabular-nums;margin-right:.4rem}
+.note{background:#fdf6e6;border:1px dashed #c9a23a;padding:.5rem;border-radius:4px;font-size:.85rem}
+@media (max-width:900px){.cockpit{grid-template-columns:1fr;height:auto}}

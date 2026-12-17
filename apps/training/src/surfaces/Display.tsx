@@ -1,16 +1,20 @@
-import { useEffect } from "react";
-import { Md, useDeck } from "./shared";
+import { useParams } from "react-router-dom";
+import { loadDeck, type Deck } from "../lib/deck";
+import { useLive } from "../lib/session";
+import { NodeView } from "./NodeView";
 
-/** Display surface: projector. Displayed elements only; arrow keys navigate. */
+/** Projector view: the active screen at presentation size, read-only. */
 export default function Display() {
-  const { screen, setI } = useDeck();
-  useEffect(() => {
-    const h = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") setI((c) => c + 1);
-      if (e.key === "ArrowLeft") setI((c) => c - 1);
-    };
-    window.addEventListener("keydown", h);
-    return () => window.removeEventListener("keydown", h);
-  });
-  return <main className="display">{screen ? <Md>{screen.displayedElements}</Md> : <p>No screens yet.</p>}</main>;
+  const { slug = "" } = useParams();
+  const deck = loadDeck(slug);
+  if (!deck) return <main className="page"><p>No published package for “{slug}”.</p></main>;
+  return <DisplayView slug={slug} deck={deck} />;
+}
+
+function DisplayView({ slug, deck }: { slug: string; deck: Deck }) {
+  const { p, all } = deck;
+  const { state } = useLive(slug, all[0]?.id ?? "");
+  const cur = all.find((n) => n.id === state.nodeId) ?? all[0];
+  if (state.status !== "live") return <main className="display center"><h1>{p.title}</h1></main>;
+  return <main className="display"><NodeView key={cur.id} slug={slug} nodeId={cur.id} hasPrimitive={cur.hasPrimitive} /></main>;
 }

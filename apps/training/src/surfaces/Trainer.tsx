@@ -1,30 +1,71 @@
-import { Md, useDeck } from "./shared";
+import { useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { loadDeck, type Deck } from "../lib/deck";
+import { getTrainerHtml } from "../lib/pathway";
+import { actions, elapsedMs, mmss, useLive, useNow, usePresence } from "../lib/session";
+import { parseCues, splitTrainer } from "../lib/trainerPanes";
+import { NavPanel } from "./NavPanel";
+import { NodeView } from "./NodeView";
 
-/** Trainer surface: everything, including private notes and facilitation cues. */
+const TABS = [["script", "Script"], ["engagement kpis", "Engagement KPIs"], ["deep dive", "Deep dive"], ["trainer screen", "Trainer screen"], ["facilitation cue", "Facilitation cue"], ["sources and checks", "Sources"]] as const;
+
+/** Trainer cockpit: navigation panel, timer, stage preview with controls, script, KPIs, deep dive. */
 export default function Trainer() {
-  const { journey, session, screen, i, n, setI, sessionId, setSessionId } = useDeck();
-  if (!journey || !session) return <p className="page">Journey not found.</p>;
-  const total = session.screens.reduce((a, s) => a + s.durationMin, 0);
+  const { slug = "" } = useParams();
+  const deck = loadDeck(slug);
+  if (!deck) return <main className="page"><p>No published package for “{slug}”.</p></main>;
+  return <TrainerView slug={slug} deck={deck} />;
+}
+
+function TrainerView({ slug, deck }: { slug: string; deck: Deck }) {
+  const { p, all } = deck;
+  const first = all[0]?.id ?? "";
+  const { state, commit } = useLive(slug, first);
+  const connected = usePresence(slug, "trainer");
+  const now = useNow(state.running);
+  const [tab, setTab] = useState<(typeof TABS)[number][0]>("script");
+  const idx = Math.max(0, all.findIndex((n) => n.id === state.nodeId));
+  const cur = all[idx];
+  const panes = useMemo(() => splitTrainer(getTrainerHtml(slug, cur.id)), [slug, cur.id]);
+  const cues = useMemo(() => parseCues(panes["script"] ?? ""), [panes]);
+  const el = elapsedMs(state, now);
+  const sec = el / 1000;
+  const activeCue = cues.reduce((a, c, k) => (c.at <= sec ? k : a), -1);
+  const live = state.status === "live";
+  const go = (k: number) => commit(actions.goto(all[Math.max(0, Math.min(all.length - 1, k))].id));
+  const over = el / 60000 > cur.durationMin;
+
   return (
-    <main className="page">
-      <h1>{journey.title} · Trainer</h1>
-      <select value={sessionId} onChange={(e) => setSessionId(e.target.value)}>
-        {journey.sessions.map((s) => <option key={s.sessionId} value={s.sessionId}>{s.sessionId} – {s.title}</option>)}
-      </select>
-      <p>Planned {total} / {session.budgetMin} min{session.suggestedBreakMin ? ` · suggested break ${session.suggestedBreakMin} min` : ""}</p>
-      {screen ? (
-        <>
-          <h2>{screen.screenId} ({i + 1}/{n}) · {screen.interactionType} · {screen.durationMin} min · <em>{screen.status}</em></h2>
-          <div className="card"><h3>Attendee view</h3><Md>{screen.attendeeView}</Md></div>
-          <div className="card"><h3>Displayed elements</h3><Md>{screen.displayedElements}</Md></div>
-          <aside className="notes"><h3>Trainer notes</h3><Md>{screen.trainerNotes}</Md></aside>
-          <aside className="notes"><h3>Facilitation cue</h3><Md>{screen.facilitationCue}</Md></aside>
-        </>
-      ) : <p>No screens yet.</p>}
-      <div className="row">
-        <button disabled={i === 0} onClick={() => setI((c) => c - 1)}>Prev</button>
-        <button disabled={i >= n - 1} onClick={() => setI((c) => c + 1)}>Next</button>
-      </div>
-    </main>
+    <div className="cockpit">
+      <NavPanel p={p} curId={cur.id} onSelect={(id) => commit(actions.goto(id))} spent={{ ...state.spent, [cur.id]: (state.spent[cur.id] ?? 0) + el }} />
+      <main className="cstage">
+        <div className="bar">
+          <strong>{state.status === "idle" ? "Not started" : state.status === "live" ? "Live" : "Ended"}</strong>
+          <span>{connected} connected</span>
+          <span className={over ? "over" : ""}>Screen {mmss(el)} / {cur.durationMin}:00</span>
+          {state.status !== "live"
+            ? <button type="button" onClick={() => commit(actions.start)}>{state.status === "ended" ? "Restart" : "Start session"}</button>
+            : <button type="button" onClick={() => commit(actions.end)}>End session</button>}
+          {live && (state.running ? <button type="button" onClick={() => commit(actions.pause)}>Pause</button> : <button type="button" onClick={() => commit(actions.resume)}>Resume</button>)}
+          {live && <button type="button" onClick={() => commit(actions.resetTimer)}>Reset timer</button>}
+          <button type="button" onClick={() => commit(actions.reset(first))}>New session</button>
+        </div>
+        <div className="bar">
+          <button type="button" disabled={idx === 0} onClick={() => go(idx - 1)}>Previous</button>
+          <span>Screen {idx + 1} of {all.length}</span>
+          <button type="button" disabled={idx === all.length - 1} onClick={() => go(idx + 1)}>Next</button>
+          {cur.hasPrimitive && <button type="button" disabled title="Group results need responses, built in phase 3">Reveal results (phase 3)</button>}
+          <span className="links"><Link to={`/display/${slug}`} target="_blank">Stage display</Link> · <Link to={`/learner/${slug}`} target="_blank">Learner screen</Link></span>
+        </div>
+        <section className="mirror" aria-label="Stage preview"><NodeView key={cur.id} slug={slug} nodeId={cur.id} hasPrimitive={cur.hasPrimitive} /></section>
+      </main>
+      <aside className="cnotes">
+        <div className="tabs" role="tablist">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>)}</div>
+        {tab === "script" && cues.length > 0
+          ? <ol className="cues">{cues.map((c, k) => <li key={k} className={k === activeCue ? "now" : k < activeCue ? "done" : ""}><b>{mmss(c.at * 1000)}</b> {c.text}</li>)}</ol>
+          : <div className="prose" dangerouslySetInnerHTML={{ __html: panes[tab] ?? "<p>Nothing written for this screen.</p>" }} />}
+        {tab === "engagement kpis" && <p className="note">Live metrics (submitted share, option distribution) appear here once responses are collected (phase 3). The triggers above are the authored guide.</p>}
+      </aside>
+    </div>
   );
 }

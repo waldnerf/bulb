@@ -206,7 +206,7 @@ Also ruled: Vercel plus Supabase; Supabase free plan for now.
 | Phase | Scope | Days |
 |---|---|---|
 | 0 Done | Package v2, publisher, schemas, interactive graphics, six interaction widgets, preview | n/a |
-| 1 | Learner, stage and trainer cockpit on package v2 with local sync; navigation panel, timer, script cues, reveal; D1 | 4 to 5 |
+| 1 **Done** | Learner, stage and trainer cockpit on package v2 with local sync (one browser): generated navigation panel with time per topic, timer, timestamped script cues, KPI, deep dive and cue panes, connected count, start and end. The Reveal button waits for phase 3 (no responses yet). D1 done | n/a |
 | 2 | Supabase: auth, sessions, Realtime channel, join, reconnect | 4 to 5 |
 | 3 | Responses, tallies, KPI pane, private content and keys with reveal, publisher split (5.3) | 4 to 5 |
 | 4 | Scratchpad and export, admin tables, assignments, theme tokens | 3 to 4 |

@@ -1,5 +1,5 @@
 import { Link, Route, Routes } from "react-router-dom";
-import { journeys } from "./lib/journeys";
+import { pathways } from "./lib/pathway";
 import Trainer from "./surfaces/Trainer";
 import Learner from "./surfaces/Learner";
 import Display from "./surfaces/Display";
@@ -9,15 +9,16 @@ function Home() {
   return (
     <main className="page">
       <h1>Bulb</h1>
-      {journeys.length === 0 && <p>No journeys yet. Run <code>npm run export:content</code>.</p>}
-      {journeys.map((j) => (
-        <section key={j.slug} className="card">
-          <h2>{j.title}</h2>
-          <p>{j.audience}</p>
+      {pathways.length === 0 && <p>No pathways yet. Run <code>python3 scripts/publish_journey.py</code>.</p>}
+      {pathways.map((p) => (
+        <section key={p.slug} className="card">
+          <h2>{p.title}</h2>
+          <p>{p.audience}</p>
           <nav className="row">
-            <Link to={`/trainer/${j.slug}`}>Trainer</Link>
-            <Link to={`/learner/${j.slug}`}>Learner</Link>
-            <Link to={`/display/${j.slug}`}>Display</Link>
+            <Link to={`/trainer/${p.slug}`}>Trainer</Link>
+            <Link to={`/learner/${p.slug}`}>Learner</Link>
+            <Link to={`/display/${p.slug}`}>Stage display</Link>
+            <Link to={`/preview/${p.slug}`}>Preview</Link>
           </nav>
         </section>
       ))}

@@ -49,8 +49,21 @@ def load_yaml(text: str, where: str):
         raise PublishError(f"{where}: block is not valid YAML ({str(e).splitlines()[0]})")
 
 
+_LIST = re.compile(r"^\s*([-*]|\d+[.)])\s+")
+
+
 def md(text: str) -> str:
-    return markdown.markdown(text.strip(), extensions=["tables", "sane_lists"])
+    """Markdown to HTML. A list straight after a paragraph line gets its blank line, as authors write it."""
+    out, fence = [], False
+    for ln in text.strip().split("\n"):
+        if ln.lstrip().startswith("```"):
+            fence = not fence
+        if not fence and out and _LIST.match(ln) and out[-1].strip() and not _LIST.match(out[-1]) and not out[-1].startswith((" ", "\t", "|", ">")):
+            out.append("")
+        elif not fence and out and ln.strip() and not _LIST.match(ln) and _LIST.match(out[-1]) and not ln.startswith((" ", "\t", "|", ">")):
+            out.append("")
+        out.append(ln)
+    return markdown.markdown("\n".join(out), extensions=["tables", "sane_lists"])
 
 
 def parse_screen(path: Path) -> dict:

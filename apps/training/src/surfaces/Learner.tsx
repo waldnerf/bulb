@@ -1,18 +1,29 @@
-import { Md, useDeck } from "./shared";
+import { useParams } from "react-router-dom";
+import { loadDeck, type Deck } from "../lib/deck";
+import { useLive, usePresence } from "../lib/session";
+import { NodeView } from "./NodeView";
 
-/** Learner surface: attendee view only, mobile-first, self-paced. */
+/** Attendee screen: follows the trainer's active screen. */
 export default function Learner() {
-  const { journey, session, screen, i, n, setI } = useDeck();
-  if (!journey || !session) return <p className="page">Journey not found.</p>;
+  const { slug = "" } = useParams();
+  const deck = loadDeck(slug);
+  if (!deck) return <main className="page"><p>No published package for “{slug}”.</p></main>;
+  return <LearnerView slug={slug} deck={deck} />;
+}
+
+function LearnerView({ slug, deck }: { slug: string; deck: Deck }) {
+  const { p, all, sessionOf, topicOf } = deck;
+  const { state } = useLive(slug, all[0]?.id ?? "");
+  usePresence(slug, "learner");
+  const cur = all.find((n) => n.id === state.nodeId) ?? all[0];
+  if (state.status === "idle") return <main className="page narrow center"><h1>{p.title}</h1><p>Waiting for the trainer to start the session.</p></main>;
+  if (state.status === "ended") return <main className="page narrow center"><h1>Session ended</h1><p>Thank you for taking part.</p></main>;
+  const i = all.indexOf(cur) + 1;
   return (
-    <main className="page narrow">
-      <h1>{session.title}</h1>
-      {screen ? <div className="card"><Md>{screen.attendeeView}</Md></div> : <p>No screens yet.</p>}
-      <div className="row">
-        <button disabled={i === 0} onClick={() => setI((c) => c - 1)}>Back</button>
-        <span>{i + 1}/{n}</span>
-        <button disabled={i >= n - 1} onClick={() => setI((c) => c + 1)}>Next</button>
-      </div>
-    </main>
+    <div className="learner">
+      <header className="lhead"><span>{p.title} › {sessionOf(cur.id)} › {topicOf(cur.id)}</span><span>Screen {i} of {all.length} · {cur.durationMin} min</span></header>
+      <main className="lbody"><NodeView key={cur.id} slug={slug} nodeId={cur.id} hasPrimitive={cur.hasPrimitive} /></main>
+      <footer className="lfoot"><span>Connected to the trainer (this browser)</span></footer>
+    </div>
   );
 }
