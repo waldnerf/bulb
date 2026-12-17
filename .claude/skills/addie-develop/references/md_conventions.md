@@ -23,7 +23,7 @@ One fenced `interaction` block, YAML, under `### Interaction`. Common fields: `t
 |---|---|
 | diagnostic_poll | `items` (each `id`, `text`, `kind: rating or true_false or choice`, `options`, `key` or `none`), `reveal: after_submit or trainer_reveals`, `anonymous: true` |
 | decision_scenario | `situation`, `options` (each `id`, `text`, `consequence`), `rationale_prompt`. When the situation holds several decisions, use `items` (each `id`, `text`, `choices`, `key`, `consequence`) in place of `options`. |
-| spot_the_flaw | `artifact` (text), `statements` (each `id`, `text`, `verdict: supported or unsupported`, `why`) |
+| spot_the_flaw | `artifact` (text), `statements` (each `id`, `text`, `verdict: supported or unsupported`, `why`). Optional: `confidence: {scale: [1, 5]}` to rate confidence per statement, and `omissions` (each `id`, `prompt`, `key`) for something the text leaves out. |
 | compare_and_rank | `items` (each `id`, `text`), `constraint`, `key` (order or pick), `why_per_item` |
 | before_after_rewrite | `rough_draft`, `model_rewrite`, `checklist` (each `id`, `text`, `why`) |
 | tradeoff_slider_or_toggles | `controls` (each `id`, `label`, `values`), `outcomes` (rule per setting) |
