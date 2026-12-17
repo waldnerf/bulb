@@ -13,7 +13,7 @@ Use this skill to publish a journey to the training app (`apps/training`). It is
 - **Transparency:** list everything skipped and why.
 
 ## Rules
-- Every screen `interaction_type` must be a known primitive from `./style/interactions-primitives.md` (interactive: `diagnostic_poll`, `decision_scenario`, `spot_the_flaw`, `compare_and_rank`, `before_after_rewrite`, `tradeoff_slider_or_toggles`, `copy_prompt_sandbox`, `live_prompt_chat`, `commitment_card`; deep-dive: `story_beat`, `anatomy_breakdown`, `mental_model_explainer`, `failure_mode_case`, `side_by_side_contrast`, `guided_walkthrough`, `faq_or_objection_drill`, `debrief_and_synthesis`). Unknown types stop publication with the screen id.
+- Every screen `interaction_type` must be a known primitive from `./style/interactions-primitives.md` (interactive: `diagnostic_poll`, `decision_scenario`, `spot_the_flaw`, `compare_and_rank`, `before_after_rewrite`, `tradeoff_slider_or_toggles`, `copy_prompt_sandbox`, `live_prompt_chat` (deferred until LLM feedback exists), `commitment_card`; deep-dive: `story_beat`, `anatomy_breakdown`, `mental_model_explainer`, `failure_mode_case`, `side_by_side_contrast`, `guided_walkthrough`, `faq_or_objection_drill`, `debrief_and_synthesis`). Unknown types stop publication with the screen id.
 - Only publish screens whose status is `approved` or `in_review`. Skip `draft`, `changes_needed`, `stale_upstream`, `rework_late` unless the user asks to include them, and report them.
 - HTML is plain prose HTML (headings, paragraphs, lists, tables, images). No scripts, inline event handlers or iframes.
 - Interactions are JSON primitives, never HTML. Authored feedback (answer keys, explanations, consequences) goes inside the primitive JSON.

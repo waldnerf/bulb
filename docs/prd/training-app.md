@@ -1,12 +1,12 @@
 # PRD: Training App (live delivery of learning pathways)
 
-Status: Draft v2. Primitive and KPI lists received (sections 7 and 9). Two conflicts with earlier decisions need an owner ruling (section 13, items 1 and 2).
+Status: Draft v3. Primitive and KPI lists received (sections 7 and 9). Conflicts C1 and C2 ruled (section 13).
 
 ## 1. Purpose
 
 A web app for delivering live, trainer-led learning sessions. Learners sign in and see the pathways assigned to them; in a live session the trainer drives while attendees follow in sync on their own device. Content is produced independently by the ADDIE workflow and handed over as a content package; the app does not depend on ADDIE internals.
 
-**Non-goals (MVP):** self-paced mode, learner self-enrolment, user groups/cohorts, scheduling (sessions are started ad hoc, no calendar), per-person answer storage (but see conflict C1), multi-language UI, EU-region or client-specific compliance, per-pathway custom code.
+**Non-goals (MVP):** self-paced mode, learner self-enrolment, user groups/cohorts, scheduling (sessions are started ad hoc, no calendar), LLM-generated feedback (designed for, built after MVP), multi-language UI, EU-region or client-specific compliance, per-pathway custom code.
 
 ## 2. Decisions from discovery
 
@@ -23,13 +23,13 @@ A web app for delivering live, trainer-led learning sessions. Learners sign in a
 | Scale | Design for up to ~100 attendees per session |
 | Content delivery | **Files in the repo**; app is rebuilt/redeployed to pick up content |
 | Content format | HTML for prose, **JSON for interactive primitives** |
-| Exercise feedback | Authored in the content (answer keys, explanations); no live AI |
-| Learner data kept | Progress, scratchpad, commitments. Poll/quiz answers are shown aggregated and not stored per person |
+| Exercise feedback | Authored in the content (answer keys, explanations, model answers) for MVP. LLM feedback is a planned later capability, **not prioritised for MVP** |
+| Learner data kept | **All telemetry per person** (every captured field in section 7), plus progress, scratchpad and commitments. Trainer views show aggregates by default |
 | Scratchpad export | Download Markdown/PDF; also kept in the learner's account |
 | Trainer screens | Separate synced windows, plus a combined cockpit page |
 | UI customization | **Theme tokens only**, per pathway |
 | Language | English only; UI strings centralised for later translation |
-| Privacy | Minimal data, no tracking, delete on request |
+| Privacy | Good practice: collect only the telemetry listed, no third-party tracking, per-learner delete on request, retention period to be set (C1 follow-up) |
 
 ## 3. Users and roles
 
@@ -47,7 +47,7 @@ A web app for delivering live, trainer-led learning sessions. Learners sign in a
    - `theme.json`: per-pathway design tokens (see 8).
    Validated by a schema at build time; invalid packages fail the build.
 2. **Realtime state broker (Supabase Realtime).** One channel per live session broadcasts: `active_node_id`, timer state, unlocked/revealed interactions, and trainer messages. Presence tracks who is connected. Late joiners fetch the current state on connect and then follow events.
-3. **Responses.** Attendee interactions are written through a database function that updates **aggregate tallies** and sets a per-user `responded` flag for the node. Individual answer content is not retained. Row-level security restricts each user to their own rows and trainers to their own sessions.
+3. **Responses.** Every telemetry event listed in section 7 is stored per person (`responses`) and rolled up into aggregate tallies for the trainer view. Row-level security restricts each learner to their own rows and trainers to the sessions they run; admins can delete a learner's data on request.
 4. **Learner screen (one).** Distraction-free full-viewport rendering of the active node plus the personal scratchpad drawer.
 5. **Trainer windows (several), each its own URL, all synced to the same session:**
    - **Stage mirror:** exactly what attendees see.
@@ -86,7 +86,7 @@ Live KPIs defined per primitive (section 9), plus connected count and overall pa
 - Free-plan awareness: keep per-session messages and connections within limits; degrade gracefully (e.g., throttle telemetry updates) rather than fail.
 
 ## 7. Primitives
-Every beat is a typed JSON primitive rendered by a templated React component. Authored feedback ships inside the JSON unless stated otherwise (see C2). The names below are the canonical `interaction_type` values used by ADDIE (`style/interactions-primitives.md`).
+Every beat is a typed JSON primitive rendered by a templated React component. Authored feedback ships inside the JSON. LLM feedback is a later capability (C2). The names below are the canonical `interaction_type` values used by ADDIE (`style/interactions-primitives.md`).
 
 ### 7.1 Interactive primitives (9)
 | Primitive | What it does | Telemetry captured | Metrics computed |
@@ -100,6 +100,8 @@ Every beat is a typed JSON primitive rendered by a templated React component. Au
 | `copy_prompt_sandbox` | Learner copies a bracketed prompt for their own AI tool and reports back | copied_prompt, outcome_note_submitted, completed | Copy rate, external-run report-back rate, personal-feedback rate |
 | `live_prompt_chat` | Embedded chat where the learner prompts directly and gets prompt feedback | prompt_sent_count, latest_prompt_or_outcome, feedback_received, completed | Active chatters %, avg prompts sent, learners receiving feedback % |
 | `commitment_card` | Practical pledge naming a real-work habit/check and trigger | habit_text, trigger_text, completed | Commitment completion rate, trigger+action completeness % |
+
+**MVP scope note:** `live_prompt_chat` is **deferred** until the LLM connection is built (it cannot work without it). `before_after_rewrite` ships in the MVP with authored feedback (a model rewrite plus a checklist the learner self-assesses against); its "feedback turns per learner" metric starts at 0 and becomes meaningful when LLM feedback arrives. Config schemas reserve a `feedback.mode` field (`authored` now, `llm` later) so content does not change when the LLM is added.
 
 ### 7.2 Deep-dive primitives (8, read-only)
 All capture `viewed`, `completed`; metrics are completion rate and participation across topic screens (`debrief_and_synthesis`: session wrap-up participation).
@@ -119,10 +121,10 @@ JSON config schema, attendee view, trainer view, emitted events, stored fields, 
 ## 9. Participation KPIs
 Defined per primitive in 7.1 and 7.2. Common plumbing for all: connected count, started/completed counts, response timing. Trainer telemetry window shows, for the active node, the primitive's own metrics (distribution bars, completion rate, feedback-delivered rate, etc.) plus session-level continuity (participation across topic screens, wrap-up participation).
 
-Two metric families need data beyond counts: *avg flaws identified*, *avg prompts sent*, *feedback turns per learner*, *trigger+action completeness %*, *final setting distribution %*. These can be kept as running aggregates (sum and count) without storing per-person content. Free-text fields (rationale, reason_note, rewrite_text, outcome_note, habit/trigger text, latest prompt) are what conflicts with the "no per-person answers" decision (C1).
+Because all telemetry is stored per person, every metric is computed directly from `responses` and `node_progress`; running aggregates are only a performance optimisation for the live trainer view.
 
 ## 10. Data model (Supabase, indicative)
-`profiles(user_id, role, display_name)` · `pathways(slug, title, content_version)` · `assignments(user_id, pathway_slug)` · `sessions(id, pathway_slug, trainer_id, status, started_at, ended_at)` · `session_state(session_id, active_node_id, timer, unlocked)` · `node_progress(session_id, user_id, node_id, started, completed)` · `tallies(session_id, node_id, primitive_id, key, count, sum)` · `responses(session_id, user_id, node_id, primitive_id, payload)` *(only if C1 is ruled yes; free-text primitives only)* · `scratchpads(session_id, user_id, body, commitments, updated_at)`.
+`profiles(user_id, role, display_name)` · `pathways(slug, title, content_version)` · `assignments(user_id, pathway_slug)` · `sessions(id, pathway_slug, trainer_id, status, started_at, ended_at)` · `session_state(session_id, active_node_id, timer, unlocked)` · `node_progress(session_id, user_id, node_id, started, completed)` · `tallies(session_id, node_id, primitive_id, key, count, sum)` · `responses(session_id, user_id, node_id, primitive_id, event, payload, created_at)` *(all telemetry events from section 7)* · `scratchpads(session_id, user_id, body, commitments, updated_at)`.
 
 ## 11. ADDIE to app: the conversion skill
 ADDIE stays independent of the app. A new repo-wide skill, **`addie-publish`** (`.claude/skills/addie-publish/SKILL.md`), converts a journey's outputs into the app's content package and adds it to the web app.
@@ -140,7 +142,8 @@ The tracker UI (separate PRD) is unaffected; it reads journeys, not the publishe
 ## 12. Acceptance criteria (MVP)
 1. A learner signs in by magic link and sees only their assigned pathways.
 2. A trainer starts a session; an attendee joins and sees the active node within ~1 s; jumping nodes updates all attendees.
-3. A poll/quiz shows live participation and an aggregated distribution to the trainer, and a reveal to attendees; no per-person answer is retained.
+3. A poll/quiz shows live participation and an aggregated distribution to the trainer, and a reveal to attendees; each learner's telemetry is stored against them and is visible only to them, the session's trainer and admins.
+3b. Deleting a learner removes their `responses`, `node_progress` and `scratchpads`.
 4. Stage, notes, navigator and telemetry open as separate synced windows and as one cockpit page.
 5. A reconnecting attendee returns to the current node with scratchpad intact.
 6. Scratchpad exports as Markdown and PDF at session end.
@@ -148,14 +151,14 @@ The tracker UI (separate PRD) is unaffected; it reads journeys, not the publishe
 8. A malformed content package fails validation with a clear error; scripts in HTML never execute.
 9. A 100-attendee rehearsal stays within the Supabase plan limits.
 
-## 13. Conflicts needing a ruling, and open questions
+## 13. Rulings and open questions
 
-**C1. Per-person data.** The telemetry lists capture free text per learner (rationale, reason_note, rewrite_text, outcome_note, habit/trigger text, latest prompt). Earlier decision: answers are not stored per person. Both cannot hold. Recommended resolution: store per-person payloads **only for free-text primitives** in `responses` (needed anyway for scratchpad and commitments), keep choice-type primitives as aggregates, and delete responses a fixed time after the session.
+**C1 (ruled): store all telemetry per person.** Follow-ups: set a retention period (suggest 12 months after session end, configurable), show learners what is stored about them, and state in the sign-in flow that responses are visible to the trainer.
 
-**C2. Feedback source.** "Feedback authored in the content" cannot cover `live_prompt_chat` ("gets prompt feedback") or `before_after_rewrite` (feedback turns per learner), which respond to arbitrary learner text. Options: Claude-generated via a server-side function (needs API key, budget and data-handling rules), trainer-provided, or authored model answer plus checklist the learner self-assesses against.
+**C2 (ruled): LLM feedback comes via a server-side connection, not prioritised for MVP.** MVP uses authored feedback; `live_prompt_chat` is deferred; `before_after_rewrite` uses authored model answer plus self-assess checklist. When built: server-side function only (key never in the browser), rubric supplied by the content, usage budget and rate limit per learner, and a rule on what may be pasted.
 
-Other open questions:
-1. What are the "other backend calls" from ADDIE? Does anything flow back to `addie-evaluate`, and how?
-2. Supabase free plan fit for real client sessions (pause on inactivity, connection caps): plan a paid tier from first live run?
+Open questions:
+1. What are the "other backend calls" from ADDIE? Does anything flow back to `addie-evaluate`? (Now feasible, since per-person telemetry exists; define the export.)
+2. Supabase free plan fit for real client sessions (pause on inactivity, connection caps): plan a paid tier from the first live run?
 3. Hosting and deployment owner (static host plus Supabase)?
-4. `copy_prompt_sandbox` and `live_prompt_chat` involve the learner's own AI tools or ours: any restrictions on what may be pasted?
+4. Retention period and who may view per-learner data (trainer of that session only, or any trainer)?
