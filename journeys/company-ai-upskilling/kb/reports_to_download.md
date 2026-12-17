@@ -46,6 +46,7 @@ Download these to confirm the numbers before they reach learner-facing content.
 | 25 | [EIOPA Opinion on AI governance and risk management](https://www.eiopa.europa.eu/publications/opinion-artificial-intelligence-governance-and-risk-management_en) | Whether it covers generative AI use by staff |
 | 26 | [EDPB ChatGPT taskforce report](https://edpb.europa.eu:443/system/files/2024-05/edpb_20240523_report_chatgpt_taskforce_en.pdf) and the EDPB opinion on AI models | Confirm what is and is not said about personal data in prompts |
 | 27 | [Long and Magerko competency model](https://arxiv.org/pdf/2108.05809) | The full list of 17 competencies |
+| 28a | [Anthropic AI Fluency Framework: overview](https://www.anthropic.com/ai-fluency/overview), the course on [Coursera](https://www.coursera.org/learn/ai-fluency-framework-foundations) (free, may ask you to sign in) and the framework and cheat-sheet PDFs linked from the overview (search results showed files on www-cdn.anthropic.com, not opened) | Exact definitions of the sub-parts of each D, and the cheat sheet |
 | 28 | [McKinsey, AI fluency](https://www.mckinsey.com/capabilities/people-and-organization/our-insights/ai-fluency-the-next-foundation-of-us-economic-competitiveness) and [US DOL AI Literacy Framework](https://www.dol.gov/sites/dolgov/files/ETA/advisories/TEN/2025/TEN%2007-25/Attachment%20I%20(Accessible%20PDF).pdf) | Definitions and skill lists for the coverage check |
 
 ## Still missing and not findable by search
