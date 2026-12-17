@@ -17,6 +17,7 @@ Use this skill to evaluate learning outcomes, participant feedback, and session 
 ## Core Rules
 - **Multi-level feedback routing:** Evaluation findings can point to any level (`analysis`, `design`, `session`, `topic`, `screen_plan`, `screen`, `implement`, `evaluate`) using whatever note/feedback format the user supplies.
 - **Late feedback tracking:** Any feedback targeting an already-reviewed or already-taught item is recorded with `timing: "late_feedback"` and its `target_rev`, marking affected items `rework_late` or `stale_upstream` without losing historical versions.
+- **Lightweight Persona Sanity Check:** When reviewing screens or learner evidence against the persona in `01_analysis.md`, ask three questions: (1) *Credibility* — did the situation feel realistic for this person's work? (2) *Clarity & load* — was it clear on a first read, without unexplained jargon or clutter? (3) *Action & feedback* — was the required step obvious, and did feedback help them succeed? Log issues as open comments with `format: "persona_check"` (plus `timing: "late_feedback"` + `target_rev` for already-approved work).
 - **Lightweight & practical:** Focus on what worked, where learners got stuck or disengaged, how skills/outcomes showed up, and what to refine next.
 
 ## Execution Steps
