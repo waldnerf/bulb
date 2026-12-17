@@ -23,7 +23,7 @@ updated: 2026-12-17
 
 ## Coverage
 
-- A keyword search found every one of the 40 ideas in the draft. This is a text match, not a judgement that each idea is taught well. Deep learning appears only as a deep dive, as planned.
+- A keyword search found every one of the 38 ideas in the draft. This is a text match, not a judgement that each idea is taught well. Deep learning appears only as a deep dive, as planned.
 - Ideas that rest on a single sentence and may be thin: reasoning models, autonomy, the suggestion the person accepts, two moments.
 
 ## Density

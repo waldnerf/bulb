@@ -37,7 +37,7 @@ AI is not new, but generative AI changed what it produces: words, not scores. Th
 | Objective | Define and use | Recognise only | Skills (observable) | Anchor |
 |---|---|---|---|---|
 | **1. Place generative AI among other kinds of AI and software** | generative AI | AI, machine learning, predictive analytics, chatbot, rule-based software | Sorts a tool or a task into the right kind. Says what is different about generative AI. | Design table (skill: tell an assistant apart from search, office tools, automation). Long and Magerko "what is AI" theme: full list not opened yet. |
-| **2. Explain how a language model produces text, what it sees, and what follows** | language model, token, context window, prompt, system prompt, hallucination | small language model, reasoning model, provider and model family (dated examples) | Explains why a fluent answer is not a supported one. Says what the model sees (instructions, prompt, files, all inside the context window) and why tokens matter (limits, cost, speed, long inputs). Says what "does it think" means and why it is debated. Tells model families apart by size, speed, data handling and a thinking option. | 4D: platform awareness (a sub-part of Delegation); Discernment on process, for the thinking question. |
+| **2. Explain how a language model produces text, what it sees, and what follows** | language model, token, context window, prompt, system prompt, hallucination | small language model, reasoning model, provider and model family (dated examples) | Explains why a fluent answer is not a supported one. Says what the model sees (instructions, prompt, files, all inside the context window) and why tokens matter (limits, cost, speed, long inputs). Tells model families apart by size, speed, data handling and a thinking option. | 4D: platform awareness (a sub-part of Delegation); Discernment on process, for the thinking question. |
 | **3. Describe what agentic AI adds and what a person still decides** | AI agent | autonomy, agentic AI, oversight | Tells an assistant from an agent by what it does on its own. Names what stays with the person. | 4D: Delegation (what to hand over) and Diligence (accountability). |
 
 Deferred to Session 2: the working loop, the three quick checks, the 4D names, the five parts of a request. Session 2's load must be checked before this is final.
@@ -75,8 +75,7 @@ Objective numbers show which objective each idea serves. "Found in" is a pointer
 | No lookup unless connected | Does not look facts up unless connected to a source. | Next-text prediction, AI assistant | 2 | Target | 9 | `s1_ai_in_context.md` |
 | Connected sources and citations | Search or supplied documents can be attached. Errors still occur. | AI assistant, No lookup unless connected | 2 | Enabling | 10 | `s1_ai_in_context.md` |
 | The tools compared | Rule-based software, web search, AI search, office tools and an assistant give different kinds of answer. | Rule-based software, AI assistant, Connected sources and citations | 1 | Target (design-table skill) | 11 | `s1_ai_in_context.md` |
-| Does it think? | Language models do not think the way people do. They produce text that looks like thinking. Whether this counts as thinking is debated. | Next-text prediction, Plausible, not checked | 2 | Target | 9 | `course_benchmark.md` (blogs, preprints) |
-| Reasoning models | Models that spend extra computation on steps before answering. The shown steps may not match what produced the answer. | Does it think?, Large language model | 2 | Recognise | 10 | `course_benchmark.md`; one finding second-hand |
+| Reasoning models | Models that spend extra computation on steps before answering. The shown steps may not match what produced the answer. | Large language model | 2 | Recognise | 10 | `course_benchmark.md`; one finding second-hand |
 | Autonomy | How much a system acts on its own: waits for a prompt, or plans and acts across steps. | AI assistant | 3 | Recognise | 9 | `course_benchmark.md` (arXiv survey, not a standard) |
 | AI agent | A system that uses a language model as one tool to carry out several steps toward a goal. | AI assistant, Autonomy | 3 | Target | 10 | `course_benchmark.md` (IBM, vendor) |
 | Agentic AI | The approach in which agents plan and act with some autonomy and hand back to a person where needed. | AI agent | 3 | Recognise | 11 | `course_benchmark.md` (vendors) |
@@ -91,11 +90,11 @@ Objective numbers show which objective each idea serves. "Found in" is a pointer
 | The suggestion the person accepts | Every suggestion, from a phone keyboard to an agent's step, is accepted or rejected by a person. The closing idea. | What stays with the person, Autonomy | 3 | Target | 11 | Course reading |
 | Two moments: it writes, then it acts | Late 2022: the tool starts to write. Now: the tool starts to act. | What generative AI changed, What agentic AI adds | 3 | Target | 13 | Course reading; moment two needs a source |
 
-40 ideas. Every idea serves an objective, except deep learning, which stays a trainer deep dive.
+38 ideas (40 minus the common questions, moved to Session 5, and "does it think", dropped by the owner on 2026-12-17). Every idea serves an objective, except deep learning, which stays a trainer deep dive.
 
 ## What the map shows
 
-- **Objective 2 carries 21 of the 40 ideas.** It is the heart of the session and the part most at risk of overload. Step 4 must decide how it is split and paced.
+- **Objective 2 carries 20 of the 38 ideas.** It is the heart of the session and the part most at risk of overload. Step 4 must decide how it is split and paced.
 - **Ideas with no source yet:** system prompt, provider and model family, what generative AI changed, what agentic AI adds. The first two need research. The last two are the owner's framing, to be sourced or labelled as the course's own reading.
 - **The arc reads in order:** place it (objective 1), see how it works and what it sees (objective 2), see what changes next (objective 3). The "why it matters" idea closes the session.
 - **Session 3 overlap:** tokens and the context window appear in both Session 1 and the Session 3 note. Session 1 gives the idea. Session 3 keeps the long-document habits.
@@ -104,4 +103,3 @@ Objective numbers show which objective each idea serves. "Found in" is a pointer
 
 1. ~~Do the common questions about the role stay in Session 1?~~ Answered: moved to Session 5.
 2. Can Session 2 take the working loop, the 4D names and writing a request? Its load is unchecked.
-3. Is "does it think" taught as "not the way people do, and debated"?

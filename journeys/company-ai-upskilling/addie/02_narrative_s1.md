@@ -90,7 +90,7 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
   3. A worked sentence: "The meeting was moved to Friday because the room was ___". Several likely continuations appear. The model picks one, adds it, and repeats. The continuations shown are an illustration, not measured values [labelled on screen].
   4. A large language model is a generative model trained on a very large amount of text. A small language model is smaller and more specialised, cheaper to run and weaker on general knowledge. "Small" is relative [IBM; the survey gives no threshold].
   5. Two consequences: the output is plausible by construction, so a confident tone says nothing about support; and the same question can give different answers because the pick is not fixed.
-- **Visual (to build at step 7):** an interactive token view. A sentence from the working day (for example "The claims adjuster rescheduled the unbelievable backlog review") is cut into coloured chunks that the learner can hover over. Short common words stay whole, long words split ("un" + "believ" + "able"). The learner can type their own sentence and see it cut. A label states that the cuts are an illustration, since each tool cuts text its own way. The same view returns in part 4 as the window filling up, so the idea of tokens carries into the context window.
+- **Visual (to build at step 7):** an interactive token view. A sentence from the working day (for example "The underwriter reviewed the subrogation claim and the policyholder's deductible") is cut into coloured chunks that the learner can hover over. Short common words stay whole, long insurance terms split into chunks (for example "subrogation" into "sub" + "rog" + "ation"; the real cut differs by tool, so the screen shows the cut a named tool gives, checked before use). The learner can type their own sentence and see it cut. A label states that the cuts are an illustration, since each tool cuts text its own way. The same view returns in part 4 as the window filling up, so the idea of tokens carries into the context window.
 - **Interaction (2 min, `diagnostic_poll`, one choice item):** after step 3 the group picks the most likely ending to "The meeting was moved to Friday because the room was ___" from four options ("booked", "too small", "cold", "painted"). The reveal shows that two or three endings fit and that a model chooses among them. Placed after the sentence is explained, so the vote checks the idea instead of introducing it.
 - **What it senses:** whether "it picks a likely next piece" lands, and whether "sounds sure" now looks like a property of the method.
 - **Wording (key lines):**
@@ -102,14 +102,14 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 
 ## Part 4. What it sees and what follows (18 min, objective 2)
 
-- **Ideas:** context window; why tokens matter; prompt; system prompt; AI assistant; what the model sees; no lookup unless connected; connected sources and citations; hallucination; does it think; reasoning models; provider and model family; the tools compared.
+- **Ideas:** context window; why tokens matter; prompt; system prompt; AI assistant; what the model sees; no lookup unless connected; connected sources and citations; hallucination; reasoning models; provider and model family; the tools compared.
 - **How it is told:**
   1. An assistant is a chat tool built around a model. Model and assistant are different things.
   2. What the model sees: the system prompt (standing instructions from the tool or the company), the request, and any files, all inside one context window measured in tokens [Microsoft; the system prompt line is course wording, developer page cited].
   3. Limits follow. A window has a size. Input and output share it. Long inputs get less reliable, most in the middle [Microsoft; Liu et al.]. Tokens also drive cost and speed [OpenAI help page].
   4. The model does not look facts up unless it is connected to a source, and even then the answer needs checking. A new chat does not know the company's rules or files unless they are supplied.
   5. A hallucination is a plausible but false statement [OpenAI]. Training rewards guessing over saying "not sure" [OpenAI].
-  6. Does it think? Not the way people do. The words "knows" and "thinks" make these systems look more human than they are [Shanahan]. Some models show step-by-step reasoning. The shown steps do not always match what produced the answer [IBM]. Whether this counts as thinking is debated [course wording].
+  6. Some models write out steps before answering. The shown steps do not always match what produced the answer [IBM]. Recognise only, one line.
   7. Different engines: three providers sort current models into tiers by purpose, strongest reasoning, balanced everyday use, fast and low cost. Names and versions change within weeks, so they are shown as dated examples [Anthropic, OpenAI and Google pages].
   8. The tools compared in one view: rules-based software, web search, AI search, office tools and an assistant, and how each is checked.
 - **Interaction (6 min, `spot_the_flaw`): which statements does the source support?** A short meeting-minutes source (four lines) and an assistant's summary of it (five statements). One statement is an action nobody agreed. Each learner marks every statement supported or not supported and rates confidence. The reveal shows the unsupported action and the lines that support the others. A second prompt asks what the summary left out. Most miss the invented action, which shows that tone does not signal support. Provider tiers and the tools compared in one view move to a handout so these 6 minutes are not cut.
@@ -157,6 +157,8 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 | 2026-12-17 | Interaction pass: which moments get a primitive | Seven, listed in the table under Minutes. None in part 1. No closing quiz. Total 21 of 90 min (23%), slightly above the 20% target in the method. Owner kept all seven (2026-12-17). |
 | 2026-12-17 | Common questions about the role (replacement, errors, safety, skill) | Moved to Session 5, "AI in my work", by the owner. Part 5 uses the freed minutes for oversight of agents. |
 | 2026-12-17 | Plain wording for "token" | "A small chunk of text, often a word or part of a word." No three-quarters figure on screen. Shown through an interactive token view (step 7). |
+| 2026-12-17 | "Does it think?" | Dropped by the owner. No thinking or cognition teaching in Session 1. Reasoning models stay as one recognise-only line. |
+| 2026-12-17 | Token example words | Insurance terms in the token visual, by the owner. One insurance example in this part. |
 | 2026-12-17 | Baseline rating name | "Familiarity" replaces "worry" in the starting poll, per the positive-framing rule. |
 
 ## Open points for the owner
