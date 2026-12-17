@@ -1,6 +1,6 @@
 # 01 Analysis — My AI journey
 
-Status: draft (hypothesis for review). Revision: v10.
+Status: in_review (reviewed, not yet approved). Revision: v10.
 Change from v9: overall objective stated as using an AI assistant with confidence for day-to-day tasks. Earlier: sponsor goal added (literacy, fluency, comfort; demystify and reduce fear), fear and comfort ratings added as measures. Earlier: sections ordered from the clearest (audience) to the least clear (learning need); the right-fix check removed; constraints limited to what is given. Earlier: needs phrased as "The audience needs to ..." and limited to what training can deliver; a Design Handoff section added in the format `addie-design` reads; open questions removed.
 
 ## Target Audience & Context
