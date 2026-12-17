@@ -14,6 +14,50 @@ from sync_addie import (load_rows_from_sheet, read_jsonl, INTERACTIVE_TYPES, HAN
                         INTERACTIVE_PRIMITIVES, DEEP_DIVE_PRIMITIVES)
 
 
+_QUOTED = re.compile(r"\"[^\"]*\"|(?<!\w)'[^']{3,}'(?!\w)|\u201c[^\u201d]*\u201d")
+_DIRECT = re.compile(r"\b(you|your|yours|we|our|ours|let's)\b", re.IGNORECASE)
+_HYPE = re.compile(r"\b(revolutionary|game-changing|game changer|magic|magical|supercharge)\b", re.IGNORECASE)
+_UNIT = re.compile(r"\(\d+\)\s")
+VOICE_COLUMNS = ("session_goal", "new_skills", "learning_outcomes", "assessment_plan", "core_content", "primitive_purpose")
+MIN_UNITS_PER_10 = 1.5
+
+
+def _voice_density_gates(bp_rows, warnings):
+    """Voice: no direct address or hype outside quoted text. Density: numbered teaching units per
+    10 teaching minutes, each unit ends with a bracket tag such as [source; strength], [definition]
+    or [constructed]."""
+    units_by_session, minutes_by_session = {}, {}
+    for r in bp_rows:
+        where = str(r.get("topic_id", "")).strip() or str(r.get("session_id", "")).strip()
+        for col in VOICE_COLUMNS:
+            raw = str(r.get(col, "") or "")
+            if raw in ("", "None"):
+                continue
+            text = _QUOTED.sub(" ", raw)
+            for m in _DIRECT.finditer(text):
+                warnings.append(f"Voice: {where} {col} uses direct address '{m.group(0)}' outside quotes.")
+                break
+            for m in _HYPE.finditer(text):
+                warnings.append(f"Voice: {where} {col} uses hype word '{m.group(0)}' outside quotes.")
+                break
+        if str(r.get("row_type", "")).strip() == "primitive" and str(r.get("primitive_mode", "")).strip() != "hands_on":
+            sid = str(r.get("session_id", "")).strip()
+            text = str(r.get("primitive_purpose", "") or "")
+            chunks = _UNIT.split(text)[1:]
+            n_units, n_tagged = len(chunks), sum(1 for c in chunks if "[" in c and "]" in c)
+            try: m = float(r.get("primitive_duration_min") or 0)
+            except ValueError: m = 0
+            units_by_session[sid] = units_by_session.get(sid, 0) + n_units
+            minutes_by_session[sid] = minutes_by_session.get(sid, 0) + m
+            if n_units == 0:
+                warnings.append(f"Density: teaching segment {where} has no numbered units.")
+            elif n_tagged < n_units:
+                warnings.append(f"Density: teaching segment {where} has {n_units - n_tagged} unit(s) without a bracket tag (source, definition or constructed).")
+    for sid, mins in minutes_by_session.items():
+        if mins and 10 * units_by_session[sid] / mins < MIN_UNITS_PER_10:
+            warnings.append(f"Density: session {sid} has {10 * units_by_session[sid] / mins:.1f} units per 10 teaching minutes; target is at least {MIN_UNITS_PER_10}.")
+
+
 def validate(journey_dir: Path, max_tier: int = 4) -> dict:
     issues = []
     warnings = []
@@ -85,6 +129,8 @@ def validate(journey_dir: Path, max_tier: int = 4) -> dict:
             all_min = sum(sess_all.values())
             if all_min and 100 * sum(sess_on.values()) / all_min > 25:
                 warnings.append(f"Journey: interactions use {100 * sum(sess_on.values()) / all_min:.0f}% of minutes; content-led ceiling is about 25% (set delivery_style: exercise_led only if the owner states it).")
+        # Content gates from style/topic_crafting.md: voice and density (warnings only).
+        _voice_density_gates(bp_rows, warnings)
         for r in bp_rows:
             if str(r.get("row_type", "")).strip() == "primitive":
                 continue

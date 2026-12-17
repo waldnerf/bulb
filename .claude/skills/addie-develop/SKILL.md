@@ -49,3 +49,4 @@ Use this skill to turn approved/designed topics (`addie/02_blueprint.xlsx`) into
 5. Run `python3 scripts/sync_addie.py --journey ./journeys/<slug> --sync` and `python3 scripts/validate_journey.py --journey ./journeys/<slug>`.
 6. The review tracker (`journeys/<slug>/tracker/serve.py`) reflects these changes automatically on reload.
 7. Report per-session screen minutes vs. `session_budget_min`, reported active ratio, version bumps, and items ready for review.
+- **Voice check on screens:** after writing screen files, apply the voice rules in the journey's `style/voice_and_style.md` (no direct address, no hype words outside quoted text) and fix before reporting.

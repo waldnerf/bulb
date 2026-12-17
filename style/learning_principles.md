@@ -10,6 +10,7 @@ It works alongside `style/voice_and_style.md` (tone and phrasing) and `kb/` (opt
 - **Content first, interaction second:** In a content-led journey (the default) most time is hands-off teaching of specific, supported content. Interactions are dedicated moments that solidify or check what was just taught; they are not how learning happens. See section 5.
 - **Stories organize meaning and memory (use only when they carry a point):** A well-crafted narrative arc—a relatable protagonist, a concrete situation or tension, a decision point, and a realistic consequence—gives learners a coherent mental hook so abstract rules and trade-offs stick and transfer to real work.
 - **Backward alignment keeps effort honest:** Every topic, activity, and screen should trace clearly back to a real capability and observable evidence of that capability, rather than existing just because a slide deck feels incomplete.
+- **Know and do are both outcomes:** a learning claim is either that the learner can explain, predict or tell cases apart (Know) or can carry out a task or decision (Do). Know topics come before the Do topics that rest on them, and each type is seen with a different kind of evidence.
 - **Friction in learning is diagnostic:** Hesitation, confusion, or predictable mistakes during practice are useful signals about mental models and task design—not reasons to lecture longer or blame the learner.
 
 ## 2. Content & Screen Standards (How We Build)

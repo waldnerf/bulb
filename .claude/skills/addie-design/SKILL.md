@@ -17,6 +17,7 @@ Use this skill to design the course structure (`addie/02_design_options.md` and 
 - **No pacing cages:** breaks and active ratio are optional/informational hints.
 - **Content-led by default (`delivery_style` in `journey.yaml`; see `style/learning_principles.md`, section 5):** most minutes are hands-off teaching of specific content. Interactions are dedicated consolidation moments after teaching, at most one per topic, and most topics have none. Never add an interaction to reach a ratio. Only a journey the owner clearly states is exercise-led may be mostly interactive.
 - **Self-contained blueprint:** the blueprint must carry everything `addie-develop` needs: each fact with its source (from `kb/`), definitions, examples, worked examples with exact prompts, and for every interaction its items, answer key and what it senses. `addie-develop` uses only this table and does not look for other content.
+- **Crafting standard:** write every topic with the six steps, teaching moves, consolidation rules and six gates in `references/topic_crafting.md`. Run the `learner-panel` agent on each rewritten session and log its output to `reviews/panel_runs.jsonl`; run `scripts/validate_journey.py` for the voice, density and interaction gates.
 - **Fluff test:** every segment must teach something nameable; cut openers, generic wrap-ups and repeated exercises.
 
 ## Core Rules

@@ -20,6 +20,12 @@ Use this skill to evaluate learning outcomes, participant feedback, and session 
 - **Lightweight Persona Sanity Check:** When reviewing screens or learner evidence against the persona in `01_analysis.md`, ask three questions: (1) *Credibility* — did the situation feel realistic for this person's work? (2) *Clarity & load* — was it clear on a first read, without unexplained jargon or clutter? (3) *Action & feedback* — was the required step obvious, and did feedback help them succeed? Log issues as open comments with `format: "persona_check"` (plus `timing: "late_feedback"` + `target_rev` for already-approved work).
 - **Lightweight & practical:** Focus on what worked, where learners got stuck or disengaged, how skills/outcomes showed up, and what to refine next.
 
+## Recalibration Loop (thresholds in `journey.yaml` under `recalibration`; defaults in `addie-design/references/topic_crafting.md`)
+- **Signals:** per-topic pulse (useful for my work, 1 to 5; what was unclear), share correct per interaction item (from app telemetry), trainer notes on overruns and questions, and the retake of the starting point.
+- **Rules:** importance or satisfaction below `pulse_min_*`; correct below `item_min_correct_pct` after teaching; overrun above `overrun_max_pct`; a starting belief still held by more than `belief_still_held_max_pct`.
+- **Compare with the panel:** read the latest `reviews/panel_runs.jsonl`; where a real rating differs from the simulated one by more than `panel_gap_max_points`, log the gap and correct the `learner-panel` assumptions for the next run.
+- **Route:** each trigger becomes a topic-level comment (`format: eval_flag`, `timing: late_feedback`, `target_rev`), then cascade.
+
 ## Execution Steps
 1. Read `./style/learning_principles.md` (shared workspace principles), `journey.yaml`, `addie/01_analysis.md`, `addie/02_blueprint.xlsx`, `addie/03_screen_plan.xlsx`, relevant `modules/**/screens/*.md`, and `reviews/comments.jsonl`.
 2. Write or update `addie/03_eval_notes.md` (with version snapshot in `history/eval/` if updating an existing evaluation file) covering:

@@ -5,6 +5,14 @@ industry_overlay: insurance
 kb_optional: true
 active_ratio_constraint: false
 delivery_style: content_led
+show_4d: true
+recalibration:
+  pulse_min_importance: 3
+  pulse_min_satisfaction: 3
+  item_min_correct_pct: 50
+  overrun_max_pct: 20
+  belief_still_held_max_pct: 30
+  panel_gap_max_points: 1
 sessions:
 - session_id: S1
   title: AI in context
