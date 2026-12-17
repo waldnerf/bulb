@@ -208,6 +208,8 @@ def strip_controls(sid: str, av: str, prim: dict) -> str:
         raw = re.sub(r"\s*Button:\s*\*\*[^*]+\*\*\.?", "", raw) if not low.startswith("button:") else raw
         low = raw.lower()
         body = re.sub(r"^(\d+[.)]|\(\d+\)|[-*])\s+", "", raw)
+        if raw and _norm(raw.strip("*")) == _norm(str(prim.get("prompt", "")).strip("*")) and prim.get("prompt"):
+            STRIPPED.append((sid, raw)); continue
         if raw and low.startswith(CONTROL_PREFIXES):
             STRIPPED.append((sid, raw)); continue
         if raw and body != raw and _norm(body) in pool:

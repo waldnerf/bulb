@@ -44,7 +44,7 @@ function TrainerView({ slug, deck }: { slug: string; deck: Deck }) {
           <span>{connected} connected</span>
           <span className={over ? "over" : ""}>Screen {mmss(el)} / {cur.durationMin}:00</span>
           {state.status !== "live"
-            ? <button type="button" onClick={() => commit(actions.start)}>{state.status === "ended" ? "Restart" : "Start session"}</button>
+            ? <button type="button" className="primary" onClick={() => commit(actions.start)}>{state.status === "ended" ? "Restart" : "Start session"}</button>
             : <button type="button" onClick={() => commit(actions.end)}>End session</button>}
           {live && (state.running ? <button type="button" onClick={() => commit(actions.pause)}>Pause</button> : <button type="button" onClick={() => commit(actions.resume)}>Resume</button>)}
           {live && <button type="button" onClick={() => commit(actions.resetTimer)}>Reset timer</button>}

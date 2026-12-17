@@ -28,7 +28,7 @@ function Poll({ p }: { p: P<"diagnostic_poll"> }) {
           </div>
         );
       })}
-      {!done ? <button type="button" disabled={p.items.some((i) => !a[i.id])} onClick={() => setDone(true)}>Submit</button>
+      {!done ? <button type="button" className="primary" disabled={p.items.some((i) => !a[i.id])} onClick={() => setDone(true)}>Submit</button>
         : <Why>{p.after_submit_text ?? "Submitted."}</Why>}
     </div>
   );
@@ -56,7 +56,7 @@ function Flaw({ p }: { p: P<"spot_the_flaw"> }) {
           {done && <Why>{m.key}</Why>}
         </div>
       ))}
-      {!done && <button type="button" disabled={p.statements.some((s) => !v[s.id])} onClick={() => setDone(true)}>Check</button>}
+      {!done && <button type="button" className="primary" disabled={p.statements.some((s) => !v[s.id])} onClick={() => setDone(true)}>Check</button>}
     </div>
   );
 }
@@ -73,7 +73,7 @@ function Rank({ p }: { p: P<"compare_and_rank"> }) {
           {done && <Why ok={a[it.id] === String(it.key)}>{String(it.key)}. {it.why}</Why>}
         </div>
       ))}
-      {!done && <button type="button" disabled={p.items.some((i) => !a[i.id])} onClick={() => setDone(true)}>Check</button>}
+      {!done && <button type="button" className="primary" disabled={p.items.some((i) => !a[i.id])} onClick={() => setDone(true)}>Check</button>}
     </div>
   );
 }
@@ -85,7 +85,7 @@ function Rewrite({ p }: { p: P<"before_after_rewrite"> }) {
   return (
     <div><p className="draft"><b>Rough draft:</b> {p.rough_draft}</p>
       <textarea aria-label="Your rewrite" rows={6} value={text} onChange={(e) => setText(e.target.value)} />
-      {!shown ? <button type="button" disabled={!text.trim()} onClick={() => setShown(true)}>Compare with the model rewrite</button> : (
+      {!shown ? <button type="button" className="primary" disabled={!text.trim()} onClick={() => setShown(true)}>Compare with the model rewrite</button> : (
         <div><pre className="model">{p.model_rewrite}</pre>
           <ul className="checklist">{p.checklist.map((c) => (
             <li key={c.id}><label><input type="checkbox" checked={!!tick[c.id]} onChange={() => setTick({ ...tick, [c.id]: !tick[c.id] })} /> {c.text}</label>
@@ -110,7 +110,7 @@ function Decision({ p }: { p: P<"decision_scenario"> }) {
         <div className="item"><Choices name="decision" options={(p.options ?? []).map((o) => o.text)} value={a.pick} onPick={(v) => setA({ pick: v })} disabled={done} />
           {done && <Why>{p.options?.find((o) => o.text === a.pick)?.consequence}</Why>}</div>
       )}
-      {!done && <button type="button" disabled={p.items ? items.some((i) => !a[i.id]) : !a.pick} onClick={() => setDone(true)}>Decide</button>}
+      {!done && <button type="button" className="primary" disabled={p.items ? items.some((i) => !a[i.id]) : !a.pick} onClick={() => setDone(true)}>Decide</button>}
     </div>
   );
 }
@@ -121,7 +121,7 @@ function Commit({ p }: { p: P<"commitment_card"> }) {
     <div className="card"><p><em>Example: {p.example}</em></p>
       <label>{p.habit_prompt}<input value={h} onChange={(e) => setH(e.target.value)} disabled={done} /></label>
       <label>{p.trigger_prompt}<input value={t} onChange={(e) => setT(e.target.value)} disabled={done} /></label>
-      {!done ? <button type="button" disabled={!h.trim() || !t.trim()} onClick={() => setDone(true)}>Save my commitment</button> : <Why>{p.after_submit_text ?? "Saved."}</Why>}
+      {!done ? <button type="button" className="primary" disabled={!h.trim() || !t.trim()} onClick={() => setDone(true)}>Save my commitment</button> : <Why>{p.after_submit_text ?? "Saved."}</Why>}
     </div>
   );
 }
