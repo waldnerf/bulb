@@ -18,12 +18,12 @@ In Update Mode, read the current `journey.yaml` first, show the current values i
 3. **Title** — offer 2-3 titles derived from the slug (plus "Other"). Skip the question if the user already gave a title.
 4. **Industry overlay** — `general` (recommended) or a named sector via "Other".
 
-Then make a **second AskUserQuestion call for voice** (the tool allows 4 questions per call), which fills `style/voice_and_style.md`:
+After the key inputs are captured, **ask one optional question: "Edit the default voice?"** with options "Keep the default voice (Recommended for a first pass)" and "Customize the voice". The default is the generic voice template (practical, respectful, plain workplace language). In Update Mode the options are "Keep current voice" and "Customize the voice", and the question shows a one-line summary of the current voice. Only if the user picks "Customize", make a **second AskUserQuestion call for voice** (the tool allows 4 questions per call), which fills `style/voice_and_style.md`:
 5. **Tone** — e.g. warm and conversational, direct and practical, formal and precise, playful. 
 6. **Formality & address** — e.g. "you" and contractions, neutral "learners", formal register.
 7. **Language to avoid or explain** — e.g. AI jargon, internal acronyms, sector terms (offer an insurance-style option when the overlay is not `general`), or none. "Other" takes a custom list.
 8. **Examples & story style** — e.g. everyday workplace scenes, sector-specific cases, short vignettes, data-led.
-In Update Mode show the current voice summary and make "Keep current" the first option; if anything changed, snapshot `style/voice_and_style.md` to `history/style/` (versions.jsonl row) before rewriting it from the answers, and keep any lines the user wrote by hand that the answers do not contradict.
+In Update Mode make "Keep current" the first option in each voice question; if anything changed, snapshot `style/voice_and_style.md` to `history/style/` (versions.jsonl row) before rewriting it from the answers, and keep any lines the user wrote by hand that the answers do not contradict.
 
 After the answers, state the resolved values in one line and proceed. Session titles stay as working titles (`Session N`) until `addie-design`. If the user declines to answer, stop and say what is missing.
 
