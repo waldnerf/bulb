@@ -4,7 +4,7 @@ step: 4
 step_name: angle
 rev: v1
 status: draft
-method_done: "steps 1-3; step 4 angle proposed by the storyteller agent, awaiting the owner's choice"
+method_done: "steps 1-3; step 4 angle chosen (A, enriched); order pending"
 inputs:
   - addie/02_concept_map_s1.md
   - kb/evidence_s1.md
@@ -102,14 +102,44 @@ T1 holds T2 as its first part and T3 as its last.
 - Candidate hooks for part 3, not used yet: Workday 2026 vendor survey (38% say they understand "AI agent" well enough to explain it); BCG June 2026; Epoch AI/Ipsos July 2026. Search summaries only.
 - Already opened in `kb/evidence_s1.md`: IBM reasoning model; IBM agentic vs generative; OpenAI Help Center tokens; Liu et al. TACL 2024; Anthropic, OpenAI and Google model pages.
 
+## Chosen angle: A, the ChatGPT moment, enriched
+
+The agent judged A thin as a frame: a one-product, one-date story that misses people who never used a chatbot, leans on growth figures close to hype, explains adoption and not how it works, and returns weakly at the end. The owner chose A. These changes address each risk.
+
+| Risk the agent named | How the frame handles it |
+|---|---|
+| Misses roles that never used a chatbot, and reads as pressure | The moment is told as a change in what software does, not as who adopted it. Nobody needs to have used it. The trainer note adds that most workers use such tools rarely or never, which normalises the starting point and fits the familiarity framing. Pew figure is a US search summary, so confirm it on the page and its relevance to the audience's country before it reaches a screen. |
+| Hype ("fastest growing") | No growth record. At most one dated line, such as the UBS estimate as a marker, in the voice. The point of the moment is what changed in kind: from software that scores, sorts and recommends to software that answers in sentences when asked in plain words. |
+| Explains adoption, not how the tool works | The moment raises the question that part 2 answers: what is it doing when it writes? The suggestion-bar comparison from angle B is used inside part 2 as an explanation, not as the frame. |
+| Thin return at the end | The session has two moments. Moment one, late 2022: the tool starts to write. Moment two, now: the tool starts to act. The closing returns to the first moment and shows the second as the next step, which carries objective 3. |
+
+### The arc this gives
+
+1. **Before the moment.** Most people met AI as scores, filters and recommendations: a spam filter, search, a suggestion.
+2. **Moment one: it writes.** Late 2022 to early 2023, a tool answered in full sentences to a plain request. This is the generative AI change (the course's own reading).
+3. **Under the hood.** How a model produces text, and what it sees.
+4. **Moment two: it acts.** Agents plan and carry out steps. What stays with the person.
+5. **Handoff.** The person has always decided what to accept. Session 2 gives a repeatable way to decide.
+
+### What the map needs to add
+
+- "Before the moment": AI already in the working day (spam filter, search, phone suggestion).
+- "Two moments": writing, then acting, as a link between what generative AI changed and what agentic AI adds. Course's own reading.
+- A dated marker for moment one (UBS/Reuters, search summary only) and, for moment two, a source on agents reaching everyday work (BCG, Epoch AI/Ipsos, Workday: search summaries only, not yet read).
+
+### Still to verify before any figure is used
+
+- Pew and UBS/Reuters pages (not opened). Pew and Workday hosts are not allowed in this environment.
+- Moment two sources (BCG, Epoch AI/Ipsos, Workday).
+
 ## Decisions
 
 | Date | Question | Options | Choice | Consequence |
 |---|---|---|---|---|
-| (pending) | Which angle? | A, B, C | | |
+| 2026-12-17 | Which angle? | A, B, C | A, the ChatGPT moment | Used as the frame, enriched as set out below. The agent's risks for A are handled in the enrichment. |
 
 ## Open points for the owner
 
-1. Which angle? The agent recommends B, with A as a one-line time marker and C as one case in part 3.
+1. Which order of parts goes with angle A? Option C in `02_sequencing_s1.md` (hook, then the ladder) fits it best.
 2. Allow `www.pewresearch.org` and `www.workday.com` so the figures can be read on the page? Or drop the figures?
 3. Split part 2 into two parts with a pause?
