@@ -15,7 +15,7 @@ from sync_addie import (load_rows_from_sheet, read_jsonl, INTERACTIVE_TYPES, HAN
 
 
 _QUOTED = re.compile(r"\"[^\"]*\"|(?<!\w)'[^']{3,}'(?!\w)|\u201c[^\u201d]*\u201d")
-_DIRECT = re.compile(r"\b(you|your|yours|we|our|ours|let's)\b", re.IGNORECASE)
+_DIRECT = re.compile(r"(?<![\w-])(you|your|yours|we|our|ours|let's)(?![\w-])", re.IGNORECASE)
 _HYPE = re.compile(r"\b(revolutionary|game-changing|game changer|magic|magical|supercharge)\b", re.IGNORECASE)
 _UNIT = re.compile(r"\(\d+\)\s")
 VOICE_COLUMNS = ("session_goal", "new_skills", "learning_outcomes", "assessment_plan", "core_content", "primitive_purpose")
