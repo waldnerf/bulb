@@ -1,5 +1,5 @@
 import { Link, Route, Routes } from "react-router-dom";
-import { sessions } from "./lib/sessions";
+import { journeys } from "./lib/journeys";
 import Trainer from "./surfaces/Trainer";
 import Learner from "./surfaces/Learner";
 import Display from "./surfaces/Display";
@@ -8,15 +8,15 @@ function Home() {
   return (
     <main className="page">
       <h1>Bulb</h1>
-      <p>Pick a session and a surface.</p>
-      {sessions.map((s) => (
-        <section key={s.id} className="card">
-          <h2>{s.title}</h2>
-          <p>{s.summary}</p>
+      {journeys.length === 0 && <p>No journeys yet. Run <code>npm run export:content</code>.</p>}
+      {journeys.map((j) => (
+        <section key={j.slug} className="card">
+          <h2>{j.title}</h2>
+          <p>{j.audience}</p>
           <nav className="row">
-            <Link to={`/trainer/${s.id}`}>Trainer</Link>
-            <Link to={`/learner/${s.id}`}>Learner</Link>
-            <Link to={`/display/${s.id}`}>Display</Link>
+            <Link to={`/trainer/${j.slug}`}>Trainer</Link>
+            <Link to={`/learner/${j.slug}`}>Learner</Link>
+            <Link to={`/display/${j.slug}`}>Display</Link>
           </nav>
         </section>
       ))}
@@ -28,9 +28,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/trainer/:id" element={<Trainer />} />
-      <Route path="/learner/:id" element={<Learner />} />
-      <Route path="/display/:id" element={<Display />} />
+      <Route path="/trainer/:slug" element={<Trainer />} />
+      <Route path="/learner/:slug" element={<Learner />} />
+      <Route path="/display/:slug" element={<Display />} />
     </Routes>
   );
 }

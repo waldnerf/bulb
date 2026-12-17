@@ -1,54 +1,39 @@
 import { z } from "zod";
 
 /**
- * The contract between the Claude content pipeline (producer) and the web app (consumer).
- * The pipeline must emit JSON that parses with `SessionSchema`.
+ * Contract between the ADDIE pipeline (producer: pipeline/scripts/export_web.py)
+ * and the web app (consumer). Section fields are Markdown strings.
  */
-
-export const LearnerProfileSchema = z.object({
-  id: z.string(),
-  label: z.string(), // e.g. "Beginner", "Manager", "Technical expert"
-  description: z.string().optional(),
-});
-
-/** Content adapted per learner profile; falls back to `default`. */
-const Variants = <T extends z.ZodTypeAny>(t: T) =>
-  z.object({ default: t }).catchall(t);
-
-export const BlockSchema = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("text"), markdown: Variants(z.string()) }),
-  z.object({ type: z.literal("image"), src: z.string(), alt: z.string() }),
-  z.object({
-    type: z.literal("quiz"),
-    question: z.string(),
-    options: z.array(z.string()).min(2),
-    answerIndex: z.number().int().nonnegative(),
-    explanation: z.string().optional(),
-  }),
-  z.object({ type: z.literal("exercise"), prompt: Variants(z.string()), durationMin: z.number().optional() }),
-  z.object({ type: z.literal("discussion"), prompt: z.string() }),
-]);
-
-export const SectionSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  durationMin: z.number().optional(),
-  trainerNotes: z.string().optional(), // trainer surface only
-  blocks: z.array(BlockSchema),
+export const ScreenSchema = z.object({
+  screenId: z.string(),
+  sessionId: z.string(),
+  topicId: z.string(),
+  interactionType: z.string(), // presentation, quiz, poll, scenario, ...
+  durationMin: z.number(),
+  status: z.string(), // draft | in_review | approved | rework_late | stale_upstream ...
+  rev: z.string(),
+  attendeeView: z.string(), // learner surface
+  displayedElements: z.string(), // projector surface
+  trainerNotes: z.string(), // trainer surface only
+  facilitationCue: z.string(), // trainer surface only
 });
 
 export const SessionSchema = z.object({
-  schemaVersion: z.literal(1),
-  id: z.string(),
+  sessionId: z.string(),
   title: z.string(),
-  summary: z.string().optional(),
-  language: z.string().default("en"),
-  profiles: z.array(LearnerProfileSchema).min(1),
-  objectives: z.array(z.string()),
-  sections: z.array(SectionSchema).min(1),
+  budgetMin: z.number(),
+  suggestedBreakMin: z.number().nullable(),
+  screens: z.array(ScreenSchema),
 });
 
+export const JourneySchema = z.object({
+  schemaVersion: z.literal(1),
+  slug: z.string(),
+  title: z.string(),
+  audience: z.string(),
+  sessions: z.array(SessionSchema),
+});
+
+export type Screen = z.infer<typeof ScreenSchema>;
 export type Session = z.infer<typeof SessionSchema>;
-export type Section = z.infer<typeof SectionSchema>;
-export type Block = z.infer<typeof BlockSchema>;
-export type LearnerProfile = z.infer<typeof LearnerProfileSchema>;
+export type Journey = z.infer<typeof JourneySchema>;

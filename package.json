@@ -1,11 +1,15 @@
 {
   "name": "bulb",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "npm run dev -w @bulb/web",
     "build": "npm run build -w @bulb/content-schema && npm run build -w @bulb/web",
     "typecheck": "npm run build -w @bulb/content-schema && npm run typecheck -w @bulb/web",
-    "validate:content": "npm run validate -w @bulb/content-schema"
+    "validate:content": "npm run validate -w @bulb/content-schema",
+    "export:content": "cd pipeline && python3 scripts/export_web.py"
   }
 }

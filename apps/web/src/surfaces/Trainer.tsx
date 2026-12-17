@@ -1,29 +1,29 @@
-import { useState } from "react";
-import { BlockView } from "./BlockView";
-import { useSession } from "./useSession";
+import { Md, useDeck } from "./shared";
 
-/** Trainer surface: full controls, timings, private notes. Desktop/tablet first. */
+/** Trainer surface: everything, including private notes and facilitation cues. */
 export default function Trainer() {
-  const session = useSession();
-  const [i, setI] = useState(0);
-  const [profile, setProfile] = useState("default");
-  if (!session) return <p className="page">Session not found.</p>;
-  const sec = session.sections[i];
+  const { journey, session, screen, i, n, setI, sessionId, setSessionId } = useDeck();
+  if (!journey || !session) return <p className="page">Journey not found.</p>;
+  const total = session.screens.reduce((a, s) => a + s.durationMin, 0);
   return (
     <main className="page">
-      <h1>{session.title} · Trainer</h1>
-      <label>Audience profile:{" "}
-        <select value={profile} onChange={(e) => setProfile(e.target.value)}>
-          <option value="default">Default</option>
-          {session.profiles.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
-        </select>
-      </label>
-      <h2>{i + 1}/{session.sections.length} · {sec.title} {sec.durationMin && `(${sec.durationMin} min)`}</h2>
-      {sec.trainerNotes && <aside className="notes"><strong>Notes:</strong> {sec.trainerNotes}</aside>}
-      {sec.blocks.map((b, k) => <BlockView key={k} block={b} profile={profile} />)}
+      <h1>{journey.title} · Trainer</h1>
+      <select value={sessionId} onChange={(e) => setSessionId(e.target.value)}>
+        {journey.sessions.map((s) => <option key={s.sessionId} value={s.sessionId}>{s.sessionId} – {s.title}</option>)}
+      </select>
+      <p>Planned {total} / {session.budgetMin} min{session.suggestedBreakMin ? ` · suggested break ${session.suggestedBreakMin} min` : ""}</p>
+      {screen ? (
+        <>
+          <h2>{screen.screenId} ({i + 1}/{n}) · {screen.interactionType} · {screen.durationMin} min · <em>{screen.status}</em></h2>
+          <div className="card"><h3>Attendee view</h3><Md>{screen.attendeeView}</Md></div>
+          <div className="card"><h3>Displayed elements</h3><Md>{screen.displayedElements}</Md></div>
+          <aside className="notes"><h3>Trainer notes</h3><Md>{screen.trainerNotes}</Md></aside>
+          <aside className="notes"><h3>Facilitation cue</h3><Md>{screen.facilitationCue}</Md></aside>
+        </>
+      ) : <p>No screens yet.</p>}
       <div className="row">
-        <button disabled={i === 0} onClick={() => setI(i - 1)}>Prev</button>
-        <button disabled={i === session.sections.length - 1} onClick={() => setI(i + 1)}>Next</button>
+        <button disabled={i === 0} onClick={() => setI((c) => c - 1)}>Prev</button>
+        <button disabled={i >= n - 1} onClick={() => setI((c) => c + 1)}>Next</button>
       </div>
     </main>
   );

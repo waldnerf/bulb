@@ -1,11 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { SessionSchema } from "./index.js";
+import { JourneySchema } from "./index.js";
 
-const dir = resolve(process.argv[2] ?? "content/sessions");
+const dir = resolve(process.argv[2] ?? "content/journeys");
 let failed = false;
 for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
-  const r = SessionSchema.safeParse(JSON.parse(readFileSync(join(dir, f), "utf8")));
+  const r = JourneySchema.safeParse(JSON.parse(readFileSync(join(dir, f), "utf8")));
   console.log(r.success ? `ok    ${f}` : `FAIL  ${f}\n${r.error.message}`);
   failed ||= !r.success;
 }

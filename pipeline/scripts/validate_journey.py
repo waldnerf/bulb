@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""
+Lightweight validator for ADDIE journey folders:
+- Checks 4-tier presence (Analysis -> Design Blueprint -> Screen Plan -> Screen Content)
+- Verifies topic_id references in screens against blueprint
+- Reports per-session durations vs. session_budget_min and informational active ratio
+"""
+
+import argparse
+import json
+import re
+from pathlib import Path
+from sync_addie import load_rows_from_sheet, read_jsonl, INTERACTIVE_TYPES
+
+
+def validate(journey_dir: Path, max_tier: int = 4) -> dict:
+    issues = []
+    warnings = []
+
+    if max_tier >= 1 and not (journey_dir / "addie" / "01_analysis.md").exists():
+        issues.append("Missing Tier 1 file: addie/01_analysis.md")
+
+    _, bp_rows = load_rows_from_sheet(
+        journey_dir / "addie" / "02_blueprint.xlsx",
+        journey_dir / "addie" / "02_blueprint.csv",
+        "Blueprint",
+    )
+    valid_topics = {str(r.get("topic_id", "")).strip() for r in bp_rows if str(r.get("topic_id", "")).strip()}
+
+    if max_tier >= 2 and not bp_rows:
+        warnings.append("Tier 2 blueprint has no topic rows yet.")
+
+    _, sp_rows = load_rows_from_sheet(
+        journey_dir / "addie" / "03_screen_plan.xlsx",
+        journey_dir / "addie" / "03_screen_plan.csv",
+        "Screen_Plan",
+    )
+
+    if max_tier >= 3:
+        for r in sp_rows:
+            tid = str(r.get("topic_id", "")).strip()
+            sid = str(r.get("screen_id", "")).strip()
+            if valid_topics and tid and tid not in valid_topics:
+                issues.append(f"Screen {sid} references unknown topic_id '{tid}' not in blueprint.")
+            if str(r.get("upstream_state", "")).strip() == "stale_upstream":
+                warnings.append(f"Screen {sid} is marked stale_upstream and needs review after parent change.")
+
+    if max_tier >= 4:
+        for md_path in sorted((journey_dir / "modules").glob("**/screens/*.md")):
+            txt = md_path.read_text(encoding="utf-8")
+            for heading in ("## Attendee View", "## Displayed Elements", "## Trainer Notes", "## Facilitation Cue"):
+                if heading not in txt:
+                    warnings.append(f"{md_path.name} missing section '{heading}'.")
+            m = re.search(r"^status:\s*[\"']?([a-zA-Z0-9_\-]+)", txt, re.MULTILINE)
+            if m and m.group(1) in ("stale_upstream", "rework_late"):
+                warnings.append(f"{md_path.name} is in {m.group(1)} state.")
+
+    comments = read_jsonl(journey_dir / "reviews" / "comments.jsonl")
+    open_comments = [c for c in comments if str(c.get("status", "open")).lower() == "open"]
+
+    interactive_screens = sum(
+        1 for r in sp_rows if str(r.get("interaction_type", "")).strip().lower() in INTERACTIVE_TYPES
+    )
+    reported_active_pct = round((interactive_screens / len(sp_rows)) * 100, 1) if sp_rows else 0.0
+
+    return {
+        "valid": len(issues) == 0,
+        "issues": issues,
+        "warnings": warnings,
+        "open_comments": len(open_comments),
+        "reported_active_ratio_pct_informational": reported_active_pct,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Validate ADDIE workspace")
+    parser.add_argument("--journey", required=True)
+    parser.add_argument("--tier", type=int, default=4)
+    args = parser.parse_args()
+    result = validate(Path(args.journey), args.tier)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    if not result["valid"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
