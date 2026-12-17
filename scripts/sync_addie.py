@@ -89,7 +89,8 @@ def snapshot_file(journey_dir: Path, src_file: Path, entity_id: str, history_sub
             m = re.match(r"^v(\d+)$", str(v.get("rev", "")))
             if m:
                 existing_revs.append(int(m.group(1)))
-    current_num = max(existing_revs) if existing_revs else 1
+    # The file being snapshotted is the revision after the last one recorded (v1 when none is).
+    current_num = (max(existing_revs) + 1) if existing_revs else 1
     current_rev = f"v{current_num}"
     snap_dir = journey_dir / "history" / history_sub
     snap_dir.mkdir(parents=True, exist_ok=True)

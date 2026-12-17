@@ -124,89 +124,95 @@ Source: [kb/course_benchmark.md](../kb/course_benchmark.md). Search excerpts onl
 
 Status: proposed, not yet reacted to by the owner.
 
-## Session skeletons v1 (Variant B refined) — draft for review
+## Session skeletons v2 (Variant B refined) — draft for review
 
-Status: draft (Gate 2 not approved). Supersedes the minute table in Refinement 1; Refinements 2 and 3 and the scan 2 implications are applied. Each session is 90 minutes of content plus an optional 10 minute break. Blueprint: `02_blueprint.xlsx`, one row per topic and one child row per primitive (primitives from `style/interactions-primitives.md`; hands-on = interactive, hands-off = deep-dive).
+Status: draft (Gate 2 not approved). Supersedes skeletons v1, which were too hands-on and carried little hands-off content. Each session is 90 minutes plus an optional 10 minute break. Blueprint: `02_blueprint.xlsx` (rev v2), one row per topic with child rows per primitive; hands-off rows carry the key points the trainer delivers, so the content is visible at Design.
 
-| Session | Hands-on | Hands-off | Objectives |
-|---|---|---|---|
-| S1 AI in context | 44 min (49%) | 46 min (51%) | O1, O7 (baseline) |
-| S2 Writing and communicating | 66 min (73%) | 24 min (27%) | O4, O5 (start), O6 (start) |
-| S3 Reading and making sense of documents | 61 min (68%) | 29 min (32%) | O2, O5 |
-| S4 Judging and deciding responsibly | 55 min (61%) | 35 min (39%) | O3, O4 (net time), O5, O6 |
-| S5 AI in my work | 70 min (78%) | 20 min (22%) | O7, plus consolidation of O1 to O6 |
-| **Total** | 296 min (66%) | 154 min (34%) | |
+| Session | Hands-on | Hands-off | Longest stretch without a learner action | Objectives |
+|---|---|---|---|---|
+| S1 AI in context | 41 min (46%) | 49 min (54%) | 14 min | O1, O2 (start), O7 (baseline) |
+| S2 Writing and communicating | 51 min (57%) | 39 min (43%) | 10 min | O4, O5 (start), O6 (start) |
+| S3 Reading and making sense of documents | 46 min (51%) | 44 min (49%) | 13 min | O2, O5 |
+| S4 Judging and deciding responsibly | 44 min (49%) | 46 min (51%) | 10 min | O3, O4 (net time), O5, O6 |
+| S5 AI in my work | 65 min (72%) | 25 min (28%) | 10 min | O7, plus consolidation of O1 to O6 |
+| **Total** | 247 min (55%) | 203 min (45%) | | |
 
-Principles used (`style/learning_principles.md`): transfer over coverage; working-memory ceiling (three terms in S1, one routine in S2); short workplace scenes to anchor concepts (a different role in each, not one character, since the audience spans five role families); backward alignment (every row names its objective); friction as signal (predict, then test); honest trade-offs (a failure case in each of S1 to S4); active sense-making with feedback authored in the content.
+**What changed from v1:** the split moves from 66% to 55% hands-on. Concept and overview topics (S1, S2 T1, S3 T1, S4 T1) are now taught through an authored explanation with key points, a contrast or a demonstration, followed by one short learner action; practice-heavy topics keep long hands-on blocks. A learner is never more than 14 minutes without acting. In S1 the capability ranking now comes before the demo, so the demo tests the learners' guesses.
 
-Authoring note: feedback and answer keys ship inside each primitive's screen content (Develop step). Sample documents are fictional or synthetic (open generators found; licences to check).
+Principles used (`style/learning_principles.md`): predict before explaining; one primary primitive per screen; worked example before judgment; transfer over coverage; working-memory ceiling (three terms in S1, two in S3, one routine in S2); varied workplace scenes, not one character, since the audience spans five role families. Authoring note: feedback and answer keys ship inside each primitive's screen content (Develop). Sample documents are fictional or synthetic.
 
-### S1 AI in context — 44 min hands-on / 46 min hands-off
+### S1 AI in context — 41 min hands-on / 49 min hands-off
 
-**Goal:** Explain in plain words what AI is and is not, and complete a first task with a baseline of confidence and comfort. **Objectives:** O1, O7 (baseline).
+**Goal:** Explain in plain words what AI is and is not, see what assistants can do, complete a first task, and set a baseline of confidence and comfort. **Objectives:** O1, O2 (start), O7 (baseline).
 
-**Skills:** Tell AI from other tools; run a first prompt; use three terms (model, prompt, hallucination). **Observable outcomes:** Classifies example tools and tasks correctly; completes a first prompt on harmless own text; explains model, prompt and hallucination in own words; rates confidence, comfort and worry (baseline).
+**Skills:** Tell AI from other tools; name what assistants can do; run a first prompt; use three terms (model, prompt, hallucination). **Observable outcomes:** Classifies example tools and tasks correctly; completes a first prompt on harmless own text; explains model, prompt and hallucination in own words; rates confidence, comfort and worry (baseline).
 
-**Assessment:** Baseline misconception poll; confidence, comfort and worry self-ratings with one checkable item (calibration baseline); first-prompt report.
+**Assessment:** Baseline misconception poll; predicted capability ranking (retested in S4); confidence, comfort and worry ratings with one checkable item; first-prompt report.
 
-| Topic | Min | Primitive | Mode | Min | What happens |
-|---|---|---|---|---|---|
-| S1.T1 What AI is and is not, how it works and fails | 28 | `story_beat` | hands-off | 4 | A colleague gets a confident wrong answer from an assistant: a realistic scene that sets the question |
-|  |  | `diagnostic_poll` | hands-on | 6 | Which of these statements about AI are true? (browses the web, looks things up, knows my company, gives the same answer twice); anonymous distribution revealed |
-|  |  | `mental_model_explainer` | hands-off | 10 | Predict-the-next-word model linked to hallucination; no transformers or training detail |
-|  |  | `side_by_side_contrast` | hands-off | 8 | AI, search, office tool and rule-based automation compared on one task |
-| S1.T2 A first prompt on own work | 32 | `guided_walkthrough` | hands-off | 5 | How to open the tool, what not to paste, how to copy a prompt and report back |
-|  |  | `copy_prompt_sandbox` | hands-on | 22 | Run a given prompt on own harmless text (rewrite or summarise), repeat it, note what changed, check one statement |
-|  |  | `compare_and_rank` | hands-on | 5 | Rank three outputs (the same question asked twice plus a better prompt) and say why |
-| S1.T3 First terms in use: model, prompt, hallucination | 12 | `failure_mode_case` | hands-off | 5 | A fabricated reference in an otherwise good answer; how it looked and how it was found |
-|  |  | `spot_the_flaw` | hands-on | 7 | Find the unsupported statement in a short cited answer |
-| S1.T4 What stays human, and honest worries | 10 | `faq_or_objection_drill` | hands-off | 10 | Will it replace me? What if it is wrong? Is it safe to use? Answers with the limits of what is known |
-| S1.T5 Wrap-up and baseline | 8 | `debrief_and_synthesis` | hands-off | 4 | Core rule of thumb and the next session's bridge |
-|  |  | `diagnostic_poll` | hands-on | 4 | Confidence, comfort and worry ratings plus one checkable item (baseline for later comparison) |
+| Topic | Type | Min | Primitive | Mode | Min | What happens, or key points the trainer delivers |
+|---|---|---|---|---|---|---|
+| S1.T1 What AI is and is not | concept | 22 | `story_beat` | hands-off | 3 | A colleague asks an assistant for a deadline and gets a confident wrong date; the question for the session |
+|  |  |  | `diagnostic_poll` | hands-on | 5 | Which of these statements are true? (it browses the web, it looks things up, it knows my company, it gives the same answer twice); anonymous distribution revealed |
+|  |  |  | `mental_model_explainer` | hands-off | 8 | Key points: it predicts the next likely word, one word at a time; trained on very large amounts of text, so patterns not facts; that is why the same mechanism gives fluent answers and confident mistakes; it does not look things up unless connected to a source; leave out transformers and training detail |
+|  |  |  | `side_by_side_contrast` | hands-off | 6 | Key points: search returns pages to judge; generative answers are written text, sometimes with sources that do not always support them; office tools do exactly what you instruct; rule-based automation gives the same output every time; AI can vary run to run |
+| S1.T2 What assistants can do: a tour | overview | 18 | `compare_and_rank` | hands-on | 5 | Predict first: rank six tasks by how reliably an assistant does them (kept and retested in S4); the demo that follows tests the guesses |
+|  |  |  | `guided_walkthrough` | hands-off | 8 | Key points: live demo in five short takes (rewrite a paragraph, summarise a long document, read a photo of a form, turn a voice note into text, tidy a table); say aloud what was asked and what came back; show one miss on purpose |
+|  |  |  | `anatomy_breakdown` | hands-off | 5 | Key points: anatomy of a conversation (your message, what the assistant can see, its reply, the model behind it); why a new chat starts blank; where your own files and sources enter |
+| S1.T3 A first prompt on own work | skill | 22 | `copy_prompt_sandbox` | hands-on | 18 | One-minute set-up (open the tool; paste only harmless text), then run a given prompt on own text (rewrite or summarise), repeat it, note what changed, check one statement |
+|  |  |  | `compare_and_rank` | hands-on | 4 | Rank the two outputs and say which you would use and why |
+| S1.T4 First terms in use: model, prompt, hallucination | concept | 10 | `failure_mode_case` | hands-off | 6 | Key points: a fabricated reference inside an otherwise good answer; how it looked; how it was found; the term hallucination named from the case |
+|  |  |  | `spot_the_flaw` | hands-on | 4 | Find the unsupported statement in a short cited answer |
+| S1.T5 What stays human, and honest worries | discussion | 9 | `faq_or_objection_drill` | hands-off | 9 | Key points: will it replace me (honest answer: uncertain, tasks change, the people who check and decide matter); what if it is wrong (you check, and the rest of this journey teaches how); is it safe to use (depends on what you type and which account; S4) |
+| S1.T6 Wrap-up and baseline | reflection | 9 | `debrief_and_synthesis` | hands-off | 4 | Key points: the rule of thumb (fluent is not true; check what matters); what we try next time |
+|  |  |  | `diagnostic_poll` | hands-on | 5 | Confidence, comfort and worry ratings plus one checkable item (baseline for later comparison) |
 
 **Why this session works**
 
-- **Demystify first, with a prediction.** The poll comes before the explanation, so the explainer answers a question learners already hold. Friction is diagnostic: the distribution of wrong beliefs tells the trainer what to dwell on (principles: friction as signal, active sense-making). Evidence: users often assume assistants browse the web or behave like databases, and a short classroom intervention cut those beliefs (kb/s1).
-- **Low working-memory load.** Three terms only and one diagram. Tokens and context windows wait until S3 where a document makes them matter (principle: working memory ceiling; unexplained jargon is an anti-pattern).
-- **A first success before caution.** A harmless own-text prompt gives an early win, which the analysis ties to lower worry (HN4). Honest limits follow immediately (repeat the prompt, check a claim), so confidence rests on something observed (principle: honest trade-offs).
-- **Fear is named, not managed.** A dedicated drill answers worries plainly. Employee evidence on fear is mixed and training can raise anxiety early, so the session promises nothing about jobs and takes a baseline to compare against at S5 (kb/s5).
-- **Backward alignment.** Every block traces to O1 or the O7 baseline, and the baseline items make S5's retake meaningful.
+- **Demystify first, with a prediction.** The poll comes before the explanation, so the explainer answers a question learners already hold. Friction is diagnostic: the distribution of wrong beliefs tells the trainer what to dwell on (principles: friction as signal, active sense-making). Users often assume assistants browse the web or behave like databases, and a short classroom intervention cut those beliefs (kb/s1).
+- **Half the session is content, on purpose.** About 58% is hands-off: a mental model, a contrast with other tools, a demonstrated capability tour and a worries drill. These are concept topics, so one short learner action every 10 to 15 minutes is enough; the only long practice block is the first prompt.
+- **Low working-memory load.** Three terms only, one diagram, and a capability map that is shown, not memorised. Tokens and context windows wait until S3 where a document makes them matter (principle: working memory ceiling; unexplained jargon is an anti-pattern).
+- **A first success, then honest limits.** A harmless own-text prompt gives an early win, which the analysis ties to lower worry (HN4). Repeating the prompt and checking a claim follow at once, so confidence rests on something observed.
+- **Fear is named, not managed.** A dedicated drill answers worries plainly. Employee evidence on fear is mixed and training can raise anxiety early, so the session promises nothing about jobs and takes a baseline for S5 (kb/s5).
 
-**Cut on purpose:** Tokens, context windows, model names, prompt frameworks and any tool tour. They return later at the point of use.
+**Cut on purpose:** Tokens, context windows, model names, prompt frameworks and any tool tour.
 
-### S2 Writing and communicating — 66 min hands-on / 24 min hands-off
+### S2 Writing and communicating — 51 min hands-on / 39 min hands-off
 
 **Goal:** Use an assistant to draft, rewrite, summarise and translate, and check the result before it is sent. **Objectives:** O4, O5 (start), O6 (start).
 
-**Skills:** Prompt with task, context, format, constraints and an example; refine across turns; check names, numbers and dates; judge tone for a customer. **Observable outcomes:** A refined prompt produces output that meets a brief; finds the planted errors in a customer reply; makes a first share-or-withhold call on email content.
+**Skills:** Know where AI helps most in writing; prompt with task, context, format, constraints and an example; refine across turns; check names, numbers and dates; judge tone for a customer. **Observable outcomes:** A refined prompt produces output that meets a brief; finds the planted errors in a customer reply; makes a first share-or-withhold call on email content.
 
-**Assessment:** Output meets a brief; planted errors found in a customer reply; self-rating compared with result; first data calls.
+**Assessment:** Task-gain prediction retested; output meets a brief; planted errors found in a customer reply; with-and-without time on one task; first data calls.
 
-| Topic | Min | Primitive | Mode | Min | What happens |
-|---|---|---|---|---|---|
-| S2.T1 Draft, rewrite, summarise and translate own text | 26 | `story_beat` | hands-off | 4 | A customer reply or a set of minutes that needs doing before the next meeting |
-|  |  | `guided_walkthrough` | hands-off | 5 | One worked rewrite and one worked summary, with the prompt shown |
-|  |  | `copy_prompt_sandbox` | hands-on | 17 | Rewrite for tone, shorten, translate and summarise own non-sensitive text; note time taken against doing it unaided |
-| S2.T2 Prompt anatomy: a short routine | 22 | `anatomy_breakdown` | hands-off | 7 | An annotated prompt: what each part changes in the output |
-|  |  | `before_after_rewrite` | hands-on | 15 | Sharpen a vague prompt toward a stated brief and compare the two outputs |
-| S2.T3 Refine across turns | 10 | `compare_and_rank` | hands-on | 10 | Rank three follow-up instructions by how well each fixes a specific problem |
-| S2.T4 Check before sending | 18 | `failure_mode_case` | hands-off | 5 | A reply with a wrong name and amount, and the cost of sending it to a customer or colleague |
-|  |  | `spot_the_flaw` | hands-on | 13 | Find the planted errors in a customer reply, including one tone problem that needs a human |
-| S2.T5 Personal data in emails | 8 | `decision_scenario` | hands-on | 8 | Three short cases: may this email thread be pasted? Choose, then see the consequence |
-| S2.T6 Wrap-up | 6 | `debrief_and_synthesis` | hands-off | 3 | The routine in one line |
-|  |  | `diagnostic_poll` | hands-on | 3 | Confidence in writing with AI, compared with what they just found |
+| Topic | Type | Min | Primitive | Mode | Min | What happens, or key points the trainer delivers |
+|---|---|---|---|---|---|---|
+| S2.T1 Where AI helps most in writing | concept | 15 | `story_beat` | hands-off | 3 | A customer reply and a set of minutes both due before the next meeting; which is worth doing with AI? |
+|  |  |  | `side_by_side_contrast` | hands-off | 7 | Key points: summarising a thread, rewriting for tone and translating gain the most; a short email gains little; outputs get wordier; staff report clean-up work; the gain is net of checking |
+|  |  |  | `compare_and_rank` | hands-on | 5 | Predict which of six writing tasks saves most time; reveal the study results |
+| S2.T2 Draft, rewrite, summarise and translate own text | skill | 18 | `guided_walkthrough` | hands-off | 6 | Key points: two worked examples with the prompt shown (rewrite for tone; summarise a thread); how long each took with and without |
+|  |  |  | `copy_prompt_sandbox` | hands-on | 12 | Rewrite for tone, shorten, translate and summarise own non-sensitive text; note time taken against doing it unaided |
+| S2.T3 Prompt anatomy: a short routine | skill | 17 | `anatomy_breakdown` | hands-off | 7 | Key points: an annotated prompt, part by part; what each part changes in the output; why a vague request returns a generic answer; what to leave out (tricks, long templates) |
+|  |  |  | `before_after_rewrite` | hands-on | 10 | Sharpen a vague prompt toward a stated brief and compare the two outputs |
+| S2.T4 Refine across turns | skill | 10 | `guided_walkthrough` | hands-off | 4 | Key points: three follow-up moves shown on one example; when to start a fresh chat instead |
+|  |  |  | `compare_and_rank` | hands-on | 6 | Rank three follow-up instructions by how well each fixes a specific problem |
+| S2.T5 Check before sending | judgment | 16 | `failure_mode_case` | hands-off | 6 | Key points: a reply with a wrong name and amount; what it cost; low-substance work reaching a colleague (about two hours to fix in one survey); the check that would have caught it |
+|  |  |  | `spot_the_flaw` | hands-on | 10 | Find the planted errors in a customer reply, including one tone problem that needs a human |
+| S2.T6 Personal data in emails | judgment | 8 | `faq_or_objection_drill` | hands-off | 3 | Key points: what may be pasted; which account am I on; who to ask |
+|  |  |  | `decision_scenario` | hands-on | 5 | Three short cases: may this email thread be pasted? Choose, then see the consequence |
+| S2.T7 Wrap-up | wrapup | 6 | `debrief_and_synthesis` | hands-off | 3 | Key points: the routine in one line; where AI helped and where it did not |
+|  |  |  | `diagnostic_poll` | hands-on | 3 | Confidence in writing with AI, compared with what they just found |
 
 **Why this session works**
 
-- **Value in the first working block.** Writing is the most common real use and mostly editing own text, so learners start there and see a useful result early (kb/s2). Starting from own text also keeps data under the learner's control.
-- **One short routine, not a framework.** Task, context, format, constraints, example. Training that only raises felt skill did not clearly raise output quality, so practice is judged on the output against a brief, not on how skilled people feel (kb/s2).
-- **Verification built in from the start.** The check-before-sending block addresses the main worry for customer-facing and operations roles and the cost of low-substance work reaching colleagues. The error list is planted, so friction becomes feedback (principles: honest trade-offs, active sense-making).
-- **Task-dependent gains stay visible.** Timing own work against doing it unaided shows where AI helps a lot (summaries) and where it barely does (short emails), which keeps the journey honest.
-- **Bridge, not a lecture, on data.** Three short decision cases open the data question and set up S4 instead of front-loading rules (principle: transfer over coverage).
+- **Content before practice.** The session opens with where AI helps most in writing, with evidence, then practises it. Learners predict which tasks gain most before seeing the results, so the lesson is remembered because it surprised them.
+- **Value in the first working block.** Writing is the most common real use and mostly editing own text, so learners start there and see a useful result early (kb/s2). Starting from own text keeps data under the learner's control.
+- **One short routine, not a framework.** Task, context, format, constraints, example. Training that only raises felt skill did not clearly raise output quality, so practice is judged on output against a brief (kb/s2).
+- **Verification built in from the start.** The check-before-sending block addresses the main worry for customer-facing and operations roles and the cost of low-substance work reaching colleagues. The error list is planted, so friction becomes feedback.
+- **Bridge, not a lecture, on data.** Three short cases open the data question and set up S4 instead of front-loading rules (principle: transfer over coverage).
 
 **Cut on purpose:** Prompt tricks, long frameworks, role-play prompts, and image or voice work (S3).
 
-### S3 Reading and making sense of documents — 61 min hands-on / 29 min hands-off
+### S3 Reading and making sense of documents — 46 min hands-on / 44 min hands-off
 
 **Goal:** Use an assistant on long documents and scans, verify against the source, and know where it will miss things. **Objectives:** O2, O5.
 
@@ -214,63 +220,74 @@ Authoring note: feedback and answer keys ship inside each primitive's screen con
 
 **Assessment:** Planted-error score on summary against source; transcription check on risky fields; own extraction table reported; self-rating compared with result.
 
-| Topic | Min | Primitive | Mode | Min | What happens |
-|---|---|---|---|---|---|
-| S3.T1 Long documents: extract, compare, quote | 26 | `story_beat` | hands-off | 4 | A case file where one condition in the middle changes the outcome |
-|  |  | `anatomy_breakdown` | hands-off | 6 | How a long document is read: tokens, context window, why the middle is missed |
-|  |  | `copy_prompt_sandbox` | hands-on | 16 | Extract a table of exclusions, conditions and deadlines with quotes and locations from a synthetic document |
-| S3.T2 Verify against the source | 24 | `failure_mode_case` | hands-off | 5 | A real-style case of a missed omission and what the check would have caught |
-|  |  | `spot_the_flaw` | hands-on | 19 | Find planted errors in AI summaries against the source, rating confidence per item |
-| S3.T3 Images and scans (image to text) | 18 | `side_by_side_contrast` | hands-off | 5 | Printed text, handwriting and a checkbox grid: what each does to accuracy |
-|  |  | `copy_prompt_sandbox` | hands-on | 13 | Transcribe a synthetic scan or photo and compare the risky fields (numbers, names, dates, amounts) with the original |
-| S3.T4 Why models differ and which option to pick | 12 | `mental_model_explainer` | hands-off | 5 | Fast versus thinking: cost, wait time, when more thinking does not help |
-|  |  | `compare_and_rank` | hands-on | 7 | Same task on both options; rank on time, quality and effort |
-| S3.T5 Tidy a table (light; can be cut) | 6 | `before_after_rewrite` | hands-on | 6 | Turn a messy table into a clean one and verify two cells against the original |
-| S3.T6 Wrap-up | 4 | `debrief_and_synthesis` | hands-off | 4 | Verify against the source as a habit; what comes in S4 |
+| Topic | Type | Min | Primitive | Mode | Min | What happens, or key points the trainer delivers |
+|---|---|---|---|---|---|---|
+| S3.T1 How a long document is read | concept | 14 | `story_beat` | hands-off | 3 | A case file where one condition in the middle changes the outcome |
+|  |  |  | `diagnostic_poll` | hands-on | 4 | Predict: where in a long document will the assistant miss something? Then see a live test |
+|  |  |  | `anatomy_breakdown` | hands-off | 7 | Key points: text is cut into tokens; the context window is the amount read at once; material past it is dropped; inside it, length alone lowers reliability and the middle is missed most; put key instructions at the start or end |
+| S3.T2 Working with long documents | skill | 17 | `guided_walkthrough` | hands-off | 6 | Key points: table first, summary second; quotes with locations so you can check; split files; one worked extraction |
+|  |  |  | `copy_prompt_sandbox` | hands-on | 11 | Extract a table of exclusions, conditions and deadlines with quotes and locations from a synthetic document |
+| S3.T3 Verify against the source | judgment | 22 | `failure_mode_case` | hands-off | 5 | Key points: a real-style case of a missed omission and what the check would have caught; omissions are harder to spot than wrong statements |
+|  |  |  | `guided_walkthrough` | hands-off | 5 | Key points: one worked verification of a summary against its source, step by step; ask the assistant for locations, then check them |
+|  |  |  | `spot_the_flaw` | hands-on | 12 | Find planted errors in AI summaries against the source, rating confidence per item |
+| S3.T4 How scans and images are read | skill | 15 | `side_by_side_contrast` | hands-off | 5 | Key points: printed text, handwriting and a checkbox grid side by side; most fields come out right and the wrong one is often the one that matters; counting and small print are weak; check numbers, names, dates, amounts |
+|  |  |  | `copy_prompt_sandbox` | hands-on | 10 | Transcribe a synthetic scan or photo and compare the risky fields with the original |
+| S3.T5 Which model, which option | concept | 10 | `mental_model_explainer` | hands-off | 6 | Key points: families of options (fast, thinking, ones that read images); thinking costs more and takes longer and does not always help; some tools choose for you; ask which option your company provides |
+|  |  |  | `compare_and_rank` | hands-on | 4 | Same task on both options; rank on time, quality and effort |
+| S3.T6 Tidy a table (can be cut) | skill | 8 | `guided_walkthrough` | hands-off | 3 | Key points: one worked table clean-up; empty and text-filled cells are where it errs |
+|  |  |  | `before_after_rewrite` | hands-on | 5 | Turn a messy table into a clean one and verify two cells against the original |
+| S3.T7 Wrap-up | wrapup | 4 | `debrief_and_synthesis` | hands-off | 4 | Key points: verify against the source as a habit; what comes in S4 |
 
 **Why this session works**
 
-- **Document work is the core task for file-processing roles.** Practice material is long and messy because that is where the real risk sits. A summary that drops a condition is the realistic failure (kb/s3: summaries missed nuance in a regulator trial; context length alone hurts performance).
-- **Concepts arrive when the task needs them.** Tokens and the context window are introduced through a document where the middle goes missing, not as a glossary (principles: backward alignment, unexplained jargon). The routine that follows (table first, quotes with locations) is what learners use afterwards.
-- **Judgment practised, not trivia.** The largest block is finding planted errors with a confidence rating per item. That trains the discernment skill and gives a calibration measure (principle: trivia versus judgment; kb/s5 on overconfidence).
-- **Honest about scans.** Transcription is mostly right and sometimes wrong in the one field that matters, so the exercise checks risky fields against the original rather than praising or fearing the tool (kb/s3).
+- **Document work is the core task for file-processing roles.** Practice material is long and messy because that is where the real risk sits. A summary that drops a condition is the realistic failure (kb/s3).
+- **Concepts arrive when the task needs them.** Tokens and the context window come through a document where the middle goes missing, not as a glossary (principles: backward alignment, unexplained jargon). The routine that follows is what learners use afterwards.
+- **Worked example, then judgment.** Verification is shown once, step by step, before learners judge. The largest practice block is finding planted errors with a confidence rating per item, which trains discernment and gives a calibration measure (kb/s5).
+- **Honest about scans.** Transcription is mostly right and sometimes wrong in the one field that matters, so the exercise checks risky fields against the original (kb/s3).
 - **Model choice kept to a rule.** One rule of thumb and a comparison on the learner's own tool, because model names and menus change and company tools are not yet known.
 
-**Cut on purpose:** Model names and benchmarks, OCR engine details, speech and audio (scope decision pending; would replace the optional table block and part of the model block).
+**Cut on purpose:** Model names and benchmarks, OCR engine details, speech and audio (scope decision pending).
 
-### S4 Judging and deciding responsibly — 55 min hands-on / 35 min hands-off
+### S4 Judging and deciding responsibly — 44 min hands-on / 46 min hands-off
 
-**Goal:** Decide delegate, share or keep; find errors and make correct data calls; leads state review questions. **Objectives:** O3, O4 (net time), O5, O6.
+**Goal:** Decide delegate, share or keep; find errors and make correct data calls; know who is accountable; leads state review questions. **Objectives:** O3, O4 (net time), O5, O6.
 
 **Skills:** Delegation judgment; verification including omissions; share, redact or withhold decisions; accountability; reviewing AI-assisted work. **Observable outcomes:** Sorts tasks into delegate, share or keep with reasons; finds planted errors and compares confidence with score; makes correct data calls on fictional cases; names who is accountable; asks review questions of AI-assisted work.
 
-**Assessment:** Planted-error drill with confidence per item (calibration gap); delegation sort against a key; data-call accuracy; review questions (leads); with-and-without time estimate.
+**Assessment:** Predicted capability ranking from S1 retested; planted-error drill with confidence per item (calibration gap); delegation sort against a key; data-call accuracy; review questions (leads); with-and-without time estimate.
 
-| Topic | Min | Primitive | Mode | Min | What happens |
-|---|---|---|---|---|---|
-| S4.T1 Where AI helps and where it harms; the delegation test | 22 | `story_beat` | hands-off | 4 | An analyst relies on a fluent answer to a hard judgment task |
-|  |  | `side_by_side_contrast` | hands-off | 6 | Tasks inside and outside the frontier; predict which, then see results |
-|  |  | `decision_scenario` | hands-on | 12 | Sort six tasks into delegate, share or keep and see the consequence of each |
-| S4.T2 How AI errors look; calibrated trust | 22 | `failure_mode_case` | hands-off | 6 | Real cases: invented references and a missed omission; why people trusted them |
-|  |  | `spot_the_flaw` | hands-on | 16 | Drill: planted fabricated reference, changed number, dropped condition and bland summary, with a confidence rating per item |
-| S4.T3 Data decisions: share, redact, withhold | 18 | `faq_or_objection_drill` | hands-off | 5 | What may I type? Is this tool approved? Does my account train on my input? |
-|  |  | `decision_scenario` | hands-on | 13 | Share, redact or withhold on fictional customer and file cases |
-| S4.T4 Accountability and fairness | 8 | `failure_mode_case` | hands-off | 8 | An AI-influenced decision goes wrong: who answers for it, and where a fairness problem could have been caught |
-| S4.T5 Net time saved | 8 | `tradeoff_slider_or_toggles` | hands-on | 8 | Adjust drafting time, checking time and error rate and watch net time saved move |
-| S4.T6 Reviewing AI-assisted work (lead lens for all) | 6 | `compare_and_rank` | hands-on | 6 | Rank review questions for an AI-assisted draft by which would catch most |
-| S4.T7 Wrap-up | 6 | `debrief_and_synthesis` | hands-off | 6 | Confidence versus score from the drill; delegate-share-keep in one line |
+| Topic | Type | Min | Primitive | Mode | Min | What happens, or key points the trainer delivers |
+|---|---|---|---|---|---|---|
+| S4.T1 Where AI helps and where it harms | concept | 14 | `story_beat` | hands-off | 3 | An analyst relies on a fluent answer to a hard judgment task |
+|  |  |  | `side_by_side_contrast` | hands-off | 7 | Key points: tasks inside the frontier (faster, often better) and outside (more likely wrong; in one study about 19% less likely to be correct); the boundary is hard to see; why fluent output hides it |
+|  |  |  | `compare_and_rank` | hands-on | 4 | Retest the S1 ranking: re-rank six tasks and compare with the earlier prediction |
+| S4.T2 The delegation test | skill | 14 | `guided_walkthrough` | hands-off | 4 | Key points: the four questions; one worked sort; keep means a person decides |
+|  |  |  | `decision_scenario` | hands-on | 10 | Sort six tasks into delegate, share or keep and see the consequence of each |
+| S4.T3 How AI errors look; calibrated trust | judgment | 20 | `failure_mode_case` | hands-off | 6 | Key points: invented references; a missed omission; a tool that agrees with a wrong premise; why people trusted them; the tool's own explanation is not a check |
+|  |  |  | `mental_model_explainer` | hands-off | 3 | Key points: confidence in AI is linked to less checking and self-confidence to more; own answer first, then the assistant, then compare |
+|  |  |  | `spot_the_flaw` | hands-on | 11 | Drill: planted fabricated reference, changed number, dropped condition and bland summary, with a confidence rating per item |
+| S4.T4 Data decisions: share, redact, withhold | judgment | 17 | `faq_or_objection_drill` | hands-off | 4 | Key points: what may I type; is this tool approved; does my account train on my input; who to ask |
+|  |  |  | `anatomy_breakdown` | hands-off | 3 | Key points: personal, customer, confidential and public data; the rule regulators share: no personal or confidential non-public data in public tools; anonymise before use; report accidents |
+|  |  |  | `decision_scenario` | hands-on | 10 | Share, redact or withhold on fictional customer and file cases |
+| S4.T5 Accountability and fairness | concept | 8 | `mental_model_explainer` | hands-off | 3 | Key points: the human keeps the decision; staff using AI are expected to be literate in it (EU AI Act Article 4); insurers are expected to keep fairness and human oversight |
+|  |  |  | `failure_mode_case` | hands-off | 5 | An AI-influenced decision goes wrong: who answers for it, and where a fairness problem could have been caught |
+| S4.T6 Net time saved | skill | 7 | `guided_walkthrough` | hands-off | 2 | Key points: net = drafting + checking + fixing; people felt faster while being slower in one trial |
+|  |  |  | `tradeoff_slider_or_toggles` | hands-on | 5 | Adjust drafting time, checking time and error rate and watch net time saved move |
+| S4.T7 Reviewing AI-assisted work | judgment | 7 | `guided_walkthrough` | hands-off | 3 | Key points: review questions (what was asked, what was checked, what is missing); name an owner; label AI-assisted work |
+|  |  |  | `compare_and_rank` | hands-on | 4 | Rank review questions for an AI-assisted draft by which would catch most |
+| S4.T8 Wrap-up | wrapup | 3 | `debrief_and_synthesis` | hands-off | 3 | Key points: confidence versus score from the drill; delegate, share, keep in one line |
 
 **Why this session works**
 
-- **The session that differs from other courses.** Most courses cover bias and privacy but few teach checking output for omissions or deciding what to delegate. These are the skills that carry the most risk and the least coverage in the market (kb/course_benchmark.md).
-- **Worked examples before judgment.** Learners see how errors look (a real case, a worked sort) before they judge. This is why S4 is the most hands-off session after S1, which keeps working memory manageable for a hard skill.
+- **The session that differs from other courses.** Most courses cover bias and privacy but few teach checking output for omissions or deciding what to delegate (kb/course_benchmark.md). These carry the most risk and the least coverage.
+- **Worked examples before judgment.** Every judgment topic starts with a worked case, a gallery or a walkthrough. That is why S4 stays about half hands-off: a hard skill needs examples before learners judge.
 - **Confidence is calibrated, not induced.** Each planted-error item carries a confidence rating, and the debrief compares confidence with score. AI use raised performance a little and self-assessment more, and higher AI literacy went with worse calibration, so the comparison is the point (kb/s5).
-- **Data decisions as decisions.** Fictional cases make share, redact or withhold a practised judgment. The company policy and approved tools are not yet known, so the session teaches the common regulator rule and an account check, and takes the policy when the sponsor supplies it (gaps G1 and G2).
+- **Data decisions as decisions.** Fictional cases make share, redact or withhold a practised judgment. The company policy and approved tools are not yet known, so the session teaches the common regulator rule and an account check (gaps G1, G2).
 - **Net time is estimated, not assumed.** Perceived savings were unreliable in a randomised trial, so learners adjust drafting, checking and error rates and see the net effect.
 
-**Cut on purpose:** Regulation detail beyond one fairness case (depth pending your decision), long ethics discussion, tool-specific privacy settings.
+**Cut on purpose:** Regulation detail beyond one fairness case (depth pending), long ethics discussion, tool-specific privacy settings.
 
-### S5 AI in my work — 70 min hands-on / 20 min hands-off
+### S5 AI in my work — 65 min hands-on / 25 min hands-off
 
 **Goal:** Use an AI assistant with confidence on own day-to-day tasks, and commit to a task and a trigger. **Objectives:** O7, plus consolidation of O1 to O6.
 
@@ -278,35 +295,141 @@ Authoring note: feedback and answer keys ship inside each primitive's screen con
 
 **Assessment:** S1 poll retake; own-task with-and-without time; committed task and trigger; final self-ratings against a short test; 30 and 60 day pulse.
 
-| Topic | Min | Primitive | Mode | Min | What happens |
-|---|---|---|---|---|---|
-| S5.T1 Map my tasks: delegate, share, keep | 18 | `guided_walkthrough` | hands-off | 5 | How to list and sort five recurring tasks, with one worked example |
-|  |  | `compare_and_rank` | hands-on | 13 | Rank own tasks by value and risk and choose the first |
-| S5.T2 Run the full loop on one own task | 34 | `guided_walkthrough` | hands-off | 5 | The loop in four steps: brief, run, check, decide |
-|  |  | `copy_prompt_sandbox` | hands-on | 29 | Do one own task with the assistant and without, time both, check the output, note what to change |
-| S5.T3 Personal prompt kit | 10 | `before_after_rewrite` | hands-on | 10 | Rewrite today's prompt as a reusable template and test it once |
-| S5.T4 Commitment: task, trigger, first step | 12 | `commitment_card` | hands-on | 12 | Pledge a task, a trigger and a first step, and a check to run on the output |
-| S5.T5 Consolidation and retake | 10 | `diagnostic_poll` | hands-on | 6 | Retake the S1 misconception poll and ratings with a short test; compare with the baseline |
-|  |  | `debrief_and_synthesis` | hands-off | 4 | Terms, habits and what changed |
-| S5.T6 Close and follow-up | 6 | `debrief_and_synthesis` | hands-off | 6 | The follow-up pulse, where to ask questions, next steps |
+| Topic | Type | Min | Primitive | Mode | Min | What happens, or key points the trainer delivers |
+|---|---|---|---|---|---|---|
+| S5.T1 The loop in one worked example | concept | 7 | `guided_walkthrough` | hands-off | 7 | Key points: one task from start to finish (delegate-share-keep, brief, run, check, decide); the data rule and the check in context; the glossary of terms in one page |
+| S5.T2 Map my tasks | skill | 15 | `guided_walkthrough` | hands-off | 3 | Key points: how to list five recurring tasks and sort them; one worked example |
+|  |  |  | `compare_and_rank` | hands-on | 12 | Rank own tasks by value and risk and choose the first |
+| S5.T3 Run the loop on one own task | application | 31 | `guided_walkthrough` | hands-off | 4 | Key points: the four steps; how to time with and without; what to note |
+|  |  |  | `copy_prompt_sandbox` | hands-on | 27 | Do one own task with the assistant and without, time both, check the output, note what to change |
+| S5.T4 Personal prompt kit | skill | 12 | `guided_walkthrough` | hands-off | 2 | Key points: what to keep fixed and what to fill in each time |
+|  |  |  | `before_after_rewrite` | hands-on | 10 | Rewrite today's prompt as a reusable template and test it once |
+| S5.T5 Commitment: task, trigger, first step | reflection | 12 | `guided_walkthrough` | hands-off | 2 | Key points: a good commitment names the task, the trigger and the first step |
+|  |  |  | `commitment_card` | hands-on | 10 | Pledge a task, a trigger and a first step, and a check to run on the output |
+| S5.T6 Consolidation, retake and follow-up | reflection | 13 | `diagnostic_poll` | hands-on | 6 | Retake the S1 misconception poll and ratings with a short test; compare with the baseline |
+|  |  |  | `debrief_and_synthesis` | hands-off | 7 | Key points: what changed against the baseline; terms and habits; the follow-up pulse at 30 and 60 days; where to ask and how to keep learning |
 
 **Why this session works**
 
-- **Transfer is the point.** Almost the whole session is practice on the learner's own tasks, because learning sticks when practised in a work context (practitioner evidence; principle: transfer over coverage; kb/s5).
-- **Confidence is earned and measured.** The S1 baseline is retaken, and ratings are set against a short test. A rise in confidence alone is not evidence of skill (kb/s5).
-- **The loop is the memory hook.** Brief, run, check, decide is one phrase learners can recall at work, consolidating O3 to O6 into a habit (principle: chunking; backward alignment).
+- **Transfer is the point.** Most of the session is practice on the learner's own tasks, because learning sticks when practised in a work context (practitioner evidence; principle: transfer over coverage; kb/s5). It is the most hands-on session because the topics are application, not concepts.
+- **Confidence is earned and measured.** The S1 baseline is retaken and ratings are set against a short test. A rise in confidence alone is not evidence of skill (kb/s5).
+- **The loop is the memory hook.** The session opens with one worked example of brief, run, check, decide, a phrase learners can recall at work, consolidating O3 to O6 into a habit (principles: chunking, backward alignment).
 - **A commitment with a trigger.** A named task, trigger and first step make the commitment checkable, and the 30 and 60 day pulse checks behaviour, not satisfaction (four-level evaluation, kb/frameworks_and_assessment.md).
 - **Spacing built in.** The follow-up pulse spreads practice beyond the five sessions, since spaced practice outperforms massed practice (kb/s5).
 
 **Cut on purpose:** New content. S5 adds no new concepts.
 
-### Across the five sessions
+## Design review and scores (skeleton v2)
 
-- **Arc:** orient and succeed once (S1), do useful work (S2, S3), judge it (S4), own it (S5). Each session ends on an applied task and a short self-rating, and S5 retakes the S1 baseline.
-- **Spacing:** five sessions over weeks plus a 30 and 60 day pulse; the session gap is a delivery decision for the trainer.
-- **Speech and audio:** not in the skeleton (scope decision pending). If kept, it replaces S3 T5 (6 min) and takes 2 minutes from T4.
-- **Bias and fairness:** one case in S4 T4 (8 min); depth awaits your decision.
-- **Dependencies:** the company AI policy (S4 T3), the approved assistant (all hands-on blocks), and disclosure rules for customer replies (S2) are still open.
+**How to read the scores.** The scores check the plan's structure against our own principles and bands. They are a reviewer's heuristic, computed by a script from what each topic declares (type, ideas, needs, minutes); they are not a test with learners, and the bands are judgment calls, not published norms. A pilot session is the real test. 5 = fits, 3 = acceptable with a note, 1 = redesign.
+
+### Scores per session
+
+| Session | Need coverage | Content density | Hands-on ratio | Hands-on / hands-off | New ideas |
+|---|---|---|---|---|---|
+| S1 | 4.5 | 5.0 | 4.4 | 46% / 54% | 15 |
+| S2 | 4.9 | 5.0 | 5.0 | 57% / 43% | 12 |
+| S3 | 5.0 | 4.8 | 4.9 | 51% / 49% | 14 |
+| S4 | 4.7 | 4.6 | 4.9 | 49% / 51% | 17 |
+| S5 | 5.0 | 4.8 | 4.9 | 72% / 28% | 5 |
+
+- **Hands-on ratio** is scored per topic against a band for its type, then weighted by minutes: concept or overview 10–35%, skill 55–85%, judgment 40–70%, discussion 0–25%, application 70–95%, reflection 30–90%, wrap-ups exempt. A low ratio is correct for a concept topic and a flaw for a skill topic. A session is capped at 4.0 if learners go more than 15 minutes without acting (the longest stretch is in the table above). One exercise in 10–15 minutes passes for concept and overview topics.
+- **Content density** is new ideas per 10 minutes against a band for the topic type (concept 1.5–3.0, skill 0.8–2.0, judgment 1.0–2.5, application 0.2–1.2). Ideas are declared per topic in the plan, so the score is only as good as that count.
+- **Need coverage** compares minutes against targets for each need (core needs 35 min, standard needs 15 min), where a topic's minutes go 80% to its primary needs and 20% to secondary ones, and requires a hands-off teaching element, a hands-on practice element and a stated check.
+
+### Need coverage by need
+
+| Need | Statement | Planned min | Target | Taught | Practised | Checked | Score |
+|---|---|---|---|---|---|---|---|
+| HN1 | Judge which tasks AI suits | 45 | 35 (core) | 5 topics | 5 topics | S4 delegation sort against a key; S1 prediction retested in S4 | 5 |
+| HN2 | Check output with calibrated trust | 76 | 35 (core) | 12 topics | 10 topics | S3 and S4 planted-error scores with confidence per item; S1/S5 ratings against a short test | 5 |
+| HN3 | Estimate net time saved | 50 | 15 (standard) | 5 topics | 5 topics | S2 and S5 with-and-without time; S4 net-time slider | 5 |
+| HN4 | Feel less fear: how it works, where it fails, what stays human | 65 | 35 (core) | 5 topics | 5 topics | S1 baseline and S5 retake: confidence, comfort, worry | 5 |
+| HN5 | Decide what data may be shared, redacted or withheld | 31 | 35 (core) | 3 topics | 2 topics | S4 data-call accuracy | 4 |
+| HN6 | Leads review and coach AI-assisted work | 16 | 15 (standard) | 4 topics | 3 topics | S4 lead review questions | 5 |
+| HN7 | Understand what AI is, how it differs, key terms | 25 | 35 (core) | 5 topics | 5 topics | S1 baseline poll and S5 retake | 3 |
+| HN8 | Write clear prompts and refine | 71 | 35 (core) | 10 topics | 10 topics | S2 output meets a brief; S5 reusable prompt tested | 5 |
+| HN9 | Know what assistants can do and why models differ | 71 | 35 (core) | 6 topics | 6 topics | S3 extraction table and transcription check; S1 prediction retested | 5 |
+
+### Topic-level detail
+
+| Topic | Type | Min | Hands-on | Band | Ratio score | Ideas per 10 min | Density score |
+|---|---|---|---|---|---|---|---|
+| S1.T1 What AI is and is not | concept | 22 | 23% | 10–35% | 5 | 1.8 | 5 |
+| S1.T2 What assistants can do: a tour | overview | 18 | 28% | 10–35% | 5 | 1.7 | 5 |
+| S1.T3 A first prompt on own work | skill | 22 | 100% | 55–85% | 3 | 0.9 | 5 |
+| S1.T4 First terms in use: model, prompt, hallucination | concept | 10 | 40% | 10–35% | 4 | 3.0 | 5 |
+| S1.T5 What stays human, and honest worries | discussion | 9 | 0% | 0–25% | 5 | 2.2 | 5 |
+| S1.T6 Wrap-up and baseline | reflection | 9 | 56% | 30–90% | 5 | 1.1 | 5 |
+| S2.T1 Where AI helps most in writing | concept | 15 | 33% | 10–35% | 5 | 2.0 | 5 |
+| S2.T2 Draft, rewrite, summarise and translate own text | skill | 18 | 67% | 55–85% | 5 | 1.1 | 5 |
+| S2.T3 Prompt anatomy: a short routine | skill | 17 | 59% | 55–85% | 5 | 1.2 | 5 |
+| S2.T4 Refine across turns | skill | 10 | 60% | 55–85% | 5 | 1.0 | 5 |
+| S2.T5 Check before sending | judgment | 16 | 62% | 40–70% | 5 | 1.9 | 5 |
+| S2.T6 Personal data in emails | judgment | 8 | 62% | 40–70% | 5 | 1.2 | 5 |
+| S2.T7 Wrap-up | wrapup | 6 | 50% | 0–100% | 5 | 0.0 | 5 |
+| S3.T1 How a long document is read | concept | 14 | 29% | 10–35% | 5 | 2.1 | 5 |
+| S3.T2 Working with long documents | skill | 17 | 65% | 55–85% | 5 | 1.8 | 5 |
+| S3.T3 Verify against the source | judgment | 22 | 55% | 40–70% | 5 | 0.9 | 4 |
+| S3.T4 How scans and images are read | skill | 15 | 67% | 55–85% | 5 | 2.0 | 5 |
+| S3.T5 Which model, which option | concept | 10 | 40% | 10–35% | 4 | 2.0 | 5 |
+| S3.T6 Tidy a table (can be cut) | skill | 8 | 62% | 55–85% | 5 | 1.2 | 5 |
+| S3.T7 Wrap-up | wrapup | 4 | 0% | 0–100% | 5 | 0.0 | 5 |
+| S4.T1 Where AI helps and where it harms | concept | 14 | 29% | 10–35% | 5 | 2.1 | 5 |
+| S4.T2 The delegation test | skill | 14 | 71% | 55–85% | 5 | 1.4 | 5 |
+| S4.T3 How AI errors look; calibrated trust | judgment | 20 | 55% | 40–70% | 5 | 1.5 | 5 |
+| S4.T4 Data decisions: share, redact, withhold | judgment | 17 | 59% | 40–70% | 5 | 1.8 | 5 |
+| S4.T5 Accountability and fairness | concept | 8 | 0% | 10–35% | 4 | 2.5 | 5 |
+| S4.T6 Net time saved | skill | 7 | 71% | 55–85% | 5 | 2.9 | 2 |
+| S4.T7 Reviewing AI-assisted work | judgment | 7 | 57% | 40–70% | 5 | 2.9 | 3 |
+| S4.T8 Wrap-up | wrapup | 3 | 0% | 0–100% | 5 | 0.0 | 5 |
+| S5.T1 The loop in one worked example | concept | 7 | 0% | 10–35% | 4 | 1.4 | 4 |
+| S5.T2 Map my tasks | skill | 15 | 80% | 55–85% | 5 | 0.7 | 4 |
+| S5.T3 Run the loop on one own task | application | 31 | 87% | 70–95% | 5 | 0.3 | 5 |
+| S5.T4 Personal prompt kit | skill | 12 | 83% | 55–85% | 5 | 0.8 | 5 |
+| S5.T5 Commitment: task, trigger, first step | reflection | 12 | 83% | 30–90% | 5 | 0.8 | 5 |
+| S5.T6 Consolidation, retake and follow-up | reflection | 13 | 46% | 30–90% | 5 | 0.0 | 5 |
+
+### Persona review: minutes by relevance for each role family
+
+H, M, L = high, medium, low relevance of the topic to that role family, from the same ratings as the KB coverage view (`kb/coverage.yaml`).
+
+| Role family | High | Medium | Low | Share high |
+|---|---|---|---|---|
+| Customer-facing | 303 | 129 | 18 | 67% |
+| Case and document processing | 374 | 76 | 0 | 83% |
+| Operations and administration | 282 | 158 | 10 | 63% |
+| Analyst and specialist | 294 | 156 | 0 | 65% |
+| Team leads | 242 | 185 | 23 | 54% |
+
+- **Case and document processing** gets the most high-relevance time (S3 is built for them); no low time.
+- **Team leads** have the lowest share of high-relevance time (54%). Their own need (review and coach AI-assisted work, HN6) is covered by one 7-minute topic in S4 plus the shared judgment topics, which meets the 15 minute target only narrowly. If leads are a priority audience, add a lead lens to S5 (the commitment: how I will review my team's AI-assisted work).
+- **Customer-facing and operations** get their strongest content in S2 and S4 (customer replies, data calls); S3 is mostly medium for them, which is acceptable because documents are their secondary task.
+
+### Checks against the principles and best practices
+
+| Check | Result | Note |
+|---|---|---|
+| Backward alignment (every topic serves an objective) | Pass | Each topic declares the needs it serves; every need has a topic, a practice and a check. |
+| Predict before explaining | Pass | S1 T1 poll and S1 T2 ranking come before the explainer and the demo; S3 T1 poll before the context-window explanation; S4 retests the S1 ranking. |
+| Worked example before judgment | Pass | Verification (S3 T3), delegation (S4 T2), data decisions (S4 T4) each open with a walkthrough, case or anatomy before the learner judges. |
+| Active learning, with content when a concept needs it | Pass | Concept and overview topics are taught by explanation, contrast or demonstration with one learner action; practice topics are 55–95% hands-on. |
+| Working-memory ceiling | Watch | S4 is the densest session (17 new ideas over eight topics). Net time (T6) and review questions (T7) run at the top of the density band. They are the first cut if time runs short; net time is also timed in S2 and S5. |
+| Spacing and retrieval | Pass | S1 baseline is retaken in S5; the S1 ranking is retested in S4; the 30 and 60 day pulse is planned. The gap between sessions is a delivery decision. |
+| Own-work transfer | Pass | S1 T3, S2 T2, S3 T2, S5 T3 use the learner's own harmless material; S5 is mostly own work. |
+| Confidence earned and calibrated | Pass | Confidence ratings accompany every planted-error drill and the S5 test; comparison, not a mood lift. |
+| Authored feedback and role-realistic material | Pass in plan | Answer keys ship with each primitive in Develop; scenarios rotate across the five role families. Sample documents still have to be built. |
+| Fear named, not managed | Pass | S1 T5 answers worries plainly and S1 T6 / S5 T6 measure them; the session promises nothing about jobs. |
+| Anti-patterns (vendor tour, jargon dump, unchecked claims) | Pass | No tool tour; three terms in S1, two in S3; claims carry a source in the KB, and two are flagged unverified. |
+
+### Weaknesses to decide on
+
+1. **HN7 (what AI is, how it differs, key terms) is the weakest need** at 25 of 35 planned minutes (score 3). It is taught in S1 T1 and T4 and reinforced in S3 T1 and S5 T1. Options: lengthen S1 T1 by 5 minutes at the expense of S1 T3, or accept it because terms recur in every session.
+2. **S4 is the densest session.** Keep it, but treat net time and review questions as cut candidates (see above).
+3. **Team leads are thinly served** outside S4 (see persona review).
+4. **S1 has the lowest hands-on share (46%),** which is right for a demystifying session with three concept topics, but it is the session where fear is highest. The first-prompt block (18 min) is the only long practice; the predict steps give short learner actions throughout.
+5. **Company inputs still open:** policy, approved assistant and disclosure rules (gaps G1, G2, G13), and the speech and bias-depth decisions.
+
 
 ## KB readiness check (updated after scan 2)
 Source: [kb/relevance_and_gaps.md](../kb/relevance_and_gaps.md) and `kb/coverage.yaml` (shown in the tracker's KB coverage tab).
