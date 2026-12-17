@@ -196,7 +196,7 @@ def build_graphic(g: dict, screen: str) -> tuple:
     else:
         raise PublishError(f"{screen}: graphic {gid}: unsupported kind '{kind}'")
     spec.update({"id": gid, "alt": alt})
-    return spec, f'<div class="graphic" data-graphic="{gid}" role="img" aria-label="{alt}"></div>'
+    return spec, f'<div class="graphic" data-graphic="{gid}" role="group" aria-label="{alt}"></div>'
 
 
 # ---------- one screen ----------

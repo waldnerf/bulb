@@ -33,7 +33,7 @@ function LearnerView({ slug, deck }: { slug: string; deck: Deck }) {
   return (
     <div className="learner">
       <header className="lhead"><span className="brand">{getLogo(slug, theme) && <img src={getLogo(slug, theme)} alt="" />}{theme.brand?.displayName ?? p.title} › {sessionOf(cur.id)} › {topicOf(cur.id)}</span><span>Screen {i} of {all.length} · {cur.durationMin} min</span></header>
-      <main className="lbody"><NodeView key={cur.id} slug={slug} nodeId={cur.id} hasPrimitive={cur.hasPrimitive} sessionId={sessionId} tally={state.results[cur.id]} /></main>
+      <main className="lbody"><h1 className="sr">{cur.navLabel}</h1><NodeView key={cur.id} slug={slug} nodeId={cur.id} hasPrimitive={cur.hasPrimitive} sessionId={sessionId} tally={state.results[cur.id]} /></main>
       <footer className="lfoot"><span>Connected to the trainer</span><button type="button" onClick={() => setPad(!pad)}>{pad ? "Hide my notes" : "My notes"}</button></footer>
       {pad && <Scratchpad title={p.title} slug={slug} onClose={() => setPad(false)} />}
     </div>

@@ -138,7 +138,7 @@ export function Group({ p, tally }: { p: Primitive; tally: Tally }) {
   if (!tally.n || !rows.length) return null;
   return (
     <div className="group" aria-label="Group result">
-      <h4>Group result <small>{tally.n} answered</small></h4>
+      <h3>Group result <small>{tally.n} answered</small></h3>
       {rows.map((r) => {
         const c = tally.items[r.id] ?? {};
         return (
@@ -166,7 +166,7 @@ export function PrimitiveView({ primitive, slug, nodeId, sessionId = null, tally
   useEffect(() => { if (tally && !sent) void fetchKey(slug, nodeId, sessionId).then(setKey); }, [tally, sent, slug, nodeId, sessionId]);
   return (
     <section className="primitive" aria-label="Activity">
-      {p.prompt && p.type !== "copy_prompt_sandbox" && <h3>{p.prompt}</h3>}
+      {p.prompt && p.type !== "copy_prompt_sandbox" && <h2>{p.prompt}</h2>}
       {(() => {
         switch (p.type) {
           case "diagnostic_poll": return <Poll p={p} onSubmit={onSubmit} />;

@@ -50,6 +50,7 @@ function TrainerView({ slug, deck }: { slug: string; deck: Deck }) {
     <div className="cockpit">
       <NavPanel p={p} curId={cur.id} onSelect={(id) => commit(actions.goto(id))} spent={{ ...state.spent, [cur.id]: (state.spent[cur.id] ?? 0) + el }} />
       <main className="cstage">
+        <h1 className="sr">Trainer cockpit: {p.title}</h1>
         <div className="bar">
           <strong>{state.status === "idle" ? "Not started" : state.status === "live" ? "Live" : "Ended"}</strong>
           <span>{connected} connected</span>

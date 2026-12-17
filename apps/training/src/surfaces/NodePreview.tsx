@@ -21,6 +21,7 @@ export default function NodePreview() {
     <div className="preview">
       <NavPanel p={deck.p} curId={cur.id} href={(id) => `/preview/${slug}/${id}`} />
       <main className="stage">
+        <h1 className="sr">{cur.navLabel}</h1>
         <button type="button" onClick={() => setTrainer(!trainer)}>{trainer ? "Show attendee view" : "Show trainer view"}</button>
         {trainer
           ? <div className="prose" dangerouslySetInnerHTML={{ __html: notes || "<p>No trainer notes found. Run the publisher to create them.</p>" }} />

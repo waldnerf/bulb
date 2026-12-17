@@ -18,5 +18,5 @@ function DisplayView({ slug, deck }: { slug: string; deck: Deck }) {
   const { state } = useLive(slug, all[0]?.id ?? "", "learner");
   const cur = all.find((n) => n.id === state.nodeId) ?? all[0];
   if (state.status !== "live") return <main className="display center"><h1>{p.title}</h1></main>;
-  return <main className="display"><NodeView key={cur.id} slug={slug} nodeId={cur.id} hasPrimitive={cur.hasPrimitive} interactive={false} tally={state.results[cur.id]} /></main>;
+  return <main className="display"><h1 className="sr">{cur.navLabel}</h1><NodeView key={cur.id} slug={slug} nodeId={cur.id} hasPrimitive={cur.hasPrimitive} interactive={false} tally={state.results[cur.id]} /></main>;
 }

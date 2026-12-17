@@ -5,10 +5,10 @@ export function Scratchpad({ title, slug, onClose }: { title: string; slug: stri
   const pad = usePad();
   return (
     <aside className="drawer" aria-label="My notes">
-      <div className="drawerhead"><h3>My notes</h3>{onClose && <button type="button" onClick={onClose}>Close</button>}</div>
+      <div className="drawerhead"><h2>My notes</h2>{onClose && <button type="button" onClick={onClose}>Close</button>}</div>
       <textarea aria-label="Notes" placeholder="Write what you want to keep. It saves as you type." value={pad.body} onChange={(e) => setPadBody(e.target.value)} />
       {pad.commitments.length > 0 && (
-        <div><h4>My commitments</h4>
+        <div><h3>My commitments</h3>
           <ol>{pad.commitments.map((c) => <li key={c.at}><b>{c.habit}</b><br /><small>When: {c.trigger}</small></li>)}</ol></div>
       )}
       <div className="row">
