@@ -44,7 +44,7 @@ Re-running is safe and additive. The skill only touches what the user changes an
    - **Tier 1 (`01_analysis.md`):** Problem, audience, barriers, optional KB ideas, session budget suggestions.
    - **Tier 2 (`02_blueprint.xlsx` + `02_design_options.md`):** Backward Design (new skills, learning outcomes, topics with `topic_duration_min`, per-session `session_budget_min`, optional `suggested_break_min`). **Do NOT define screens at Design.**
    - **Tier 3 (`03_screen_plan.xlsx`):** Screen skeleton & interaction plan linked to `topic_id` + `screen_duration_min` (created in `addie-develop`).
-   - **Tier 4 (`modules/<session_id>/screens/<screen_id>.md`):** Exact screen content (`Attendee View`, `Displayed Elements`, `Trainer Notes`, `Facilitation Cue`) — the most granular level.
+   - **Tier 4 (`modules/<session_id>/screens/<screen_id>.md`):** Word-for-word screen content built from the approved Design table (`Attendee View`, `Displayed Elements` with layout, graphics and interaction, `Trainer Notes` with the script, `Facilitation Cue`) — the most granular level.
 2. **Knowledge Base (`kb/`):** Optional supporting source of ideas and facts — never a strict restriction or blocker.
 3. **Active Ratio:** Informational metric reported per session/plan — never enforced as a hard constraint.
 4. **Universal Multi-Format Comments (`reviews/comments.jsonl`):** Attachable to any level (`journey`, `analysis`, `design_option`, `session`, `topic`, `screen_plan`, `screen`, `implement`, `evaluate`) in any format (`quick_note`, `excel_cell`, `transcript_paste`, `eval_flag`, `persona_check`, `freeform`).

@@ -23,6 +23,7 @@ Use this skill to design the course structure (`addie/02_design_options.md` and 
 ## Core Rules
 - **Backward Design:** start from the approved analysis (objectives, hypotheses), define **new skills** and **learning outcomes** with the assessment evidence for each, then session goals, then topics (`topic_id`, `topic_name`, `core_content`, `topic_duration_min`).
 - **Session count and budgets are decided here**, not at init. `journey.yaml` `sessions` may be empty or provisional until this step; this skill writes the confirmed sessions to `journey.yaml` (snapshotting the old file and bumping `rev`) and to the blueprint.
+- **Design ends at the table.** The approved blueprint table (`02_blueprint.xlsx`, shown as `02_session_walkthrough.md`) is the whole Design output: per topic the objective, need served, the teaching segments with their numbered, tagged units (facts, sources, definitions, constructed examples, exact prompts) and the interactions with items, key and what each senses; plus the gates and the learner-panel review. Develop builds the screens and the word-for-word content from it and does no research, so the table must be sufficient on its own.
 - **No screens at Design:** never create screen lists, IDs or durations. Screens belong to `addie-develop`.
 - **Per-session budget:** every session has its own `session_budget_min`. Report `sum(topic_duration_min)` vs. budget per session.
 - **Break is a suggestion;** active ratio is informational only.

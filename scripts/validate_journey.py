@@ -161,6 +161,13 @@ def validate(journey_dir: Path, max_tier: int = 4) -> dict:
             for heading in ("## Attendee View", "## Displayed Elements", "## Trainer Notes", "## Facilitation Cue"):
                 if heading not in txt:
                     warnings.append(f"{md_path.name} missing section '{heading}'.")
+            sub_needed = ["### Layout", "### Graphics", "### Script"]
+            mt = re.search(r"^interaction_type:\s*([a-z_]+)", txt, re.MULTILINE)
+            if mt and mt.group(1) in INTERACTIVE_PRIMITIVES:
+                sub_needed.append("### Interaction")
+            for sub in sub_needed:
+                if sub not in txt:
+                    warnings.append(f"{md_path.name} lacks subsection '{sub}' (word-for-word standard, see addie-develop/templates/screen.md).")
             m = re.search(r"^status:\s*[\"']?([a-zA-Z0-9_\-]+)", txt, re.MULTILINE)
             if m and m.group(1) in ("stale_upstream", "rework_late"):
                 warnings.append(f"{md_path.name} is in {m.group(1)} state.")
