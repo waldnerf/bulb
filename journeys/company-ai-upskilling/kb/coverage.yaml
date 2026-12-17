@@ -12,7 +12,7 @@ sessions:
     title: AI in context
     note: s1_ai_in_context.md
     topics:
-    - name: What AI is and is not (next-word idea, why it errs)
+    - name: Introduction to AI (next-word idea, why it errs)
       relevance:
         CF: H
         CD: H
@@ -357,15 +357,15 @@ sessions:
         TL: H
       priority: Standard
       why: Blurred decision ownership in file work
-    - name: Reviewing and coaching AI-assisted work
+    - name: Working as a team with AI (best practices)
       relevance:
-        CF: L
-        CD: L
-        OA: L
-        AS: L
+        CF: H
+        CD: H
+        OA: H
+        AS: H
         TL: H
       priority: Standard
-      why: Team-lead lens, one task not a track
+      why: Team practices for every role (labelling, peer review, shared prompts); no separate lead lens
     - name: Net time saved
       relevance:
         CF: M

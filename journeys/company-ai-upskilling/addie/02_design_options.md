@@ -126,7 +126,7 @@ Status: proposed, not yet reacted to by the owner.
 
 ## Session skeletons v2 (Variant B refined) — draft for review
 
-Status: draft (Gate 2 not approved). Supersedes skeletons v1, which were too hands-on and carried little hands-off content. Text follows `style/voice_and_style.md`: formal, third person, no direct address, no hype words. Each session is 90 minutes plus an optional 10 minute break. Blueprint: `02_blueprint.xlsx` (rev v3), one row per topic with child rows per primitive; hands-off rows carry the key points the trainer delivers, so the content is visible at Design.
+Status: draft (Gate 2 not approved). Supersedes skeletons v1, which were too hands-on and carried little hands-off content. Text follows `style/voice_and_style.md`: formal, third person, no direct address, no hype words. Each session is 90 minutes plus an optional 10 minute break. Blueprint: `02_blueprint.xlsx` (rev v4), one row per topic with child rows per primitive; hands-off rows carry the key points the trainer delivers, so the content is visible at Design.
 
 | Session | Hands-on | Hands-off | Longest stretch without a learner action | Objectives |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ Principles used (`style/learning_principles.md`): predict before explaining; one
 
 | Topic | Type | Min | Primitive | Mode | Min | What happens, or key points the trainer delivers |
 |---|---|---|---|---|---|---|
-| S1.T1 What AI is and is not | concept | 22 | `story_beat` | hands-off | 3 | A colleague asks an assistant for a deadline and gets a confident wrong date; the question for the session |
+| S1.T1 Introduction to AI | concept | 22 | `story_beat` | hands-off | 3 | A colleague asks an assistant for a deadline and gets a confident wrong date; the question for the session |
 |  |  |  | `diagnostic_poll` | hands-on | 5 | Learners judge four statements as true or false (it browses the web, it looks things up, it knows the company's information, it gives the same answer twice); the anonymous distribution is revealed |
 |  |  |  | `mental_model_explainer` | hands-off | 8 | Key points: it predicts the next likely word, one word at a time; trained on very large amounts of text, so patterns not facts; that is why the same mechanism gives fluent answers and confident mistakes; it does not look things up unless connected to a source; leave out transformers and training detail |
 |  |  |  | `side_by_side_contrast` | hands-off | 6 | Key points: search returns pages to judge; generative answers are written text, sometimes with sources that do not always support them; office tools do exactly what the user instructs; rule-based automation gives the same output every time; AI can vary run to run |
@@ -250,11 +250,11 @@ Principles used (`style/learning_principles.md`): predict before explaining; one
 
 ### S4 Judging and deciding responsibly — 44 min hands-on / 46 min hands-off
 
-**Goal:** Decide delegate, share or keep; find errors and make correct data calls; know who is accountable; leads state review questions. **Objectives:** O3, O4 (net time), O5, O6.
+**Goal:** Decide delegate, share or keep; find errors and make correct data calls; know who is accountable; agree team practices for working with AI. **Objectives:** O3, O4 (net time), O5, O6.
 
-**Skills:** Delegation judgment; verification including omissions; share, redact or withhold decisions; accountability; reviewing AI-assisted work. **Observable outcomes:** Sorts tasks into delegate, share or keep with reasons; finds planted errors and compares confidence with score; makes correct data calls on fictional cases; names who is accountable; asks review questions of AI-assisted work.
+**Skills:** Delegation judgment; verification including omissions; share, redact or withhold decisions; accountability; working as a team with AI. **Observable outcomes:** Sorts tasks into delegate, share or keep with reasons; finds planted errors and compares confidence with score; makes correct data calls on fictional cases; names who is accountable; names team practices for labelling, reviewing and sharing AI-assisted work.
 
-**Assessment:** Predicted capability ranking from S1 retested; planted-error drill with confidence per item (calibration gap); delegation sort against a key; data-call accuracy; review questions (leads); with-and-without time estimate.
+**Assessment:** Predicted capability ranking from S1 retested; planted-error drill with confidence per item (calibration gap); delegation sort against a key; data-call accuracy; team practices ranking; with-and-without time estimate.
 
 | Topic | Type | Min | Primitive | Mode | Min | What happens, or key points the trainer delivers |
 |---|---|---|---|---|---|---|
@@ -273,8 +273,8 @@ Principles used (`style/learning_principles.md`): predict before explaining; one
 |  |  |  | `failure_mode_case` | hands-off | 5 | An AI-influenced decision goes wrong: who answers for it, and where a fairness problem could have been caught |
 | S4.T6 Net time saved | skill | 7 | `guided_walkthrough` | hands-off | 2 | Key points: net = drafting + checking + fixing; people felt faster while being slower in one trial |
 |  |  |  | `tradeoff_slider_or_toggles` | hands-on | 5 | Learners adjust drafting time, checking time and error rate and watch net time saved move |
-| S4.T7 Reviewing AI-assisted work | judgment | 7 | `guided_walkthrough` | hands-off | 3 | Key points: review questions (what was asked, what was checked, what is missing); name an owner; label AI-assisted work |
-|  |  |  | `compare_and_rank` | hands-on | 4 | Learners rank review questions for an AI-assisted draft by which would catch most |
+| S4.T7 Working as a team with AI: best practices | judgment | 7 | `guided_walkthrough` | hands-off | 3 | Key points: team practices (label AI-assisted work; name an owner; peer-check with three questions: what was asked, what was checked, what is missing; keep a shared library of prompts that work; agree what may be pasted; report errors found) |
+|  |  |  | `compare_and_rank` | hands-on | 4 | Learners rank team practices by which would prevent most problems in their own team |
 | S4.T8 Wrap-up | wrapup | 3 | `debrief_and_synthesis` | hands-off | 3 | Key points: confidence versus score from the drill; delegate, share, keep in one line |
 
 **Why this session works**
@@ -303,7 +303,7 @@ Principles used (`style/learning_principles.md`): predict before explaining; one
 | S5.T3 Run the loop on one own task | application | 31 | `guided_walkthrough` | hands-off | 4 | Key points: the four steps; how to time with and without; what to note |
 |  |  |  | `copy_prompt_sandbox` | hands-on | 27 | Learners do one of their own tasks with the assistant and without, time both, check the output and note what to change |
 | S5.T4 Personal prompt kit | skill | 12 | `guided_walkthrough` | hands-off | 2 | Key points: what to keep fixed and what to fill in each time |
-|  |  |  | `before_after_rewrite` | hands-on | 10 | Learners rewrite the prompt used today as a reusable template and test it once |
+|  |  |  | `before_after_rewrite` | hands-on | 10 | Learners rewrite the prompt used today as a reusable template, test it once and mark one template to share with the team |
 | S5.T5 Commitment: task, trigger, first step | reflection | 12 | `guided_walkthrough` | hands-off | 2 | Key points: a good commitment names the task, the trigger and the first step |
 |  |  |  | `commitment_card` | hands-on | 10 | Learners pledge a task, a trigger and a first step, and a check to run on the output |
 | S5.T6 Consolidation, retake and follow-up | reflection | 13 | `diagnostic_poll` | hands-on | 6 | Learners retake the S1 misconception poll and ratings with a short test, and compare with the baseline |
@@ -330,7 +330,7 @@ Principles used (`style/learning_principles.md`): predict before explaining; one
 | S1 | 4.5 | 5.0 | 4.4 | 46% / 54% | 15 |
 | S2 | 4.9 | 5.0 | 5.0 | 57% / 43% | 12 |
 | S3 | 5.0 | 4.8 | 4.9 | 51% / 49% | 14 |
-| S4 | 4.7 | 4.6 | 4.9 | 49% / 51% | 17 |
+| S4 | 4.7 | 4.5 | 4.9 | 49% / 51% | 18 |
 | S5 | 5.0 | 4.8 | 4.9 | 72% / 28% | 5 |
 
 - **Hands-on ratio** is scored per topic against a band for its type, then weighted by minutes: concept or overview 10–35%, skill 55–85%, judgment 40–70%, discussion 0–25%, application 70–95%, reflection 30–90%, wrap-ups exempt. A low ratio is correct for a concept topic and a flaw for a skill topic. A session is capped at 4.0 if learners go more than 15 minutes without acting (the longest stretch is in the table above). One exercise in 10–15 minutes passes for concept and overview topics.
@@ -346,7 +346,7 @@ Principles used (`style/learning_principles.md`): predict before explaining; one
 | HN3 | Estimate net time saved | 50 | 15 (standard) | 5 topics | 5 topics | S2 and S5 with-and-without time; S4 net-time slider | 5 |
 | HN4 | Feel less fear: how it works, where it fails, what stays human | 65 | 35 (core) | 5 topics | 5 topics | S1 baseline and S5 retake: confidence, comfort, worry | 5 |
 | HN5 | Decide what data may be shared, redacted or withheld | 31 | 35 (core) | 3 topics | 2 topics | S4 data-call accuracy | 4 |
-| HN6 | Leads review and coach AI-assisted work | 16 | 15 (standard) | 4 topics | 3 topics | S4 lead review questions | 5 |
+| HN6 | Teams work with AI using shared best practices (labelling, peer review, shared prompts); pending owner confirmation of the change from the approved lead-review need | 16 | 15 (standard) | 4 topics | 3 topics | S4 team practices ranking | 5 |
 | HN7 | Understand what AI is, how it differs, key terms | 25 | 35 (core) | 5 topics | 5 topics | S1 baseline poll and S5 retake | 3 |
 | HN8 | Write clear prompts and refine | 71 | 35 (core) | 10 topics | 10 topics | S2 output meets a brief; S5 reusable prompt tested | 5 |
 | HN9 | Know what assistants can do and why models differ | 71 | 35 (core) | 6 topics | 6 topics | S3 extraction table and transcription check; S1 prediction retested | 5 |
@@ -355,7 +355,7 @@ Principles used (`style/learning_principles.md`): predict before explaining; one
 
 | Topic | Type | Min | Hands-on | Band | Ratio score | Ideas per 10 min | Density score |
 |---|---|---|---|---|---|---|---|
-| S1.T1 What AI is and is not | concept | 22 | 23% | 10–35% | 5 | 1.8 | 5 |
+| S1.T1 Introduction to AI | concept | 22 | 23% | 10–35% | 5 | 1.8 | 5 |
 | S1.T2 What assistants can do: a tour | overview | 18 | 28% | 10–35% | 5 | 1.7 | 5 |
 | S1.T3 A first prompt on own work | skill | 22 | 100% | 55–85% | 3 | 0.9 | 5 |
 | S1.T4 First terms in use: model, prompt, hallucination | concept | 10 | 40% | 10–35% | 4 | 3.0 | 5 |
@@ -381,7 +381,7 @@ Principles used (`style/learning_principles.md`): predict before explaining; one
 | S4.T4 Data decisions: share, redact, withhold | judgment | 17 | 59% | 40–70% | 5 | 1.8 | 5 |
 | S4.T5 Accountability and fairness | concept | 8 | 0% | 10–35% | 4 | 2.5 | 5 |
 | S4.T6 Net time saved | skill | 7 | 71% | 55–85% | 5 | 2.9 | 2 |
-| S4.T7 Reviewing AI-assisted work | judgment | 7 | 57% | 40–70% | 5 | 2.9 | 3 |
+| S4.T7 Working as a team with AI: best practices | judgment | 7 | 57% | 40–70% | 5 | 4.3 | 1 |
 | S4.T8 Wrap-up | wrapup | 3 | 0% | 0–100% | 5 | 0.0 | 5 |
 | S5.T1 The loop in one worked example | concept | 7 | 0% | 10–35% | 4 | 1.4 | 4 |
 | S5.T2 Mapping own tasks | skill | 15 | 80% | 55–85% | 5 | 0.7 | 4 |
@@ -396,14 +396,14 @@ H, M, L = high, medium, low relevance of the topic to that role family, from the
 
 | Role family | High | Medium | Low | Share high |
 |---|---|---|---|---|
-| Customer-facing | 303 | 129 | 18 | 67% |
-| Case and document processing | 374 | 76 | 0 | 83% |
-| Operations and administration | 282 | 158 | 10 | 63% |
-| Analyst and specialist | 294 | 156 | 0 | 65% |
+| Customer-facing | 310 | 122 | 18 | 69% |
+| Case and document processing | 381 | 69 | 0 | 85% |
+| Operations and administration | 289 | 151 | 10 | 64% |
+| Analyst and specialist | 301 | 149 | 0 | 67% |
 | Team leads | 242 | 185 | 23 | 54% |
 
 - **Case and document processing** gets the most high-relevance time (S3 is built for them); no low time.
-- **Team leads** have the lowest share of high-relevance time (54%). Their own need (review and coach AI-assisted work, HN6) is covered by one 7-minute topic in S4 plus the shared judgment topics, which meets the 15 minute target only narrowly. If leads are a priority audience, add a lead lens to S5 (the commitment: how I will review my team's AI-assisted work).
+- **Team leads** are not given a separate lens by decision. The team-practice topic (labelling, peer review, shared prompts) serves every role family, leads included, and lifts their share of high-relevance time to 54%.
 - **Customer-facing and operations** get their strongest content in S2 and S4 (customer replies, data calls); S3 is mostly medium for them, which is acceptable because documents are their secondary task.
 
 ### Checks against the principles and best practices
@@ -414,7 +414,7 @@ H, M, L = high, medium, low relevance of the topic to that role family, from the
 | Predict before explaining | Pass | S1 T1 poll and S1 T2 ranking come before the explainer and the demo; S3 T1 poll before the context-window explanation; S4 retests the S1 ranking. |
 | Worked example before judgment | Pass | Verification (S3 T3), delegation (S4 T2), data decisions (S4 T4) each open with a walkthrough, case or anatomy before the learner judges. |
 | Active learning, with content when a concept needs it | Pass | Concept and overview topics are taught by explanation, contrast or demonstration with one learner action; practice topics are 55–95% hands-on. |
-| Working-memory ceiling | Watch | S4 is the densest session (17 new ideas over eight topics). Net time (T6) and review questions (T7) run at the top of the density band. They are the first cut if time runs short; net time is also timed in S2 and S5. |
+| Working-memory ceiling | Watch | S4 is the densest session (17 new ideas over eight topics). Net time and team practices run at the top of the density band. They are the first cut if time runs short; net time is also timed in S2 and S5. |
 | Spacing and retrieval | Pass | S1 baseline is retaken in S5; the S1 ranking is retested in S4; the 30 and 60 day pulse is planned. The gap between sessions is a delivery decision. |
 | Own-work transfer | Pass | S1 T3, S2 T2, S3 T2, S5 T3 use the learner's own harmless material; S5 is mostly own work. |
 | Confidence earned and calibrated | Pass | Confidence ratings accompany every planted-error drill and the S5 test; comparison, not a mood lift. |
@@ -425,8 +425,8 @@ H, M, L = high, medium, low relevance of the topic to that role family, from the
 ### Weaknesses to decide on
 
 1. **HN7 (what AI is, how it differs, key terms) is the weakest need** at 25 of 35 planned minutes (score 3). It is taught in S1 T1 and T4 and reinforced in S3 T1 and S5 T1. Options: lengthen S1 T1 by 5 minutes at the expense of S1 T3, or accept it because terms recur in every session.
-2. **S4 is the densest session.** Keep it, but treat net time and review questions as cut candidates (see above).
-3. **Team leads are thinly served** outside S4 (see persona review).
+2. **S4 is the densest session.** Keep it, but treat net time and team practices as cut candidates (see above).
+3. **Team-practice topic is short** (7 minutes). It carries the whole best-practice lens, so it may need a few more minutes if the owner wants shared prompt libraries or review norms taught in more depth.
 4. **S1 has the lowest hands-on share (46%),** which is right for a demystifying session with three concept topics, but it is the session where fear is highest. The first-prompt block (18 min) is the only long practice; the predict steps give short learner actions throughout.
 5. **Company inputs still open:** policy, approved assistant and disclosure rules (gaps G1, G2, G13), and the speech and bias-depth decisions.
 

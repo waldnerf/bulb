@@ -17,3 +17,5 @@
 {"timestamp": "2026-12-17T08:51:16.042994+00:00", "entity_id": "design_options", "rev": "v1", "sha256": "ffafce149525", "snapshot_path": "history/design_options/design_options_v1.md", "reason": "skeleton v1 section replaced by v2"}
 {"timestamp": "2026-12-17T09:28:24.272338+00:00", "entity_id": "blueprint", "rev": "v2", "sha256": "aba5bb54bdf5", "snapshot_path": "history/blueprint/blueprint_v2.xlsx", "reason": "skeleton v2 (before the voice pass)"}
 {"timestamp": "2026-12-17T09:28:24.272872+00:00", "entity_id": "design_options", "rev": "v2", "sha256": "60bcb15af33f", "snapshot_path": "history/design_options/design_options_v2.md", "reason": "skeleton v2 section (before the voice pass)"}
+{"timestamp": "2026-12-17T09:32:46.278563+00:00", "entity_id": "blueprint", "rev": "v3", "sha256": "de516e343d7d", "snapshot_path": "history/blueprint/blueprint_v3.xlsx", "reason": "skeleton v2 (before the voice pass)"}
+{"timestamp": "2026-12-17T09:32:46.278983+00:00", "entity_id": "design_options", "rev": "v3", "sha256": "c5bfdf583efe", "snapshot_path": "history/design_options/design_options_v3.md", "reason": "skeleton v2 section (before the voice pass)"}

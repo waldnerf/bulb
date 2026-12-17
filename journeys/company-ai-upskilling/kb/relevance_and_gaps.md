@@ -9,7 +9,7 @@ Scale: **H** = central to this role family's daily work or main worry; **M** = u
 ### S1 AI in context
 | Topic | CF | CD | OA | AS | TL | Priority | Why |
 |---|---|---|---|---|---|---|---|
-| What AI is and is not (next-word idea, why it errs) | H | H | H | H | H | Core | Demystify goal; the mechanism explains every later caution |
+| Introduction to AI (next-word idea, why it errs) | H | H | H | H | H | Core | Demystify goal; the mechanism explains every later caution |
 | AI versus search and other tools, cited answers | M | H | M | H | M | Core | Analysts and file workers research and check sources; misconception "it looks things up" |
 | First hands-on task on own text | H | H | H | M | M | Core | A first success lowers worry (HN4) |
 | First terms: model, prompt, hallucination | M | M | M | M | M | Standard | Needed for later sessions; three terms only |
@@ -47,7 +47,7 @@ Scale: **H** = central to this role family's daily work or main worry; **M** = u
 | Calibrated trust, automation bias | M | H | M | H | H | Core | Fluent output invites over-trust |
 | Data: share, redact, withhold | H | H | M | M | M | Core | Customer and file data; depends on company policy |
 | Accountability for AI-assisted work | M | H | M | H | H | Standard | Blurred decision ownership in file work |
-| Reviewing and coaching AI-assisted work | L | L | L | L | H | Standard | Team-lead lens, one task not a track |
+| Working as a team with AI (best practices) | H | H | H | H | H | Standard | Team practices for every role; no separate lead lens |
 | Net time saved | M | M | H | M | H | Light | Judging worth |
 
 ### S5 AI in my work
@@ -60,7 +60,7 @@ Scale: **H** = central to this role family's daily work or main worry; **M** = u
 | Recap of key terms | M | M | M | M | M | Light | Consolidation |
 | 30 and 60 day follow-up pulse | M | M | M | M | M | Standard | Behaviour check |
 
-**Reading the view:** Five items are rated H for every role and form the common spine: what AI is and is not, summarise, prompt anatomy, delegation test, verify against the source. Role-specific depth sits in S3 (documents for CD), S2 (writing for CF and OA), S4 (frontier and trust for AS, review for TL). Cut order if time is short: S2 timed test, S3 model differences, S4 net time saved, S5 term recap.
+**Reading the view:** Five items are rated H for every role and form the common spine: introduction to AI, summarise, prompt anatomy, delegation test, verify against the source. Role-specific depth sits in S3 (documents for CD), S2 (writing for CF and OA), S4 (frontier and trust for AS, review for TL). Cut order if time is short: S2 timed test, S3 model differences, S4 net time saved, S5 term recap.
 
 ## 2. Gaps analysis of the knowledge base
 
