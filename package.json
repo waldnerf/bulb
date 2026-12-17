@@ -10,6 +10,7 @@
     "build": "npm run build -w @bulb/content-schema && npm run build -w @bulb/training",
     "typecheck": "npm run build -w @bulb/content-schema && npm run typecheck -w @bulb/training",
     "validate:content": "npm run validate -w @bulb/content-schema",
-    "export:content": "python3 scripts/export_web.py"
+    "export:content": "python3 scripts/export_web.py",
+    "test:db": "bash supabase/tests/run.sh"
   }
 }

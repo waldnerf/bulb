@@ -207,7 +207,7 @@ Also ruled: Vercel plus Supabase; Supabase free plan for now.
 |---|---|---|
 | 0 Done | Package v2, publisher, schemas, interactive graphics, six interaction widgets, preview | n/a |
 | 1 **Done** | Learner, stage and trainer cockpit on package v2 with local sync (one browser): generated navigation panel with time per topic, timer, timestamped script cues, KPI, deep dive and cue panes, connected count, start and end. The Reveal button waits for phase 3 (no responses yet). D1 done | n/a |
-| 2 | Supabase: auth, sessions, Realtime channel, join, reconnect | 4 to 5 |
+| 2 **In progress** | Schema, row-level security and the reveal function are written and pass 25 tests on a local Postgres (`npm run test:db`, migration `supabase/migrations/0001_core.sql`). Still to do: Supabase project, magic-link sign-in, sessions and Realtime transport, join and reconnect. Needs a Supabase project and its host allowed in the build environment | 3 to 4 |
 | 3 | Responses, tallies, KPI pane, private content and keys with reveal, publisher split (5.3) | 4 to 5 |
 | 4 | Scratchpad and export, admin tables, assignments, theme tokens | 3 to 4 |
 | 5 | Remaining primitives, chart component, accessibility pass, 100-attendee rehearsal | 3 to 4 |
