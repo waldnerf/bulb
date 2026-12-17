@@ -44,7 +44,10 @@ Each claim below was read on the page on 2026-12-17 unless the column says other
 | Autonomy levels | A five-level autonomy scale with generative AI at the lowest level. | arXiv 2504.18875 (abstract page opened; the scale is in the full paper) | Preprint | **Partly** | No | Assumed | Only a search summary supports the five levels. Open the full paper before use. |
 | Platform awareness | The AI Fluency course lists: apply the 4D framework (Delegation, Description, Discernment, Diligence); distinguish Automation, Augmentation and Agency as three ways of engaging with AI; describe how generative AI and large language models work, including capabilities and limits; make Delegation decisions using Problem, Platform and Task awareness. | [Claude Academy, AI Fluency: Framework and Foundations](https://www.anthropic.com/ai-fluency/overview) and [Coursera listing](https://www.coursera.org/learn/ai-fluency-framework-foundations) | Vendor course | Yes | Yes | Indicative | Vendor framework; no outcome evidence. **New lead:** "Automation, Augmentation and Agency" may suit the autonomy ideas. |
 | System prompt | Setting a role in the system prompt focuses the model's behaviour and tone. | [Anthropic, Prompting best practices](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts) | Vendor documentation | Yes | Yes | Indicative | Developer page. It gives no plain definition for learners. |
-| Provider and model family | The provider lists four current models by purpose: for demanding reasoning and long-horizon agentic work; for long-running agentic coding and knowledge work; the best combination of speed and intelligence; for high-volume, latency-sensitive tasks. Each shows latency, price per million tokens, a thinking mode and a 1M-token context window. | [Anthropic, Models overview](https://docs.anthropic.com/en/docs/about-claude/models/overview) | Vendor documentation | Yes | Yes (as a dated example) | Strong for this provider only | Read 2026-12-17. Dates quickly. One provider only. |
+| Provider and model family: Anthropic | Four current models, by purpose: demanding reasoning and long-horizon agentic work; long-running agentic coding and knowledge work; the best combination of speed and intelligence; high-volume, latency-sensitive tasks such as classification and routing. Each shows latency, price per million tokens, a thinking mode and a 1M-token context window. | [Anthropic, Models overview](https://docs.anthropic.com/en/docs/about-claude/models/overview) | Vendor documentation | Yes | Yes (dated example) | Strong for this provider | Read 2026-12-17. Dates quickly. |
+| Provider and model family: OpenAI | Four featured models: a flagship for the hardest projects and complex reasoning and coding; a go-to model for everyday work balancing intelligence and cost; a fast, efficient model for visual reasoning, computer use and natural writing; and the most efficient model for focused, high-volume tasks. The catalogue also lists many earlier versions and deprecated models. | [OpenAI, Models](https://developers.openai.com/api/docs/models) (read as markdown) | Vendor documentation | Yes | Yes (dated example) | Strong for this provider | Read 2026-12-17. The long list of earlier versions shows how fast names change. |
+| Provider and model family: Google | Gemini 4 in three tiers: the strongest reasoning model for complex software engineering, multimodal knowledge work and science; frontier-level intelligence with fast task completion; and cutting-edge intelligence for everyone, with speed and efficiency for everyday work. All list a 1M-token context window and text, image, audio, video and document input. One model was deprecated on 2026-12-15 and routes to a newer one. | [Google, Gemini API models](https://ai.google.dev/gemini-api/docs/models) (read as markdown) | Vendor documentation | Yes | Yes (dated example) | Strong for this provider | Read 2026-12-17. The page shows a deprecation two days earlier. |
+| Provider and model family: what lasts | All three providers sort current models into tiers by purpose: strongest reasoning, balanced everyday work, fast and low cost. Names and versions change within weeks. | Built from the three rows above | Course reading | Yes | No (course's own comparison) | Indicative | A teaching rule, not a quoted claim. Matches the knowledge base's advice to teach the choice rule. |
 
 ## Benchmark pages opened (supports step 2)
 
@@ -66,17 +69,17 @@ Each claim below was read on the page on 2026-12-17 unless the column says other
 | What stays with the person | Not found in Session 1 notes. | Search the oversight and accountability guidance; open Elements or the insurer statements in the other notes. |
 | Common questions about the role | Analysis only (indicative). | Open the BCG and survey sources cited in the analysis. |
 | System prompt (plain meaning) | No learner-level definition. | Search for a plain explainer, or define it as the course's wording and cite the developer page. |
-| Provider and model family (other providers) | OpenAI and Google pages redirect to hosts the network does not allow (`developers.openai.com`, `aistudio.google.com`). | Allow those two hosts, or use one provider as the dated example. |
 | Autonomy levels | Full paper not opened. | Open the PDF on arxiv.org. |
 | Elements of AI "no agreed definition" | Page needs scripts. | Try a text mirror, or drop the claim. |
 | Large language model (plain definition) | The IBM page on large language models was not opened. | Open it. |
 
 ## Decisions
 
-None yet.
+| Date | Question | Choice | Consequence |
+|---|---|---|---|
+| 2026-12-17 | Which providers does the models example use? | Anthropic, Google and OpenAI, as dated examples | Two more hosts allowed (`developers.openai.com`, `aistudio.google.com`); evidence rows added for all three. |
 
 ## Open points for the owner
 
-1. Allow `developers.openai.com` and `aistudio.google.com`, so the providers example covers more than one company? Or use one provider as the dated example?
-2. Is "Automation, Augmentation and Agency" a useful way to teach autonomy, or too tied to one vendor's course?
-3. Do the course's own readings ("what generative AI changed", "what agentic AI adds", "a chatbot is an interface") stay, labelled as such?
+1. Is "Automation, Augmentation and Agency" a useful way to teach autonomy, or too tied to one vendor's course?
+2. Do the course's own readings ("what generative AI changed", "what agentic AI adds", "a chatbot is an interface") stay, labelled as such?
