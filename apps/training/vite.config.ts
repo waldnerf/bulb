@@ -4,6 +4,6 @@ import path from "node:path";
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { "@content": path.resolve(__dirname, process.env.BULB_CONTENT_DIR ?? "../../content/journeys") } },
+  resolve: { alias: { "@content": path.resolve(__dirname, process.env.BULB_CONTENT_DIR ?? "./content/pathways") } },
   server: { fs: { allow: ["../.."] } },
 });

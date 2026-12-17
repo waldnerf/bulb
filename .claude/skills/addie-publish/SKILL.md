@@ -5,7 +5,7 @@ description: Convert a developed ADDIE journey into the training app's content p
 
 # addie-publish
 
-Use this skill to publish a journey to the training app (`apps/training`). It is the single bridge between ADDIE (`journeys/<slug>/`) and the app (`content/pathways/<slug>/`). Contract: `docs/prd/training-app.md` sections 4, 7 and 11.
+Use this skill to publish a journey to the training app (`apps/training`). It is the single bridge between ADDIE (`journeys/<slug>/`) and the app (`apps/training/content/pathways/<slug>/`). Contract: `docs/prd/training-app.md` sections 4, 7 and 11.
 
 ## Working Style
 - **Hypothesis first:** show the proposed node list and primitive mapping in one compact table, then ask for a yes or a tweak. One decision at a time.
@@ -22,7 +22,7 @@ Use this skill to publish a journey to the training app (`apps/training`). It is
 ## Execution Steps
 1. Read `./style/learning_principles.md`, `./style/interactions-primitives.md`, `journey.yaml`, `addie/02_blueprint.xlsx`, `addie/03_screen_plan.xlsx`, `modules/**/screens/*.md`, optional `theme.json`, and `reviews/comments.jsonl`.
 2. Propose the node list (screen to node, `interaction_type` to primitive, duration) and the skip list. Confirm in one line.
-3. Write `content/pathways/<slug>/`: `manifest.json`, `nodes/<id>.html`, `nodes/<id>.trainer.html`, `primitives/<id>.json`, `theme.json` (copy the journey's, or the default).
+3. Write `apps/training/content/pathways/<slug>/`: `manifest.json`, `nodes/<id>.html`, `nodes/<id>.trainer.html`, `primitives/<id>.json`, `theme.json` (copy the journey's, or the default).
 4. Validate against the schemas in `packages/content-schema` (run `npm run validate:content`) and fix errors before reporting.
 5. Record the published screen revs in `versions.jsonl` (`reason: "publish"`).
 6. Summarize: nodes published, nodes skipped and why, validation result, and the next step (rebuild and deploy the app).

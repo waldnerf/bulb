@@ -39,7 +39,7 @@ A web app for delivering live, trainer-led learning sessions. Learners sign in a
 
 ## 4. Architecture
 
-1. **Content package (input contract).** Owned by the app. ADDIE export adapts to it, never the reverse. One folder per pathway at `content/pathways/<slug>/`:
+1. **Content package (input contract).** Owned by the app. ADDIE export adapts to it, never the reverse. One folder per pathway at `apps/training/content/pathways/<slug>/`:
    - `manifest.json`: id, title, language, theme file, ordered **nodes** (`node_id`, title, `duration_min`, optional `group`), each referencing its HTML and primitives.
    - `nodes/<node_id>.html`: learner-facing prose (sanitised on render; scripts stripped).
    - `nodes/<node_id>.trainer.html`: speaker notes and facilitation cues, trainer windows only.
@@ -131,7 +131,7 @@ ADDIE stays independent of the app. A new repo-wide skill, **`addie-publish`** (
 
 1. **Reads:** `journeys/<slug>/` (journey.yaml, blueprint, screen plan, screen files with their `interaction_type`), the shared primitive schemas, and the theme if present.
 2. **Maps:** each screen becomes a node. Prose in Attendee View and Displayed Elements becomes `nodes/<id>.html`; Trainer Notes and Facilitation Cue become `nodes/<id>.trainer.html`; the screen's `interaction_type` selects a primitive and Claude fills its JSON config from the screen content (options, answer keys, authored feedback).
-3. **Writes:** `content/pathways/<slug>/` (manifest, nodes, primitives, theme) into the repo. Content is deployed by rebuilding the app (files-in-repo decision).
+3. **Writes:** `apps/training/content/pathways/<slug>/` (manifest, nodes, primitives, theme) into the repo. Content is deployed by rebuilding the app (files-in-repo decision).
 4. **Validates:** manifest and every primitive against the schemas; HTML sanitisation check; contrast check on the theme; every `interaction_type` must be a known primitive. Fails loudly with node and field.
 5. **Gate:** refuses to publish screens that are `draft`, `changes_needed` or `stale_upstream` unless `--include-unapproved`, and reports what was skipped. Records the published rev in the manifest and `versions.jsonl`.
 6. **Idempotent and diffable:** re-running updates only changed nodes; previous published state stays in git history.

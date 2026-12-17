@@ -10,8 +10,7 @@ Multi-surface learning system: trainers run upskilling sessions for different le
 | `scripts/` | `sync_addie.py`, `validate_journey.py`, `export_web.py`, `init_ui.py` |
 | `style/` | Shared learning principles and interaction primitives |
 | `journeys/<slug>/` | One authoring workspace per pathway: analysis, blueprint, screens, reviews, history, and a generated local `tracker/` |
-| `content/journeys/` | Exported journey JSON consumed by the training app |
-| `apps/training/` | Training web app (trainer, learner, display surfaces) |
+| `apps/training/` | Training web app (trainer, learner, display surfaces); published pathways live in `apps/training/content/pathways/<slug>/`, written only by `addie-publish` |
 | `packages/content-schema/` | Zod `JourneySchema`: contract between the skills and the apps |
 | `docs/prd/` | Product requirement docs, one per product |
 
@@ -35,7 +34,7 @@ Each screen has four sections mapped to surfaces:
 
     npm install
     npm run build -w @bulb/content-schema   # once, for types
-    npm run export:content                  # journeys/* -> content/journeys/*.json
+    npm run export:content                  # legacy demo export -> apps/training/content/pathways/
     npm run dev
     npm run validate:content
     npm run typecheck
