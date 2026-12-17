@@ -7,12 +7,16 @@ description: Scaffold a lightweight local-first 4-tier ADDIE learning journey re
 
 Use this skill to initialize a new learning journey workspace on disk (`./journeys/<journey_slug>/`) along with shared scripts in `./scripts/`.
 
-## Inputs to Resolve or Ask Briefly If Missing
-- `journey_slug` (e.g., `ai-fluency-general`)
-- `title` (e.g., `AI Fluency for General Employees`)
-- `audience` (who the learners are and what non-goals apply)
-- `sessions_spec` (optional list of sessions with per-session `session_budget_min` and optional `suggested_break_min`; if omitted, propose a sensible default and let the user refine)
-- `industry_overlay` (default: `general`)
+## Inputs (Ask With AskUserQuestion — Do Not Guess)
+The only input taken from the command is `journey_slug` (e.g., `/init-addie-journey ai-fluency-general`). If it is missing, ask for it. Refuse to overwrite an existing `journeys/<slug>/`.
+
+Resolve everything else by calling **AskUserQuestion** (do not invent defaults and scaffold silently). One call, up to 4 questions, each with 2-4 concrete options plus the automatic "Other":
+1. **Audience** — who are the learners? Options such as: general employees (non-technical), managers/leads, specialists in one function, mixed audience. "Other" captures the specifics and non-goals.
+2. **Session structure** — number and length of sessions. Options such as: 1 x 90 min, 2 x 120 min, 3 x 90 min, 4 x 60 min. (Per-session `session_budget_min`; `suggested_break_min` defaults to 10 for sessions of 90+ min, 0 otherwise, optional.)
+3. **Title** — offer 2-3 titles derived from the slug (plus "Other"). Skip the question if the user already gave a title.
+4. **Industry overlay** — `general` (recommended) or a named sector via "Other".
+
+After the answers, state the resolved values in one line and proceed. Session titles stay as working titles (`Session N`) until `addie-design`. If the user declines to answer, stop and say what is missing.
 
 ## Core Architectural Rules to Bake In
 1. **4-Tier Hierarchy:**
