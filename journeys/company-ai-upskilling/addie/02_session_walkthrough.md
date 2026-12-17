@@ -1,84 +1,62 @@
-# My AI journey: session walkthrough, topic by topic
+# My AI journey: session plan by topic
 
-Status: draft for the owner's review (Gate 2 not approved). This page explains every topic in plain words: what happens in the room, whether learners act or watch, and why each choice was made. It describes the same plan as `02_design_options.md` (skeletons v2) and `02_blueprint.xlsx` (revision 4).
+Status: draft for the owner's review (Gate 2 not approved). Same plan as `02_design_options.md` (skeletons v2) and `02_blueprint.xlsx` (revision 4), laid out as tables. Each session has two tables. The first lists each topic, what it covers, the learning need it serves and why it is designed that way. The second lists every interaction in the topic, whether learners act (hands-on) or watch (hands-off), and what each one senses or produces.
 
-How to read it: **Hands-on** means learners do something and get a result. **Hands-off** means the trainer presents and learners follow. Both are intended; a concept needs a clear explanation before practice makes sense.
+**Overall objective:** the audience uses an AI assistant with confidence for day-to-day tasks.
 
-## The activities, in plain words
+## The learning needs (each reads "The audience needs to …")
 
-**Hands-off (the trainer presents)**
-- **Short scene:** the trainer tells a two to three minute workplace moment to open a topic, so the idea has a place to land.
-- **Explanation with one simple picture:** one idea, one diagram, no detail beyond what the next activity needs.
-- **Side-by-side comparison:** two or more things shown on the same example, so the difference is visible.
-- **Demonstration:** the trainer does a task step by step, saying aloud what is asked and what comes back.
-- **Breakdown:** a finished example taken apart piece by piece, with labels.
-- **Case of something going wrong:** a realistic error, how it looked, how it was found.
-- **Questions and answers:** the trainer answers the worries and objections people really raise.
-- **Wrap-up:** two to four minutes pulling the topic into one rule of thumb.
+| Short name | Need |
+|---|---|
+| Understand AI | understand what AI is, how it differs from other tools, and the key terms |
+| Know what assistants can do | know what assistants can do with text, documents, images and speech, and why models and limits differ |
+| Feel less fear | feel less fear of AI by understanding how it works in plain terms, where it fails, and what stays human |
+| Judge which tasks suit AI | judge which of their tasks AI suits and which it does not |
+| Write and refine prompts | write clear prompts and refine the results |
+| Check with calibrated trust | check AI output with calibrated trust, relying first on their own judgment |
+| Estimate net time | estimate the net time AI saves once prompting, checking and fixing are counted |
+| Decide what data to share | decide in the moment what data may be shared, redacted or withheld |
+| Work as a team with AI | work as a team with AI using shared best practices (labelling, peer review, shared prompts). Replaces the earlier lead-review need; pending the owner's confirmation in the analysis |
 
-**Hands-on (learners act)**
-- **Poll:** a short question answered on each learner's own device; the anonymous spread of answers is shown.
-- **Ranking:** learners put options in order, then see the answer key and the reasons.
-- **Practice in the assistant (prompt sandbox):** learners type or paste a prompt into the real assistant and look at what comes back. This is the only activity that uses a live assistant.
-- **Spot the flaw:** a sample output contains planted errors; learners find them, and rate how sure they are.
-- **Decision case:** a short realistic case; learners choose, then see the consequence of the choice.
-- **Before and after rewrite:** learners improve a weak piece and compare the two versions.
-- **Slider:** learners change settings (for example checking time) and watch the outcome move.
-- **Commitment card:** learners write what they will do, when, and the first step.
+## How to read the interaction tables
 
-Feedback and answer keys are written in advance and ship with each activity. Only the practice in the assistant depends on what the assistant returns.
-
-## Reasons that apply to the whole plan
-
-1. **Predict first, then explain.** Where possible a poll or ranking comes before the explanation, so the explanation answers a question learners already hold, and surprises are remembered.
-2. **A worked example before a judgment.** Learners see a skill done once before they are asked to judge on their own.
-3. **A learner acts at least every 10 to 15 minutes.** Concept topics may be mostly explanation as long as a short action follows. The longest stretch without acting in any session is 14 minutes.
-4. **Own work as early as is safe.** Practice uses the learner's own harmless text or tasks, because learning sticks when practised in a work context (knowledge base: session 5 notes).
-5. **Few new terms, introduced when needed.** Three terms in the first session, two in the third.
-6. **Every session ends with a short check and a rating,** so confidence is compared with evidence, not just raised.
+- **Hands-on** (learners act): poll, ranking, practice in the assistant, spot the flaw, decision case, before and after rewrite, slider, commitment card.
+- **Hands-off** (the trainer presents): short scene, explanation, comparison, demonstration, breakdown, case of something going wrong, questions and answers, wrap-up.
+- **Senses or produces:** for hands-on interactions, what the interaction measures about the learners (shown to the trainer, and to learners where noted) or what learners leave with. For hands-off interactions, what the activity establishes. Answer keys and feedback are written in advance.
 
 ---
 
 ## Session 1: AI in context (41 min hands-on, 49 min hands-off)
 
-**Goal.** Learners can explain in plain words what AI is and is not, have seen what assistants can do, have completed a first task, and have set a baseline of confidence, comfort and worry.
+**Goal:** learners can explain in plain words what AI is and is not, have seen what assistants can do, have completed a first task, and have set a baseline of confidence, comfort and worry.
 
-**Why this session is first, and mostly explanation.** The audience is non-technical and some members are afraid of AI. Fear and wrong beliefs are reduced by understanding how the tool works and where it fails, so the first session carries the explanation. About 54% is hands-off by design; the only long practice block is the first prompt.
+**Why this shape:** the audience is non-technical and some members are afraid of AI. Understanding how the tool works and fails reduces fear, so the first session carries explanation (54% hands-off). The only long practice block is the first prompt.
 
-### Introduction to AI (22 min, concept)
-- **What happens:** A short scene (3 min): a colleague asks an assistant for a deadline and gets a confident wrong date. Then a **poll** (5 min): four statements, true or false (it browses the web, it looks things up, it knows the company's information, it gives the same answer twice). Then an explanation (8 min): an assistant predicts the next likely word, one word at a time, which is why it can be fluent and wrong. Then a comparison (6 min) of AI with search, office tools and rule-based automation.
-- **Hands-on or off:** one poll in 22 minutes; mostly hands-off.
-- **Why this topic:** the need to understand what AI is, how it differs from other tools and the key terms was a requirement of the sponsor, and the evidence shows many users assume assistants browse the web or work like databases.
-- **Why these activities:** the poll comes before the explanation so the trainer sees which wrong beliefs are in the room and learners care about the answer. Detail about training and architecture is left out on purpose; it does not change what a learner does at work.
+| Topic | Min | What it covers | Learning need it serves | Why it is designed this way |
+|---|---|---|---|---|
+| Introduction to AI | 22 | What an assistant is: it predicts the next likely word, so it can be fluent and wrong; how it differs from search, office tools and rule-based automation | Understand AI (main); Feel less fear | The sponsor asked for this. A poll comes before the explanation so the trainer sees the wrong beliefs in the room, and the explanation answers a question learners already hold. Architecture and training detail are left out because they change nothing learners do at work. |
+| What assistants can do: a tour | 18 | A live tour of text, a long document, a photo of a form, a voice note and a table, and what the assistant can see in a conversation | Know what assistants can do (main); Judge which tasks suit AI | Learners predict first, so the demonstration tests their guesses. A demonstration fits the aim here, which is awareness, not skill. |
+| A first prompt on own work | 22 | Running a given prompt on the learner's own harmless text, repeating it, and checking one claim | Feel less fear (main); Write and refine prompts | An early, safe, successful use lowers worry more than explanation does. A given prompt avoids failure from a poorly written first attempt. |
+| First terms in use: model, prompt, hallucination | 10 | Three terms, each tied to something the learners just saw | Understand AI | A term learned from a case is remembered better than one from a list. Only three terms, to stay within working memory. |
+| What stays human, and honest worries | 9 | The worries people raise: replacement, errors, safety; what the person still decides | Feel less fear | Fear is named, not avoided. Nothing is promised about jobs, because the evidence does not support a promise. |
+| Wrap-up and baseline | 9 | One rule of thumb, then ratings of confidence, comfort and worry | Feel less fear; the overall objective | The ratings are the baseline that the last session compares against. |
 
-### What assistants can do: a tour (18 min, overview)
-- **What happens:** Learners first **rank** six tasks by how reliably an assistant does them (5 min). The trainer then demonstrates five short takes live (8 min): rewrite a paragraph, summarise a long document, read a photo of a form, turn a voice note into text, tidy a table, with one deliberate miss. Then a breakdown of a conversation (5 min): the user's message, what the assistant can see, its reply, and why a new chat starts blank.
-- **Hands-on or off:** one ranking, then watching; mostly hands-off.
-- **Why this topic:** the sponsor asked that learners know what assistants can do with text, documents, images and speech, and that models and limits differ.
-- **Why these activities:** the ranking is a prediction, kept and tested again in the fourth session, so the demonstration tests learners' guesses instead of just impressing them. A live demonstration is used because the aim is awareness, not skill; practice comes in the next topic.
-
-### A first prompt on own work (22 min, skill)
-- **What happens:** After a one-minute set-up (open the tool, paste only harmless text), learners run a given prompt on their own text (18 min): rewrite or summarise. They repeat the same prompt and note what changed, and check one statement in the answer. Then they **rank** the two outputs and say which they would use and why (4 min).
-- **Hands-on or off:** almost entirely hands-on.
-- **Why this topic:** an early, successful, low-risk use lowers worry more than any explanation does, and the evidence shows that learning sticks when practised in a work context.
-- **Why these activities:** a given prompt avoids failure from a poorly written first attempt. Repeating it shows that the same question can give different answers, and checking one claim plants the habit of verification before it is taught.
-
-### First terms in use: model, prompt, hallucination (10 min, concept)
-- **What happens:** A case of something going wrong (6 min): a fabricated reference inside an otherwise good answer, how it looked and how it was found; the word "hallucination" is named from the case. Then learners **spot the flaw** (4 min): find the unsupported statement in a short cited answer.
-- **Hands-on or off:** explanation, then a short action.
-- **Why this topic:** three terms only, introduced after learners have just used an assistant, so each term attaches to something they saw.
-- **Why these activities:** a term learned from a case is remembered better than a definition from a list. Tokens and context windows are held back until the third session, where a long document makes them matter.
-
-### What stays human, and honest worries (9 min, discussion)
-- **What happens:** The trainer answers the worries people raise, in questions and answers: will it replace the role (honest answer: uncertain, tasks change, the people who check and decide matter), what if it is wrong (the person checks, and the rest of the journey teaches how), is it safe to use (depends on what is typed and which account is used; covered in the fourth session).
-- **Hands-on or off:** entirely hands-off.
-- **Why this topic:** reducing fear is a stated goal, and employee evidence on fear is mixed, so it is better named than avoided.
-- **Why this activity:** discussion-type topics suit questions and answers. Nothing is promised about jobs, because the evidence does not support a promise, and a false reassurance would cost trust later.
-
-### Wrap-up and baseline (9 min, reflection)
-- **What happens:** A wrap-up (4 min): fluent is not the same as true; check what matters. Then a **poll** (5 min): learners rate confidence, comfort and worry, and answer one checkable item.
-- **Hands-on or off:** one short poll.
-- **Why this topic:** the ratings are the baseline that the last session compares against. Confidence is only meaningful beside a checkable item.
+| Topic | Interaction | Mode | Min | What it senses or produces |
+|---|---|---|---|---|
+| Introduction to AI | Short scene | Hands-off | 3 | Opens with a colleague who gets a confident wrong date from an assistant, which raises the question the topic answers. |
+| | Poll | Hands-on | 5 | Senses which of four common beliefs learners hold: it browses the web, it looks things up, it knows the company's information, it gives the same answer twice. The trainer sees the spread and decides how long to dwell on the explanation. Kept as the misconception baseline for the retake in the last session. |
+| | Explanation with one picture | Hands-off | 8 | Establishes that an assistant predicts the next likely word, which is why the same mechanism gives fluent answers and confident mistakes. |
+| | Comparison | Hands-off | 6 | Shows AI, search, office tools and rule-based automation on the same task, so learners see what is different about each. |
+| What assistants can do: a tour | Ranking | Hands-on | 5 | Senses what learners believe an assistant does reliably, across six tasks. The answers are kept and retested in the fourth session. |
+| | Demonstration | Hands-off | 8 | Five live takes (rewrite, summarise a long document, read a photo of a form, voice note to text, tidy a table), with one deliberate miss. |
+| | Breakdown | Hands-off | 5 | Takes a conversation apart: the user's message, what the assistant can see, its reply; why a new chat starts blank. |
+| A first prompt on own work | Practice in the assistant | Hands-on | 18 | Produces the learner's own output from a given prompt, run twice. Senses whether learners get a usable result and what they notice changed between runs. |
+| | Ranking | Hands-on | 4 | Senses which of the two outputs the learner judges better, and why. First practice of judging quality. |
+| First terms in use | Case of something going wrong | Hands-off | 6 | A fabricated reference inside an otherwise good answer; how it looked and how it was found. The word "hallucination" is named from the case. |
+| | Spot the flaw | Hands-on | 4 | Senses whether learners can find the unsupported statement in a short cited answer. First check of discernment. |
+| What stays human, and honest worries | Questions and answers | Hands-off | 9 | Answers the worries people raise. The questions that come up show which worries are alive in this group. |
+| Wrap-up and baseline | Wrap-up | Hands-off | 4 | One rule of thumb: fluent is not the same as true. |
+| | Poll | Hands-on | 5 | Senses confidence, comfort and worry (ratings) plus one checkable item, so confidence can later be compared with accuracy. This is the baseline. |
 
 **Cut on purpose:** tokens, context windows, model names, prompt frameworks, any tour of tool menus.
 
@@ -86,49 +64,37 @@ Feedback and answer keys are written in advance and ship with each activity. Onl
 
 ## Session 2: Writing and communicating (51 min hands-on, 39 min hands-off)
 
-**Goal.** Learners use an assistant to draft, rewrite, summarise and translate, and check the result before it is sent.
+**Goal:** learners use an assistant to draft, rewrite, summarise and translate, and check the result before it is sent.
 
-**Why this session is second.** Writing is the most common real use, and it is mostly editing the user's own text, so it delivers a useful result early. It follows the first session because learners now have a first success and a baseline.
+**Why this shape and place:** writing is the most common real use and is mostly editing the user's own text, so it delivers a useful result early. It follows the first session because learners now have a first success and a baseline.
 
-### Where AI helps most in writing (15 min, concept)
-- **What happens:** A short scene (3 min): a customer reply and a set of minutes are both due before the next meeting; which is worth doing with AI? A comparison (7 min): summarising a thread, rewriting for tone and translating gain the most; a short email gains little; outputs get wordier; staff report clean-up work; the gain is net of checking. Then learners **predict** (5 min) which of six writing tasks saves most time, and the study results are revealed.
-- **Hands-on or off:** one prediction; mostly hands-off.
-- **Why this topic:** the benefit varies by task, so learners need a picture of where it pays off before they practise.
-- **Why these activities:** the evidence is told through a comparison, and the prediction makes it memorable because a wrong guess sticks.
+| Topic | Min | What it covers | Learning need it serves | Why it is designed this way |
+|---|---|---|---|---|
+| Where AI helps most in writing | 15 | Which writing tasks gain most (summarising, tone, translation), which gain little (short emails), and why the gain is net of checking | Judge which tasks suit AI; Estimate net time | The benefit varies by task. A prediction before the evidence makes the result memorable, because a wrong guess sticks. |
+| Draft, rewrite, summarise and translate own text | 18 | The core writing tasks on the learner's own non-sensitive text, timed with and without the assistant | Write and refine prompts; Estimate net time | A worked example, then practice on own text. Timing starts the habit of estimating net time, built on in the fourth session. |
+| Prompt anatomy: a short routine | 17 | Five parts of a good prompt: task, context, format, constraints, one example | Write and refine prompts | A short routine is easier to remember than a framework. Judged on the output against a brief, because training that only raises felt skill did not clearly raise output quality. |
+| Refine across turns | 10 | Three follow-up moves (narrow, add context, change format) and when to start a fresh chat | Write and refine prompts | The first answer is rarely final. A ranking is quicker and safer than open practice for a small skill. |
+| Check before sending | 16 | Checking names, numbers, dates and tone; the cost of unchecked work to a customer and to a colleague | Check with calibrated trust; Estimate net time | Checking is the main worry for customer-facing and operations roles. Planted errors turn friction into feedback. |
+| Personal data in emails | 8 | A first look at what may be pasted into a tool | Decide what data to share | A bridge, not a lecture. Detailed rules wait for the fourth session so they do not crowd out writing practice. |
+| Wrap-up | 6 | The routine in one line | Write and refine prompts | A rating set beside what just happened is a cheap calibration check. |
 
-### Draft, rewrite, summarise and translate own text (18 min, skill)
-- **What happens:** Two worked examples with the prompt shown (6 min): rewrite for tone; summarise a thread; how long each took with and without. Then learners work in the assistant on their own non-sensitive text (12 min): rewrite for tone, shorten, translate and summarise, noting the time taken against doing it unaided.
-- **Hands-on or off:** one third demonstration, two thirds practice.
-- **Why this topic:** these are the core writing tasks across customer-facing, operations and specialist roles.
-- **Why these activities:** a worked example first, then practice on own text. Timing with and without starts the habit of estimating net time, which the fourth session builds on.
-
-### Prompt anatomy: a short routine (17 min, skill)
-- **What happens:** A breakdown (7 min): a good prompt taken apart (task, context, format, constraints, one example), what each part changes in the output, why a vague request returns a generic answer. Then a **before and after rewrite** (10 min): learners sharpen a vague prompt toward a stated brief and compare the two outputs.
-- **Hands-on or off:** explanation, then practice.
-- **Why this topic:** clear prompts are a core need, and a short routine is easier to remember than a framework.
-- **Why these activities:** judged on the output against a brief, not on how the prompt looks, because training that only raises felt skill did not clearly raise output quality. Tricks and long templates are left out on purpose.
-
-### Refine across turns (10 min, skill)
-- **What happens:** A demonstration (4 min): three follow-up moves on one example (narrow, add context, change format) and when to start a fresh chat. Then learners **rank** three follow-up instructions by how well each fixes a specific problem (6 min).
-- **Hands-on or off:** short demonstration, then ranking.
-- **Why this topic:** the first answer is rarely the final one, and people often stop or start over.
-- **Why these activities:** a ranking is quicker and safer than open practice for a small skill and shows why the best move works.
-
-### Check before sending (16 min, judgment)
-- **What happens:** A case of something going wrong (6 min): a reply with a wrong name and amount, what it cost, and low-substance work reaching a colleague (about two hours to fix in one survey). Then learners **spot the flaw** (10 min): planted errors in a customer reply, including one tone problem that needs a human.
-- **Hands-on or off:** case, then practice.
-- **Why this topic:** checking is the main worry for customer-facing and operations roles, and unchecked output has a cost for colleagues, too.
-- **Why these activities:** planted errors turn friction into feedback; learners learn what errors look like by finding them.
-
-### Personal data in emails (8 min, judgment)
-- **What happens:** Questions and answers (3 min): what may be pasted, which account is in use, who to ask. Then a **decision case** (5 min): three short cases, may this email thread be pasted? Learners choose, then see the consequence.
-- **Hands-on or off:** brief, then a short exercise.
-- **Why this topic:** the data question starts here, where learners paste real text for the first time.
-- **Why these activities:** a bridge, not a lecture. Detailed rules are taught in the fourth session, and front-loading them here would crowd out the writing practice.
-
-### Wrap-up (6 min)
-- **What happens:** A wrap-up (3 min): the routine in one line; where AI helped and where it did not. A **poll** (3 min): learners rate confidence in writing with AI and compare it with what they just found.
-- **Why:** a confidence rating set beside what just happened is a cheap calibration check.
+| Topic | Interaction | Mode | Min | What it senses or produces |
+|---|---|---|---|---|
+| Where AI helps most in writing | Short scene | Hands-off | 3 | A customer reply and a set of minutes are both due before the next meeting; which is worth doing with AI? |
+| | Comparison | Hands-off | 7 | The study evidence: which tasks gain most and least, the clean-up cost, and that the gain is net of checking. |
+| | Ranking | Hands-on | 5 | Senses which of six writing tasks learners think save most time. The study results are then revealed, so the gap between belief and evidence is visible. |
+| Draft, rewrite, summarise and translate own text | Demonstration | Hands-off | 6 | Two worked examples with the prompt shown (tone rewrite; thread summary) and the time each took with and without. |
+| | Practice in the assistant | Hands-on | 12 | Produces the learner's rewritten, shortened, translated and summarised text. Senses the time taken against doing it unaided: the first net-time experience. |
+| Prompt anatomy | Breakdown | Hands-off | 7 | An annotated prompt, part by part, and what each part changes in the output; why a vague request returns a generic answer. |
+| | Before and after rewrite | Hands-on | 10 | Senses whether the learner's revised prompt contains the five parts and whether the new output meets a stated brief. |
+| Refine across turns | Demonstration | Hands-off | 4 | Three follow-up moves on one example. |
+| | Ranking | Hands-on | 6 | Senses whether learners choose the follow-up instruction that fixes the specific problem shown. |
+| Check before sending | Case of something going wrong | Hands-off | 6 | A reply with a wrong name and amount; what it cost; low-substance work reaching a colleague (about two hours to fix in one survey). |
+| | Spot the flaw | Hands-on | 10 | Senses the share of planted errors learners find in a customer reply, including a tone problem that needs a human. |
+| Personal data in emails | Questions and answers | Hands-off | 3 | What may be pasted, which account is in use, who to ask. |
+| | Decision case | Hands-on | 5 | Senses first-pass judgment on three short cases: may this email thread be pasted? The wrong answers show which ideas the fourth session must correct. |
+| Wrap-up | Wrap-up | Hands-off | 3 | The routine in one line; where AI helped and where it did not. |
+| | Poll | Hands-on | 3 | Senses confidence in writing with AI, to compare with what learners just found. |
 
 **Cut on purpose:** prompt tricks, long frameworks, role-play prompts, image and voice work (the third session).
 
@@ -136,46 +102,37 @@ Feedback and answer keys are written in advance and ship with each activity. Onl
 
 ## Session 3: Reading and making sense of documents (46 min hands-on, 44 min hands-off)
 
-**Goal.** Learners use an assistant on long documents and scans, verify against the source, and know where it will miss things.
+**Goal:** learners use an assistant on long documents and scans, verify against the source, and know where it will miss things.
 
-**Why this session is third.** Document work is the core task for case and document processing roles, and it is where the main risk sits: a summary that drops a condition. Writing comes first because it is lower risk and teaches the routine.
+**Why this shape and place:** document work is the core task for case and document processing roles, and it is where the main risk sits: a summary that drops a condition. It comes after writing, which is lower risk and teaches the routine.
 
-### How a long document is read (14 min, concept)
-- **What happens:** A short scene (3 min): a case file in which one condition in the middle changes the outcome. A **poll** (4 min): where in a long document will the assistant miss something? Then a live test. A breakdown (7 min): text is cut into tokens, the context window is the amount read at once, material past it is dropped, and inside it the middle is missed most; put key instructions at the start or end.
-- **Hands-on or off:** one prediction, then explanation.
-- **Why this topic:** tokens and the context window are introduced here, through a document where they matter, not as a glossary item.
-- **Why these activities:** the prediction comes before the explanation, so the explanation answers a question learners already have.
+| Topic | Min | What it covers | Learning need it serves | Why it is designed this way |
+|---|---|---|---|---|
+| How a long document is read | 14 | Tokens and the context window; why material is dropped and the middle is missed | Know what assistants can do (limits); Check with calibrated trust | The two terms arrive through a document where they matter, not as a glossary. The prediction comes before the explanation. |
+| Working with long documents | 17 | Asking for a table first, quotes with locations, splitting long files | Know what assistants can do; Write and refine prompts | Extraction with locations is the routine that makes verification possible. Synthetic documents keep real customer data out of the room. |
+| Verify against the source | 22 | Four error types (dropped condition, changed number, fabricated reference, bland summary) and checking a summary against its source | Check with calibrated trust | The omission is the hardest error to see and the costliest in document roles. Verification is shown once before learners do it. |
+| How scans and images are read | 15 | What reads well (printed text), what does not (handwriting, checkboxes, small print) and which fields to check | Know what assistants can do (images) | Claims files contain scans and photos, and the sponsor asked for image reading. The exercise targets the fields that matter most. |
+| Which model, which option | 10 | Fast and thinking options and when each is worth its cost | Know what assistants can do (why models differ) | One rule of thumb with no model names, because names and menus change and the company's tools are not yet known. |
+| Tidy a table (can be cut) | 8 | Reformatting messy data and checking changed cells | Write and refine prompts | Relevant mainly to specialist and operations roles, so the first topic to cut if time runs short. |
+| Wrap-up | 4 | Verification against the source as a habit | Check with calibrated trust | A short close; the next session builds on it. |
 
-### Working with long documents (17 min, skill)
-- **What happens:** A demonstration (6 min): ask for a table first and a summary second, ask for quotes with locations so the output can be checked, split very long files; one worked extraction. Then learners extract a table of exclusions, conditions and deadlines, with quotes and locations, from a synthetic document (11 min).
-- **Hands-on or off:** demonstration, then practice.
-- **Why this topic:** extraction with locations is the routine that makes verification possible.
-- **Why these activities:** synthetic documents keep real customer data out of the room.
-
-### Verify against the source (22 min, judgment)
-- **What happens:** A case (5 min): a real-style missed omission and what the check would have caught. A step-by-step demonstration (5 min): one summary checked against its source, asking the assistant for locations and then checking them. Then learners **spot the flaw** (12 min): planted errors in AI summaries, found by checking against the source, with a confidence rating for each item.
-- **Hands-on or off:** two short explanations, one long exercise.
-- **Why this topic:** the omission is the hardest error to see and the most costly in document roles.
-- **Why these activities:** verification is shown once before learners do it. The confidence rating per item supplies the data for the calibration comparison later.
-
-### How scans and images are read (15 min, skill)
-- **What happens:** A comparison (5 min): printed text, handwriting and a checkbox grid side by side; most fields come out right and the wrong one is often the one that matters; counting and small print are weak. Then learners transcribe a synthetic scan or photo and compare the risky fields with the original (10 min).
-- **Hands-on or off:** comparison, then practice.
-- **Why this topic:** claims files contain scans and photos, and the sponsor asked for image reading.
-- **Why these activities:** the exercise checks the risky fields (numbers, names, dates, amounts), because those matter most.
-
-### Which model, which option (10 min, concept)
-- **What happens:** An explanation (6 min): options come in families (fast, thinking, ones that read images); thinking costs more and takes longer and does not always help; some tools choose automatically; ask which option the company provides. Then learners run the same task on both options and **rank** them on time, quality and effort (4 min).
-- **Hands-on or off:** explanation, then a comparison.
-- **Why this topic:** the sponsor asked why models differ.
-- **Why these activities:** one rule of thumb, with no model names, because names and menus change and the company's tools are not yet known.
-
-### Tidy a table (8 min, skill; can be cut)
-- **What happens:** A demonstration (3 min): one worked table clean-up; empty and text-filled cells are where it errs. Then a **before and after** exercise (5 min): learners turn a messy table into a clean one and verify two cells against the original.
-- **Why this topic:** relevant to specialist and operations roles only, so it is the first topic to cut if time runs short.
-
-### Wrap-up (4 min)
-- **What happens:** verification against the source as a habit, and what comes next. Hands-off, as a short close.
+| Topic | Interaction | Mode | Min | What it senses or produces |
+|---|---|---|---|---|
+| How a long document is read | Short scene | Hands-off | 3 | A case file where one condition in the middle changes the outcome. |
+| | Poll | Hands-on | 4 | Senses where learners expect the assistant to miss content (start, middle or end). A live test then shows where it actually did. |
+| | Breakdown | Hands-off | 7 | Text is cut into tokens; the context window is the amount read at once; material beyond it is dropped; inside it the middle is missed most; key instructions go at the start or end. |
+| Working with long documents | Demonstration | Hands-off | 6 | Table first, summary second; quotes with locations; splitting files; one worked extraction. |
+| | Practice in the assistant | Hands-on | 11 | Produces a table of exclusions, conditions and deadlines, with quotes and locations, from a synthetic document. Senses whether the learner asked for locations. |
+| Verify against the source | Case of something going wrong | Hands-off | 5 | A real-style missed omission and what a check would have caught. |
+| | Demonstration | Hands-off | 5 | One summary checked against its source step by step: ask for locations, then check them. |
+| | Spot the flaw | Hands-on | 12 | Senses the share of planted errors found (dropped condition, changed number, fabricated reference, bland summary) and the confidence rating for each item, which gives calibration data. |
+| How scans and images are read | Comparison | Hands-off | 5 | Printed text, handwriting and a checkbox grid side by side. Most fields come out right; the wrong one is often the one that matters. |
+| | Practice in the assistant | Hands-on | 10 | Produces a transcription of a synthetic scan. Senses whether learners catch the wrong risky field (numbers, names, dates, amounts) against the original. |
+| Which model, which option | Explanation | Hands-off | 6 | Families of options; thinking costs more and takes longer and does not always help; some tools choose automatically; ask which the company provides. |
+| | Ranking | Hands-on | 4 | Senses how learners judge a fast and a thinking option on time, quality and effort for the same task. |
+| Tidy a table | Demonstration | Hands-off | 3 | One worked clean-up; empty and text-filled cells are where it errs. |
+| | Before and after rewrite | Hands-on | 5 | Senses whether the learner verifies two changed cells against the original. |
+| Wrap-up | Wrap-up | Hands-off | 4 | Verify against the source as a habit; what comes next. |
 
 **Cut on purpose:** model names and benchmarks, details of how scanning works, speech and audio (scope decision pending).
 
@@ -183,50 +140,41 @@ Feedback and answer keys are written in advance and ship with each activity. Onl
 
 ## Session 4: Judging and deciding responsibly (44 min hands-on, 46 min hands-off)
 
-**Goal.** Learners decide what to delegate, share or keep; find errors and make correct data calls; know who is accountable; and agree team practices for working with AI.
+**Goal:** learners decide what to delegate, share or keep; find errors and make correct data calls; know who is accountable; and agree team practices for working with AI.
 
-**Why this session is fourth.** Judgment needs examples to judge. By now learners have drafted, summarised and checked, so they have something to reflect on. This is also the session that differs most from other courses, which cover bias and privacy but rarely teach checking for omissions or deciding what to delegate.
+**Why this shape and place:** judgment needs examples to judge. By now learners have drafted, summarised and checked. This session differs most from other courses, which cover bias and privacy but rarely teach checking for omissions or deciding what to delegate. It is the densest session (18 new ideas over eight topics); net time saved and team practices are the first cuts if time runs short.
 
-**Watch item.** This is the densest session (18 new ideas over eight topics). The first cuts, if time runs short, are net time saved and the team practices topic.
+| Topic | Min | What it covers | Learning need it serves | Why it is designed this way |
+|---|---|---|---|---|
+| Where AI helps and where it harms | 14 | The uneven frontier: tasks inside it go faster and often better; outside it, answers are more likely wrong, and the boundary is hard to see | Judge which tasks suit AI; Check with calibrated trust | Turns the earlier experience into one idea. The retest makes the learner's own first-session guess the evidence. |
+| The delegation test | 14 | Four questions (value, risk, data, cost of checking) to sort a task into delegate, share or keep | Judge which tasks suit AI | Delegation judgment is the central working skill. A worked sort comes before the learner's own. |
+| How AI errors look; calibrated trust | 20 | Invented references, missed omissions, tools that agree with a wrong premise; forming an own answer before asking | Check with calibrated trust | The aim is appropriate trust, not blanket trust or distrust. Confidence per item is compared with the score. |
+| Data decisions: share, redact, withhold | 17 | Personal, customer, confidential and public data; the rule regulators share; account types; reporting accidents | Decide what data to share | The company policy and approved tools are not yet known, so the session teaches the common rule and an account check. Cases make it a practised decision, not a memorised list. |
+| Accountability and fairness | 8 | The person keeps the decision; the staff-literacy expectation in the EU AI Act (Article 4); fairness and oversight in insurance | Decide what data to share; Work as a team with AI | Insurance is a regulated sector. Depth is pending the owner's decision. |
+| Net time saved | 7 | Net time is drafting plus checking plus fixing | Estimate net time | Perceived savings are unreliable, and the sponsor wants confidence grounded in evidence. |
+| Working as a team with AI: best practices | 7 | Label AI-assisted work, name an owner, peer-check with three questions, keep a shared prompt library, agree what may be pasted, report errors found | Work as a team with AI | The owner asked for a team lens in place of a team-lead lens, so the practices apply to every role. |
+| Wrap-up | 3 | Confidence against score; delegate, share or keep in one line | Check with calibrated trust | Closes the calibration comparison. |
 
-### Where AI helps and where it harms (14 min, concept)
-- **What happens:** A short scene (3 min): an analyst relies on a fluent answer to a hard judgment task. A comparison (7 min): tasks inside the "frontier" (faster, often better) and outside (more likely wrong; about 19% less likely to be correct in one study); the boundary is hard to see; fluent output hides it. Then learners retest the first-session ranking (4 min): re-rank six tasks and compare with the earlier prediction.
-- **Why this topic:** it turns the earlier experience into one idea: AI is uneven, and fluent output hides the uneven parts.
-- **Why these activities:** the retest makes the learner's own earlier guess the evidence.
-
-### The delegation test (14 min, skill)
-- **What happens:** A demonstration (4 min): four questions (value, risk, data, cost of checking); one worked sort; "keep" means a person decides. Then a **decision case** (10 min): learners sort six tasks into delegate, share or keep and see the consequence of each.
-- **Why this topic:** delegation judgment is the central working skill.
-- **Why these activities:** a worked sort before the learner's own sort.
-
-### How AI errors look; calibrated trust (20 min, judgment)
-- **What happens:** A case (6 min): invented references, a missed omission, a tool that agrees with a wrong premise, and why people trusted them. An explanation (3 min): confidence in AI is linked to less checking, and self-confidence to more; form an own answer first, then ask the assistant, then compare. Then learners **spot the flaw** (11 min): a planted fabricated reference, changed number, dropped condition and bland summary, rating confidence per item.
-- **Why this topic:** the main skill is checking with appropriate trust, not blanket trust or blanket distrust.
-- **Why these activities:** each item carries a confidence rating, and the closing wrap-up compares confidence with the score, which measures calibration directly.
-
-### Data decisions: share, redact, withhold (17 min, judgment)
-- **What happens:** Questions and answers (4 min): what may be typed, is this tool approved, does the account train on the input, who to ask. A breakdown (3 min): personal, customer, confidential and public data; the rule regulators share: no personal or confidential non-public data in public tools; anonymise before use; report accidents. Then a **decision case** (10 min): share, redact or withhold on fictional customer and file cases.
-- **Why this topic:** the need to decide in the moment what may be shared is a core need, and about half of workers use unapproved tools.
-- **Why these activities:** the company policy and approved tools are not yet known, so the session teaches the common rule and an account check, and the cases make it a practised decision, not a memorised list.
-
-### Accountability and fairness (8 min, concept)
-- **What happens:** An explanation (3 min): the human keeps the decision; staff using AI are expected to be literate in it (EU AI Act, Article 4); insurers are expected to keep fairness and human oversight. A case (5 min): an AI-influenced decision goes wrong; who answers for it, and where a fairness problem could have been caught.
-- **Hands-on or off:** entirely hands-off.
-- **Why this topic:** insurance is a regulated sector, and fairness is the most likely regulatory topic. Depth is pending your decision.
-
-### Net time saved (7 min, skill)
-- **What happens:** A short demonstration (2 min): net time is drafting plus checking plus fixing; people felt faster while being slower in one trial. Then a **slider** (5 min): learners change drafting time, checking time and error rate and watch net time saved move.
-- **Why this topic:** perceived savings are unreliable, and the sponsor wants confidence grounded in evidence.
-- **Why this activity:** the slider shows the effect of checking time without needing real data. It is also timed in the second and fifth sessions.
-
-### Working as a team with AI: best practices (7 min, judgment)
-- **What happens:** A demonstration (3 min): label AI-assisted work, name an owner, peer-check with three questions (what was asked, what was checked, what is missing), keep a shared library of prompts that work, agree what may be pasted, report errors found. Then learners **rank** team practices by which would prevent most problems in their own team (4 min).
-- **Why this topic:** the owner asked for a team lens in place of a team-lead lens, so the practices apply to every role.
-- **Why these activities:** a ranking is quick, and the discussion it triggers is the team conversation.
-- **Open point:** the approved analysis still describes a need for leads; a late-feedback comment records the change.
-
-### Wrap-up (3 min)
-- **What happens:** confidence against score from the error drill; delegate, share or keep in one line. Hands-off.
+| Topic | Interaction | Mode | Min | What it senses or produces |
+|---|---|---|---|---|
+| Where AI helps and where it harms | Short scene | Hands-off | 3 | An analyst relies on a fluent answer to a hard judgment task. |
+| | Comparison | Hands-off | 7 | Tasks inside and outside the frontier (about 19% less likely to be correct outside it in one study); why fluent output hides the boundary. |
+| | Ranking | Hands-on | 4 | Retests the first-session ranking: senses how learners' views have moved since their earlier prediction. |
+| The delegation test | Demonstration | Hands-off | 4 | The four questions and one worked sort; "keep" means a person decides. |
+| | Decision case | Hands-on | 10 | Senses delegate, share or keep calls on six tasks against an answer key, and the reasons given; shows the consequence of each. |
+| How AI errors look; calibrated trust | Case of something going wrong | Hands-off | 6 | Invented references, a missed omission, a tool that agrees with a wrong premise, and why people trusted them. |
+| | Explanation | Hands-off | 3 | Confidence in AI is linked to less checking; form an own answer first, then ask, then compare. |
+| | Spot the flaw | Hands-on | 11 | Senses errors found (planted fabricated reference, changed number, dropped condition, bland summary) and confidence per item. The wrap-up compares confidence with score: the calibration gap. |
+| Data decisions | Questions and answers | Hands-off | 4 | What may be typed, whether the tool is approved, whether the account trains on the input, who to ask. |
+| | Breakdown | Hands-off | 3 | Four data categories and the regulators' common rule: no personal or confidential non-public data in public tools; anonymise before use; report accidents. |
+| | Decision case | Hands-on | 10 | Senses share, redact or withhold accuracy on fictional customer and file cases; compared with the first-pass calls in the writing session. |
+| Accountability and fairness | Explanation | Hands-off | 3 | The human keeps the decision; staff using AI are expected to be literate in it. |
+| | Case of something going wrong | Hands-off | 5 | An AI-influenced decision goes wrong: who answers, and where a fairness problem could have been caught. |
+| Net time saved | Demonstration | Hands-off | 2 | Net time equals drafting plus checking plus fixing; people felt faster while being slower in one trial. |
+| | Slider | Hands-on | 5 | Learners change drafting time, checking time and error rate and watch net time move. Senses whether they find that checking time and error rate drive the result; no score. |
+| Working as a team with AI | Demonstration | Hands-off | 3 | The six team practices, including the three peer-check questions: what was asked, what was checked, what is missing. |
+| | Ranking | Hands-on | 4 | Senses which practices learners think would prevent most problems in their own team; starts the team conversation. |
+| Wrap-up | Wrap-up | Hands-off | 3 | Confidence against score from the error drill; delegate, share or keep in one line. |
 
 **Cut on purpose:** regulation detail beyond one fairness case, long ethics discussion, tool-specific privacy settings.
 
@@ -234,38 +182,32 @@ Feedback and answer keys are written in advance and ship with each activity. Onl
 
 ## Session 5: AI in my work (65 min hands-on, 25 min hands-off)
 
-**Goal.** Learners use an assistant with confidence on their own day-to-day tasks, and commit to a task and a trigger.
+**Goal:** learners use an assistant with confidence on their own day-to-day tasks, and commit to a task and a trigger.
 
-**Why this session is last, and mostly practice.** The topics are applications, not concepts, so the hands-on share is high (72%). The session adds no new concepts; it brings the earlier ones together and measures the change.
+**Why this shape and place:** the topics are applications, not concepts, so the hands-on share is high (72%). The session adds no new concepts; it brings the earlier ones together and measures the change.
 
-### The loop in one worked example (7 min, concept)
-- **What happens:** One demonstration (7 min): one task from start to finish (delegate, share or keep; brief; run; check; decide), with the data rule and the check in context; a one-page glossary of terms.
-- **Hands-on or off:** entirely hands-off.
-- **Why this topic:** the loop (brief, run, check, decide) is one phrase learners can recall at work.
-- **Why this activity:** a worked example precedes the learners' own attempt.
+| Topic | Min | What it covers | Learning need it serves | Why it is designed this way |
+|---|---|---|---|---|
+| The loop in one worked example | 7 | One task from start to finish: delegate, share or keep; brief; run; check; decide; plus a one-page glossary | The overall objective; Write and refine prompts | The loop is one phrase learners can recall at work. A worked example precedes the learners' own attempt. |
+| Mapping own tasks | 15 | Listing five recurring tasks, sorting them with the delegation test, choosing the first to try | Judge which tasks suit AI | The first task to try is chosen, not left to chance. Reuses the fourth session's test on the learners' own list. |
+| Run the loop on one own task | 31 | Doing one real task with and without the assistant, timing both, checking the output | Estimate net time; Check with calibrated trust; Write and refine prompts | This is the transfer point for the objective. Timing gives each learner a personal net-time figure. |
+| Personal prompt kit | 12 | Turning today's prompt into a reusable template | Write and refine prompts; Work as a team with AI | A reusable template beats a fresh prompt each time. Marking one to share serves the team lens. |
+| Commitment: task, trigger, first step | 12 | A specific, small, triggered commitment | The overall objective; Feel less fear | A named task, trigger and first step make the commitment checkable. The follow-up pulse tests behaviour, not satisfaction. |
+| Consolidation, retake and follow-up | 13 | Retaking the first-session poll and ratings against a short test; the 30 and 60 day follow-up | Feel less fear; Understand AI | The retake shows change. A confidence rise alone is not evidence of skill, so ratings are set against a test. |
 
-### Mapping own tasks (15 min, skill)
-- **What happens:** A demonstration (3 min): list five recurring tasks and sort them; one worked example. Then learners **rank** their own tasks by value and risk and choose the first (12 min).
-- **Why this topic:** the first task to try should be chosen, not left to chance.
-- **Why this activity:** it reuses the delegation test from the fourth session on the learners' own list.
-
-### Run the loop on one own task (31 min, application)
-- **What happens:** A short demonstration (4 min): the four steps; how to time with and without; what to note. Then learners do one of their own tasks with the assistant and without, time both, check the output and note what to change (27 min).
-- **Hands-on or off:** almost entirely hands-on.
-- **Why this topic:** this is the transfer point; the objective is to use an assistant with confidence on day-to-day tasks.
-- **Why this activity:** the with-and-without timing gives each learner a personal net-time figure.
-
-### Personal prompt kit (12 min, skill)
-- **What happens:** A short demonstration (2 min): what to keep fixed and what to fill in each time. Then a **before and after rewrite** (10 min): learners rewrite the prompt used today as a reusable template, test it once and mark one template to share with the team.
-- **Why this activity:** a reusable template beats a fresh prompt each time, and the team link serves the team-practice lens.
-
-### Commitment: task, trigger, first step (12 min, reflection)
-- **What happens:** A short explanation (2 min): a good commitment names the task, the trigger and the first step. Then a **commitment card** (10 min): learners pledge a task, a trigger and a first step, and a check to run on the output.
-- **Why this activity:** a named task, trigger and first step make the commitment checkable, and the follow-up pulse tests behaviour, not satisfaction.
-
-### Consolidation, retake and follow-up (13 min, reflection)
-- **What happens:** A **poll** (6 min): learners retake the first-session misconception poll and ratings with a short test and compare with the baseline. A wrap-up (7 min): what changed against the baseline; terms and habits; the follow-up pulse at 30 and 60 days; where to ask and how to keep learning.
-- **Why this topic:** the retake shows a change, and a confidence rise alone is not evidence of skill, so ratings are set against a short test.
+| Topic | Interaction | Mode | Min | What it senses or produces |
+|---|---|---|---|---|
+| The loop in one worked example | Demonstration | Hands-off | 7 | One task from start to finish, with the data rule and the check in context; the one-page glossary. |
+| Mapping own tasks | Demonstration | Hands-off | 3 | How to list five recurring tasks and sort them; one worked example. |
+| | Ranking | Hands-on | 12 | Produces the learner's own tasks ranked by value and risk, and the first task chosen. |
+| Run the loop on one own task | Demonstration | Hands-off | 4 | The four steps; how to time with and without; what to note. |
+| | Practice in the assistant | Hands-on | 27 | Produces the learner's output and with-and-without times. Senses net time saved, what was checked and what to change next time. |
+| Personal prompt kit | Demonstration | Hands-off | 2 | What to keep fixed and what to fill in each time. |
+| | Before and after rewrite | Hands-on | 10 | Produces a reusable template, tested once, with one marked to share with the team. |
+| Commitment | Explanation | Hands-off | 2 | A good commitment names the task, the trigger and the first step. |
+| | Commitment card | Hands-on | 10 | Produces a task, a trigger, a first step and a check to run on the output. These are the basis for the 30 and 60 day follow-up. |
+| Consolidation, retake and follow-up | Poll | Hands-on | 6 | Retakes the first-session misconception poll and ratings with a short test. Senses change from the baseline, and confidence against score. |
+| | Wrap-up | Hands-off | 7 | What changed against the baseline; terms and habits; the follow-up pulse at 30 and 60 days; where to ask and how to keep learning. |
 
 **Cut on purpose:** new content.
 
@@ -276,5 +218,5 @@ Feedback and answer keys are written in advance and ship with each activity. Onl
 1. **Speech and audio** in the third session: keep (replaces the model choice topic, 6 min) or drop.
 2. **Depth of bias and fairness** in the fourth session: the plan carries one case.
 3. **Company inputs:** the AI policy, the approved assistant and the customer-disclosure rules. The plan teaches the common rule until they are known.
-4. **The weakest need is "understand what AI is, how it differs, key terms"** (25 of 35 target minutes). Option: 5 more minutes in the first topic of the first session.
-5. **The approved analysis** still describes a need for leads; it needs revising once the team-practice change is confirmed.
+4. **Weakest need, "Understand AI"** (25 of 35 target minutes): option to add 5 minutes to the Introduction to AI topic.
+5. **The approved analysis** still describes a need for leads; it needs revising once the owner confirms the team-practice change.
