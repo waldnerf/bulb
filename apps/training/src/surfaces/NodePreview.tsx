@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useParams } from "react-router-dom";
-import { getGraphic, getNodeHtml, getPathway, getTrainerHtml } from "../lib/pathway";
+import { getGraphic, getNodeHtml, getPathway, getPrimitive, getTrainerHtml } from "../lib/pathway";
+import { PrimitiveView } from "./Primitive";
 import { GraphicView } from "./Graphic";
 
 /** Reads the published package: navigation panel built from the manifest, graphics hydrated as live components. */
@@ -34,6 +35,7 @@ export default function NodePreview() {
       <main className="stage">
         <button type="button" onClick={() => setTrainer(!trainer)}>{trainer ? "Show attendee view" : "Show trainer view"}</button>
         <div ref={ref} className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+        {!trainer && cur.hasPrimitive && (() => { const pr = getPrimitive(p.slug, cur.id); return pr ? <PrimitiveView key={cur.id} primitive={pr} /> : null; })()}
         {slots.map((el) => { const g = getGraphic(p.slug, el.dataset.graphic ?? ""); return g ? createPortal(<GraphicView graphic={g} />, el, g.id) : null; })}
       </main>
     </div>
