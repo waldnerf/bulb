@@ -1,7 +1,7 @@
 # 01 Analysis — My AI journey
 
-Status: draft (hypothesis for review). Revision: v8.
-Change from v7: sections ordered from the clearest (audience) to the least clear (learning need); the right-fix check removed; constraints limited to what is given. Earlier: needs phrased as "The audience needs to ..." and limited to what training can deliver; a Design Handoff section added in the format `addie-design` reads; open questions removed.
+Status: draft (hypothesis for review). Revision: v9.
+Change from v8: sponsor goal added (literacy, fluency, comfort; demystify and reduce fear), fear and comfort ratings added as measures. Earlier: sections ordered from the clearest (audience) to the least clear (learning need); the right-fix check removed; constraints limited to what is given. Earlier: needs phrased as "The audience needs to ..." and limited to what training can deliver; a Design Handoff section added in the format `addie-design` reads; open questions removed.
 
 ## Target Audience & Context
 - **Who:** general, non-technical employees of an insurance organisation, in five role families (below). Exact roles to be confirmed.
@@ -34,12 +34,11 @@ Only what is given or fixed by the journey. No others specified.
 | Language | English only | Single-language content |
 
 ## Goals
-Business and performance goals (proposed, to confirm with the sponsor):
-1. Learners use an approved AI assistant on real tasks in their role after the training. Measure: share who report a committed task in use within weeks.
-2. Learners check AI output before use. Measure: planted-error detection rate; reported checking habit.
-3. Fewer risky data decisions. Measure: correct share, redact or withhold rate in scenarios; reported incidents if available.
-4. Calibrated confidence. Measure: confidence rating matched to accuracy at the end of each session.
-5. Net time saved on routine tasks. Measure: learners' estimates with and without AI.
+Sponsor goal: **increase literacy, fluency and comfort with AI; demystify it and reduce fear.** Measures are proposed, to confirm with the sponsor.
+1. **Literacy:** colleagues understand what AI is, how it differs from other tools, and the key terms. Measure: classification and term-explanation checks in S1, S2 and S5; same short quiz at start and end.
+2. **Fluency:** colleagues use AI deliberately and well (task choice, prompting, checking, data decisions). Measure: performance on practice tasks, planted-error detection, correct share or withhold calls.
+3. **Comfort:** colleagues feel at ease using AI. Measure: self-rated comfort at the start and end of every session.
+4. **Demystify and reduce fear:** colleagues see AI as an understandable tool they direct, with known limits. Measure: self-rated concern or fear at start and end; participation in the S1 discussion.
 
 Learning objectives O1 to O7 below turn these into observable capabilities.
 
@@ -69,7 +68,7 @@ Assumed enablers (outside training, not designed for): an approved AI assistant 
 | HN1 | The audience needs to judge which of their tasks AI suits and which it does not. | Jagged frontier: gains inside, worse results outside; gains vary by task even in admin work. Strong | Practise on role tasks inside and outside AI's strengths, with predict-then-test | A method to test a task; leave out fixed "good at X" lists and feature tours | Needs poll sorts sample tasks; compare after S2 |
 | HN2 | The audience needs to check AI output with calibrated trust, relying first on their own judgment. | MS/CMU survey of 319 knowledge workers (correlational): trust in AI linked to less checking, self-confidence to more; service staff worry about accuracy. Strong to indicative | Own answer first, then AI, then compare | Role-specific verification routines; no generic hallucination warnings | Planted-error detection rate; confidence versus accuracy ratings |
 | HN3 | The audience needs to estimate the net time AI saves once prompting, checking and fixing are counted. | Writing gains shrink once fact-checking and prompting are counted; call-centre staff report clean-up. Indicative | Timed with-and-without exercise | Net-value habit; leave out prompt tricks | Learners' net-time estimates |
-| HN4 | The audience needs to understand what stays human in their role and that they direct AI and remain accountable for its use. | Regular users worry more about their jobs than non-users; admin work is shrinking. Indicative | Address openly in S1 without false reassurance | What stays human: judgment, discretion, relationships, sensitive information; no job predictions | Concern self-rating at start and end |
+| HN4 | The audience needs to feel less fear of AI by understanding how it works in plain terms, where it fails, and what stays human in their role. | Regular users worry more about their jobs than non-users; admin work is shrinking; sponsor goal to demystify. Indicative | Demystify early (S1): how it works at a plain level, show it failing, let learners try it; address worry openly without false reassurance | How it works in plain terms; its limits and failure modes; what stays human: judgment, discretion, relationships, sensitive information; no job predictions | Fear and comfort self-ratings at start and end of each session |
 | HN5 | The audience needs to decide in the moment what data may be shared, redacted or withheld. | About half of workers use unapproved tools and many share sensitive data; many do not know how to use AI safely. Indicative | Decision practice with role-realistic data; no policy reading in plenary | Three or four data categories and what to do instead; legal detail left out | Correct-call rate |
 | HN6 | Team leads need to review and coach AI-assisted work. | Gallup (strong): few staff say their manager supports AI use; CMI and a Monday.com survey (indicative). Strong to indicative | A review lens inside the same sessions, not a separate track | Review checklist and coaching questions | Leads name what they would ask of AI-assisted work |
 | HN7 | The audience needs to understand what AI is, how it differs from other tools, and the key terms. | Sponsor requirement; frameworks agree fluency needs understanding; no role-specific study. Assumed | Needs poll to set depth; terms when a task makes them matter | See HT1 | Poll before S1; terms used in learners' own explanations |
@@ -107,7 +106,7 @@ Overall aim: **AI fluency and calibrated confidence**: colleagues who understand
 | O4 | Write clear prompts, refine results, judge net time saved | HN3, HN8, HT4 | S3: guided prompting; timed with-and-without | Refined output meets a brief; net time estimate |
 | O5 | Check AI output for errors, gaps and weak reasoning; leads review and coach | HN2, HN6, HT5 | S4: spot-the-flaw; lead review task | Planted flaws found; verification steps named |
 | O6 | Make correct share, redact or do-not-share calls and stay accountable | HN5, HT6 | S4: decision scenarios | Correct calls; explains accountability |
-| O7 | Use AI with calibrated confidence on a real task and keep learning | HN2, HN4, HT7 | S5: personal use cases and commitment; self-ratings throughout | Calibrated ratings; committed task and trigger |
+| O7 | Use AI with calibrated confidence and comfort on a real task and keep learning | HN2, HN4, HT7 | S5: personal use cases and commitment; self-ratings throughout | Calibrated ratings; committed task and trigger |
 
 ## Session Grouping (proposal for `addie-design`)
 From HB1-HB5. Types: F foundation, A applied, J judgment. Minutes are rough shares of 90.
@@ -126,7 +125,7 @@ Suggestions for design to confirm. No screens and no story arc here. `live_promp
 **S1 AI in context.** New skills: tell AI from other tools; run a first prompt; use the first key terms. Outcomes: classifies example tools and tasks correctly; completes a first hands-on task; explains model, prompt and hallucination in own words.
 | Topic | Core content | hands_on_type | Min |
 |---|---|---|---|
-| What AI is and how it differs | Generative AI versus search, automation and office tools; what stays human | diagnostic_poll | 30 |
+| What AI is and how it differs | Demystify: how it works in plain terms, where it fails, versus search, automation and office tools; what stays human | diagnostic_poll | 30 |
 | First hands-on | An easy, in-strength task on the learner's own work | copy_prompt_sandbox | 35 |
 | First terms in use | Model, prompt, hallucination, anchored to the task just done | compare_and_rank | 15 |
 | Wrap-up | Confidence and accuracy self-rating | none | 10 |
