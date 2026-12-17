@@ -1,8 +1,10 @@
-# Voice & Style (company-ai-upskilling)
+# Voice & Style (My AI journey)
 
-Guidance, not rules. Works alongside `style/learning_principles.md` (repo root) and the optional `kb/`.
+Guidance, not rules. Works alongside `style/learning_principles.md` (repo root) and the optional `kb/`. Rev v2.
 
-- **Tone:** practical, respectful of learners' time and expertise; plain workplace language.
+- **Tone:** formal and precise. Careful wording, no slang, no exaggeration.
+- **Address:** neutral third person ("colleagues", "learners", "the team member"). Avoid direct "you".
 - **Clarity:** short sentences, one idea per screen beat; introduce a term before relying on it.
-- **Examples:** concrete workplace situations over abstract definitions.
-- **Optional terms to avoid or explain on first use:** (add as you learn what trips this audience up)
+- **Explain on first use:** AI jargon (for example tokens, models, prompts, hallucination). Define each in plain words when it first appears.
+- **Avoid:** hype words such as "revolutionary", "game-changing", "magic".
+- **Examples:** everyday workplace scenes (emails, documents, meetings, small decisions) rather than abstract definitions.

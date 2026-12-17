@@ -18,12 +18,19 @@ In Update Mode, read the current `journey.yaml` first, show the current values i
 3. **Title** — offer 2-3 titles derived from the slug (plus "Other"). Skip the question if the user already gave a title.
 4. **Industry overlay** — `general` (recommended) or a named sector via "Other".
 
+Then make a **second AskUserQuestion call for voice** (the tool allows 4 questions per call), which fills `style/voice_and_style.md`:
+5. **Tone** — e.g. warm and conversational, direct and practical, formal and precise, playful. 
+6. **Formality & address** — e.g. "you" and contractions, neutral "learners", formal register.
+7. **Language to avoid or explain** — e.g. AI jargon, internal acronyms, sector terms (offer an insurance-style option when the overlay is not `general`), or none. "Other" takes a custom list.
+8. **Examples & story style** — e.g. everyday workplace scenes, sector-specific cases, short vignettes, data-led.
+In Update Mode show the current voice summary and make "Keep current" the first option; if anything changed, snapshot `style/voice_and_style.md` to `history/style/` (versions.jsonl row) before rewriting it from the answers, and keep any lines the user wrote by hand that the answers do not contradict.
+
 After the answers, state the resolved values in one line and proceed. Session titles stay as working titles (`Session N`) until `addie-design`. If the user declines to answer, stop and say what is missing.
 
 ## Update Mode (Re-running on an Existing Journey)
 Re-running is safe and additive. The skill only touches what the user changes and what is missing.
 1. **Ask:** same AskUserQuestion call, pre-filled with current values ("Keep current" first). Also offer adding or removing a session via "Other" on the session-structure question.
-2. **Never overwrite** authored work: `addie/*.md`, `02_blueprint.xlsx`, `03_screen_plan.xlsx`, `modules/`, `reviews/comments.jsonl`, `history/`, `versions.jsonl`, `kb/`, `style/voice_and_style.md`.
+2. **Never overwrite** authored work: `addie/*.md`, `02_blueprint.xlsx`, `03_screen_plan.xlsx`, `modules/`, `reviews/comments.jsonl`, `history/`, `versions.jsonl`, `kb/`. `style/voice_and_style.md` is changed only through the voice questions above.
 3. **Update `journey.yaml` only when a value changed.** Before writing, snapshot the old file to `history/journey/journey_<rev>.yaml`, append a row to `versions.jsonl` (`entity_id: journey`, `rev`, `sha256`, `snapshot_path`, `reason`), and bump `rev` on every session whose title, budget or break changed. Existing session IDs are never renumbered; added sessions get the next free ID, removed sessions are marked `status: retired` (not deleted) if they already have blueprint rows or screens.
 4. **Log the change:** append one `journey`-level comment to `reviews/comments.jsonl` (`format: quick_note`, `author: init-addie-journey`) saying what changed (e.g. "S2 budget 120 -> 90").
 5. **Cascade if downstream work exists:** if `01_analysis.md` has content and the audience changed, run `python3 scripts/sync_addie.py --journey ./journeys/<slug> --cascade-from analysis`. If a session budget changed and `02_blueprint.xlsx` has topic rows, run `--cascade-from design --targets <changed session ids>` and tell the user to re-run `addie-design` for those sessions. Without downstream work, no cascade.
@@ -54,7 +61,7 @@ Re-running is safe and additive. The skill only touches what the user changes an
    - `dist/`
    - `tracker/` (created in step 7 from this skill's `templates/tracker/`)
 3. Write `journey.yaml` with `slug`, `title`, `audience`, `industry_overlay`, `kb_optional: true`, `active_ratio_constraint: false`, and `sessions` (each having `session_id`, `title`, `session_budget_min`, `suggested_break_min`, `rev: "v1"`).
-4. Confirm the shared `./style/learning_principles.md` exists in the workspace (do not copy it per journey; every ADDIE skill reads it from there). Then write the journey's `style/voice_and_style.md` with clear, non-restrictive guidance on tone, clarity, and optional banned terms.
+4. Confirm the shared `./style/learning_principles.md` exists in the workspace (do not copy it per journey; every ADDIE skill reads it from there). Then write the journey's `style/voice_and_style.md` from the voice answers: clear, non-restrictive guidance on tone, address, clarity, terms to avoid or explain, and example style.
 5. Write `addie/01_analysis.md` (starter template, including an empty `## Target Learner Persona (Review Lens)` section with the bullets Who they are / What matters most to them / Likely friction & blind spots), `addie/02_design_options.md` (starter template), and initialize `reviews/comments.jsonl` and `versions.jsonl` (empty JSONL files).
 6. Run `python3 scripts/sync_addie.py --journey ./journeys/<journey_slug> --init-sheets` if the script is available so `02_blueprint.xlsx` and `03_screen_plan.xlsx` exist cleanly.
 7. **Scaffold the tracker:** copy `.claude/skills/init-addie-journey/templates/tracker/` (`index.html`, `serve.py`) into `journeys/<journey_slug>/tracker/`. In Update Mode, refresh it from the template. The tracker is a single HTML page served locally by a stdlib Python server (127.0.0.1 only) that reads and writes this journey folder through `scripts/sync_addie.py`. Tell the user to run `python3 journeys/<journey_slug>/tracker/serve.py`. The per-journey copy is generated and git-ignored; edit the template in this skill, not the copy.
