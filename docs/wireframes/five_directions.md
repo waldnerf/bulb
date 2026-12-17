@@ -408,3 +408,7 @@ The directions do not have to be used whole. The learner side and the trainer si
 | Trainer cockpit, map and KPI | E for the KPI and map, A for the cockpit frame | Tiles suit numbers. A keeps the script column calm. |
 | Catch-up view after the session | C | Same content in full sentences, built later |
 | Soft tone (D) | Only for state messages, such as waiting and ended | Lesson pages stay plain. |
+
+## High-fidelity version
+
+`docs/wireframes/directions.html` shows the same five directions as HTML and CSS mockups, with no animation and no SVG. Each direction has six frames: learner laptop, learner phone, trainer cockpit, session map, engagement figures and deep dive. `docs/wireframes/png/` holds one contact sheet per direction. Rebuild with `python3 docs/wireframes/build_directions.py`.
