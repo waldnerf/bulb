@@ -77,7 +77,7 @@ Agentic AI, bias and fairness, privacy and data rules (Session 4), training deta
 
 ## What the map shows
 
-- **Two thirds of the dependencies sit in Introduction to AI.** The table gives that topic 28 minutes. It carries 17 ideas on the way to the three terms the note recommends (model, prompt, hallucination). That load is the first thing step 2 and step 4 must test.
+- **More than half the ideas sit in Introduction to AI.** Of 28 ideas, 16 belong to that topic, and the table gives it 28 minutes of 90. It carries 16 ideas on the way to the three terms the note recommends (model, prompt, hallucination). That load is the first thing step 2 and step 4 must test.
 - **The foundation ideas have thin sources.** Artificial intelligence, machine learning, predictive versus generative, and deep learning have no fact in the Session 1 note. Step 2 and step 3 must source them.
 - **The worries have no source in the Session 1 note.** The need (HN4) rests on indicative evidence in the analysis. Step 3 must find evidence for each worry.
 - **"What assistants can do" is not a prerequisite for anything.** Its ideas depend only on the assistant and on the blank-chat misconception. Nothing in the map forces it to sit after writing a request. Step 4 decides where it goes.
