@@ -64,55 +64,75 @@ Scale: **H** = central to this role family's daily work or main worry; **M** = u
 
 ## 2. Gaps analysis of the knowledge base
 
-Readiness is rated per topic on six dimensions: **Facts** (we know what to teach), **Evidence** (substantiated), **Examples** (role-realistic material exists), **Currency** (stable over about a year), **Company fit** (matches the sponsor's policy and tools), **Assessment** (items to measure it). Scale: ● ready, ◐ partly, ○ missing. Examples and assessment items are not authored at this stage, so those two columns are expected to be low until `addie-develop`.
+Generated from `coverage.yaml`. Readiness per topic on six dimensions: **Facts** (we know what to teach), **Evidence** (the claims we teach are substantiated), **Examples** (role-realistic material exists), **Currency** (stable over about a year), **Company fit** (matches the sponsor's policy and tools), **Assessment** (items to measure it). ● covered, ◐ partly, ○ missing. The readiness % per session uses facts, evidence, currency and company fit only; examples and assessment items are authored later.
+
+| Session | KB readiness | Topics rated |
+|---|---|---|
+| S1 AI in context | 88% | 3 |
+| S2 Writing and communicating | 75% | 4 |
+| S3 Reading and making sense of documents | 65% | 5 |
+| S4 Judging and deciding responsibly | 81% | 6 |
+| S5 AI in my work | 84% | 4 |
 
 | Topic | Facts | Evidence | Examples | Currency | Company fit | Assessment | Main gap |
 |---|---|---|---|---|---|---|---|
-| S1 How it works, hallucination | ● | ◐ | ◐ | ● | ● | ○ | No evidence on which mental model works for non-technical staff; vendor-neutral plain explainer not retrieved |
-| S1 AI versus search and other tools | ● | ◐ | ◐ | ◐ | ◐ | ○ | One 2023 audit; generative search changes fast |
-| S5 Fear, job worry, comfort | ◐ | ○ | ○ | ● | ○ | ◐ | Only student and trainee-teacher studies; no employee trial; no company stance on roles |
-| S2 Writing and summarising | ● | ◐ | ◐ | ● | ◐ | ○ | Small studies; none on customer-facing insurance writing |
-| S2 Prompt anatomy | ● | ◐ | ◐ | ◐ | ● | ○ | Vendor guidance converges but evidence on teaching it alone is thin |
-| S3 Long documents, context window | ● | ◐ | ○ | ◐ | ○ | ○ | Evidence from specific models; no insurance documents; no sample claims or policies |
-| S3 Images and scans | ◐ | ◐ | ○ | ○ | ○ | ○ | 2026 benchmark mostly non-English; no sample scans; tool support varies by company |
-| S3 Models differ | ◐ | ○ | ○ | ○ | ○ | ○ | No evidence on small versus large for non-technical use; model names go stale fast; depends on which models the company provides |
-| S3 Speech and audio | ○ | ○ | ○ | ○ | ○ | ○ | **Not in the KB at all** although the analysis names voice |
-| S4 Frontier, trust, errors | ● | ● | ◐ | ● | ◐ | ○ | No insurance evidence; sycophancy and dropped-condition errors untested in the domain |
-| S4 Data share, redact, withhold | ◐ | ◐ | ○ | ◐ | ○ | ○ | Rule is inferred from GDPR principles; no company policy; no list of approved tools |
-| S4 Accountability, bias | ◐ | ○ | ○ | ● | ○ | ○ | Bias not covered in the KB at all; accountability is thin and not tied to the insurer's rules |
-| S4 Leads review and coaching | ◐ | ◐ | ○ | ● | ○ | ○ | Evidence is about adoption and oversight, not how to review AI-assisted work |
-| S4 Net time saved | ◐ | ◐ | ○ | ● | ● | ○ | Gains are task-dependent; no measure of checking time |
+| S1 How it works, hallucination | ● | ● | ◐ | ● | ● | ○ | Which explanation works best for non-technical staff is untested (next-word analogy versus others) |
+| S1 AI versus search and other tools, cited answers | ● | ● | ◐ | ◐ | ◐ | ○ | Tool behaviour changes quickly; two audits (2023, 2025) on search and citation tasks only |
+| S1 Misconceptions (browses the web, rule-based, a colleague) | ● | ◐ | ◐ | ● | ● | ○ | Evidence from programming chats and students; not office staff |
+| S2 Writing and summarising | ● | ● | ◐ | ● | ◐ | ○ | Strong customer-support field study, but suggestions in a software firm; no insurance writing data |
+| S2 Prompt anatomy and a short routine | ● | ◐ | ◐ | ◐ | ● | ○ | Vendor guidance converges; one small study shows training raises felt skill, output quality unclear |
+| S2 Customer-facing replies and AI disclosure | ◐ | ◐ | ◐ | ● | ○ | ○ | Labelled-as-human effect is from secondary coverage; disclosure rules are company and regulator specific |
+| S2 Check before sending (names, numbers, dates, colleague impact) | ● | ◐ | ◐ | ● | ● | ○ | Workslop figures are self-reported survey data |
+| S3 Long documents, context window | ● | ● | ◐ | ● | ◐ | ○ | Strong on length effects; no published recall figure for exclusions in insurance summaries |
+| S3 Images and scans (image to text) | ● | ◐ | ◐ | ◐ | ◐ | ○ | Preprint benchmarks on forms; no insurance scans; per-capability tables not read |
+| S3 Models differ (fast versus thinking) | ● | ◐ | ◐ | ◐ | ○ | ○ | Help-centre guidance and preprints; which models the company provides is unknown |
+| S3 Verify against the source (quotes, tables of exclusions) | ● | ◐ | ◐ | ● | ● | ○ | Practitioner advice and vendor case study; not tested in a trial |
+| S3 Speech and audio | ◐ | ◐ | ◐ | ◐ | ○ | ○ | Vendor and press figures; scope decision pending; meeting tool and consent rules unknown |
+| S4 Frontier, trust, errors | ● | ● | ◐ | ● | ◐ | ○ | No insurance evidence; insurer practice from company pages and consultancy |
+| S4 Data: share, redact, withhold | ● | ● | ◐ | ◐ | ◐ | ○ | Regulators outside the EU plus EU principles; company policy and approved tools unknown; vendor terms change |
+| S4 Accountability, fairness, regulation | ◐ | ● | ◐ | ◐ | ◐ | ○ | EIOPA, NAIC and Article 4 found; staff-level duties not found; Digital Omnibus status unconfirmed |
+| S4 Leads reviewing and coaching AI-assisted work | ● | ◐ | ◐ | ● | ◐ | ○ | One working paper and practitioner frameworks |
+| S4 Net time saved | ● | ● | ◐ | ● | ● | ○ | Trials are in software and email work; not this audience |
+| S4 Verification practice (omissions, sycophancy, planted errors) | ● | ◐ | ◐ | ● | ● | ○ | Error-spotting training has no durable field evidence; measure with a drill |
 | S5 Transfer, commitment, spacing | ● | ● | ◐ | ● | ● | ◐ | Evidence is from education, not workplace AI training |
+| S5 Fear, job worry, comfort | ● | ◐ | ○ | ● | ○ | ◐ | Employee field evidence is mixed (anxiety can rise early); no company stance on roles |
+| S5 Training and sustained adoption | ◐ | ◐ | ○ | ● | ● | ○ | Training effect was not measured in the large trial; one randomised result not retrieved |
+| S5 Calibrated confidence (self-rating versus test) | ● | ● | ◐ | ● | ● | ◐ | Studied on logic tasks with one assistant |
 | Frameworks and assessment | ● | ◐ | n/a | ● | ● | ◐ | No validated workplace scale; MAILS and AICOS validated for structure only; 4D is a vendor framework |
 | Course benchmark | ● | ◐ | n/a | ◐ | n/a | n/a | Excerpts only; no outcome data |
 
-### Gaps that could change the design (priority order)
+### Gaps (status after the latest scan)
 
-| # | Gap | Impact | How to close | Who |
-|---|---|---|---|---|
-| G1 | Company AI policy, approved tools and data rules unknown | S4 data rules, S2 data caution and every exercise depend on it | Ask the sponsor for the policy and the approved assistant; until then teach principles and fictional data | Sponsor |
-| G2 | Which assistant and model learners will use | Exercises, interface steps, model-difference rule, image and voice features | Confirm the tool; write exercises tool-neutral with a tool-specific job aid | Sponsor |
-| G3 | Learners' actual baseline and worries unmeasured | Depth of S1, relevance ratings above, fear and job-worry framing | Run the S1 needs poll; apply first-session results; consider a short pre-survey | Trainer |
-| G4 | No role-realistic insurance sample material | S2 to S4 exercises and planted errors | Author fictional emails, claim notes, a long policy with a buried condition, a scanned form; or get anonymised samples from the sponsor | `addie-develop` / sponsor |
-| G5 | Speech and audio absent from the KB | Objective O2 names voice | Decide: drop from scope or research and add a short S3 block | Owner |
-| G6 | Bias and fairness not covered | Responsible use is a common course topic and a likely sponsor question | Add a short KB note and decide whether S4 includes it | Owner / `addie-design` |
-| G7 | Evidence for fear reduction is from students and trainee teachers | Primary goal (comfort, reduced fear) rests on a hypothesis | Treat as hypothesis; measure with the pulse at S1, S5 and 30 and 60 days | Trainer |
-| G8 | Accuracy of AI on insurance documents unknown | Risk of teaching generalised caution that does not match local reality | Test the chosen tool on the sample material and record what it misses | Author |
-| G9 | Tool-specific facts (model names, features) go stale | S3 particularly | Keep content as principles; hold tool facts in one dated job aid | Author |
-| G10 | Reports behind registration not yet downloaded | Stronger role-specific evidence and benchmarks | Owner downloads items from `reports_to_download.md` and asks for an ingest | Owner |
-| G11 | Assessment items not written | Cannot measure O1 to O7 | Write confidence, comfort, fear and planted-error items at assessment stage; borrow wording from published scales, do not claim validated scores | `addie-design` |
+| # | Gap | Status | Progress | How to close | Who |
+|---|---|---|---|---|---|
+| G1 | Company AI policy, approved tools and data rules unknown | open | Regulator common core and an account-type check gathered (kb/s4); the sponsor's own policy is still needed | Ask the sponsor for the policy and the approved assistant; until then teach principles and fictional data | Sponsor |
+| G2 | Which assistant and model learners will use | open | Guidance on telling consumer from business accounts gathered; the sponsor's tool is still unknown | Confirm the tool; write exercises tool-neutral with a tool-specific job aid | Sponsor |
+| G3 | Learners' actual baseline and worries unmeasured | open | Role-level fear and training-gap surveys found (BCG, ADP); no baseline for this population | Run the S1 needs poll; apply first-session results; consider a short pre-survey | Trainer |
+| G4 | No role-realistic insurance sample material | partly closed | Open generators found (RISC synthetic EN/FR auto contracts, SynthETIC claim simulator, synthetic UK insurance datasets); licences to check and exercises still to author | Author fictional emails, claim notes, a long policy with a buried condition, a scanned form; or get anonymised samples from the sponsor | `addie-develop` / sponsor |
+| G5 | Speech and audio absent from the KB | partly closed | Evidence found: accuracy drops with noise and accents, accent bias, speaker and vocabulary errors (vendor and press); scope decision remains | Decide: drop from scope or research and add a short S3 block | Owner |
+| G6 | Bias and fairness not covered | partly closed | EIOPA 2021 and 2025, NAIC, IAIS and EU AI Act Article 4 added to s4; still need a decision on depth, and staff-level duties were not found | Add a short KB note and decide whether S4 includes it | Owner / `addie-design` |
+| G7 | Evidence for fear reduction is from students and trainee teachers | partly closed | Employee evidence found and it is mixed (short-term anxiety rise in a field experiment); design response: staged, control-restoring; no trial of that design | Treat as hypothesis; measure with the pulse at S1, S5 and 30 and 60 days | Trainer |
+| G8 | Accuracy of AI on insurance documents unknown | partly closed | Chubb claim-question study, Verisk vendor case, InsLogicBench found; no recall benchmark for summaries; still test the chosen tool on sample material | Test the chosen tool on the sample material and record what it misses | Author |
+| G9 | Tool-specific facts (model names, features) go stale | open | Unchanged; hold tool-specific facts in one dated job aid | Keep content as principles; hold tool facts in one dated job aid | Author |
+| G10 | Reports behind registration not yet downloaded | open | Download list extended below; nothing downloaded yet | Owner downloads items from `reports_to_download.md` and asks for an ingest | Owner |
+| G11 | Assessment items not written | open | Calibration and drill designs found (Aalto studies, reliance drills); items still to write | Write confidence, comfort, fear and planted-error items at assessment stage; borrow wording from published scales, do not claim validated scores | `addie-design` |
+| G12 | Tidying tables and data (a Standard S3 topic) was not researched | open | Tables with empty cells score far lower in one benchmark; nothing else gathered | One targeted scan on AI and spreadsheets or table accuracy | Author |
+| G13 | Rules on disclosing AI use in customer communications are unknown | open | Disclosure evidence is mixed; empathy penalty when AI is suspected | Ask the sponsor and compliance for the disclosure and approval rules | Sponsor |
 
 ## 3. How confident are we that we have everything needed content-wise?
 
 | Question | Confidence | Basis |
 |---|---|---|
-| Do we know **what to teach** (topics and skills)? | **High** | Five sources agree on the core: how it works and fails, prompting, verification, delegation, responsible use. The benchmark confirms nothing important is missing |
-| Is the **core claim set substantiated**? | **Medium to high** | S1, S2 and S4 have independent studies; S3 and S5 are thinner and based on specific models or education settings |
-| Is it **substantiated for this audience** (insurance employees)? | **Low to medium** | No insurance-specific accuracy or writing data; role evidence is indicative; fear reduction is from students |
-| Do we have the **inputs from the sponsor** (policy, tools, samples)? | **Low** | Not yet requested; G1, G2, G4 |
-| Do we have **teaching material ready** (exercises, samples, answer keys, assessment items)? | **Not started** | Belongs to `addie-develop`; ideas exist, material does not |
-| Is the content **stable over the next year**? | **Medium** | Principles are stable; model names, features and benchmarks are not |
+| Do we know what to teach (topics and skills)? | **High** | Frameworks, the course benchmark and eight scans agree on the core; no important topic is missing |
+| Is the core claim set substantiated? | **High** | S1, S2, S4 and the long-document claims have several independent studies; models, speech and fear are thinner |
+| Is it substantiated for this audience (insurance employees)? | **Medium** | Customer-support field evidence and insurer practice found; still no insurance accuracy figures and employee fear evidence is mixed |
+| Do we have the inputs from the sponsor (policy, tools, samples)? | **Low** | Not yet requested; G1, G2, G13; synthetic sample sources found but exercises not authored |
+| Do we have teaching material ready (exercises, samples, answer keys, assessment items)? | **Not started** | Belongs to addie-develop; calibration and drill designs identified |
+| Is the content stable over the next year? | **Medium** | Principles are stable; model names, features, account terms and benchmark numbers are not |
 
-**Summary:** about 80% confident on topic coverage and structure; about 50% confident that the evidence matches this specific audience; the remaining risk sits in sponsor inputs (policy, tool, sample material) and material that has not been written, not in missing topics. Close G1 to G3 first, because they can change the design; G4 to G11 refine it.
+**Summary:** after scan 2, topic and structure coverage is about 85%, and fit to this specific audience about 65% (judgment, not measurement). The remaining risk is sponsor inputs (policy, tool, disclosure rules, sample documents), unwritten material and two open scope decisions (speech, bias depth), not missing topics. S3 stays below 70% mainly because the tool and samples are company-specific and cannot be found on the web. All facts come from search excerpts, not full documents.
 
-Caveat: all KB facts come from search excerpts, not full documents; the 80% and 50% figures are judgment, not measurement.
+## Scan log
+
+- 2026-12-17 scan 1: frameworks, per-session facts, course benchmark.
+- 2026-12-17 scan 2: 24 searches on insurance-document accuracy, data rules, bias and regulation, fear and training, speech, model choice, sycophancy, review by leads, customer-facing evidence, scans and forms, long-context degradation, calibration, net time saved.

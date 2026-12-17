@@ -124,11 +124,13 @@ Source: [kb/course_benchmark.md](../kb/course_benchmark.md). Search excerpts onl
 
 Status: proposed, not yet reacted to by the owner.
 
-## KB readiness check
-Source: [kb/relevance_and_gaps.md](../kb/relevance_and_gaps.md). Topic relevance by session and role family, a gaps analysis, and a content-confidence rating.
+## KB readiness check (updated after scan 2)
+Source: [kb/relevance_and_gaps.md](../kb/relevance_and_gaps.md) and `kb/coverage.yaml` (shown in the tracker's KB coverage tab).
 
-- **Confidence:** high on what to teach; medium to high on the core claims being substantiated; low to medium on substantiation for this specific audience; low on sponsor inputs (policy, tool, sample material); teaching material not started.
-- **Decide first:** G1 company AI policy and approved data rules, G2 which assistant learners use, G3 baseline via the S1 needs poll.
-- **Open scope questions:** G5 speech and audio (named in objective O2, absent from the KB), G6 bias and fairness (not covered).
+- **Readiness by session:** S1 88%, S2 75%, S3 65%, S4 81%, S5 84% (facts, evidence, currency, company fit; judgment-based; was 75, 75, 22, 58, 69).
+- **Confidence:** high on what to teach and on the core claims; medium on evidence for this audience; low on sponsor inputs; teaching material not started.
+- **S3 stays under 70%** because the tool, sample documents and speech scope are company decisions; dropping speech lifts it to about 72%.
+- **Decide first:** G1 company AI policy, G2 which assistant, G3 baseline via the S1 needs poll, G13 disclosure rules for customer replies.
+- **Open scope questions:** G5 speech and audio, G6 how deep bias and fairness goes in S4.
+- **Design implications from scan 2:** expect comfort to dip before it rises (measure at S1, S3, S5, 30 and 60 days); pair every confidence rating with a short test (self-rating overestimates); teach a with-and-without time estimate that includes checking; add a customer-reply exercise with a human tone check; use a table-of-exclusions routine for long documents; teach the machine framing in S1.
 - **Cut order if time is short:** S2 timed test, S3 model differences, S4 net time saved, S5 term recap.
-

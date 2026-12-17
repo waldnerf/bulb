@@ -69,20 +69,28 @@ sessions:
     readiness:
     - topic: How it works, hallucination
       facts: full
+      evidence: full
+      examples: partial
+      currency: full
+      company_fit: full
+      assessment: missing
+      gap: Which explanation works best for non-technical staff is untested (next-word analogy versus others)
+    - topic: AI versus search and other tools, cited answers
+      facts: full
+      evidence: full
+      examples: partial
+      currency: partial
+      company_fit: partial
+      assessment: missing
+      gap: Tool behaviour changes quickly; two audits (2023, 2025) on search and citation tasks only
+    - topic: Misconceptions (browses the web, rule-based, a colleague)
+      facts: full
       evidence: partial
       examples: partial
       currency: full
       company_fit: full
       assessment: missing
-      gap: No evidence on which mental model works for non-technical staff; vendor-neutral plain explainer not retrieved
-    - topic: AI versus search and other tools
-      facts: full
-      evidence: partial
-      examples: partial
-      currency: partial
-      company_fit: partial
-      assessment: missing
-      gap: One 2023 audit; generative search changes fast
+      gap: Evidence from programming chats and students; not office staff
   S2:
     title: Writing and communicating
     note: s2_writing_communicating.md
@@ -153,20 +161,36 @@ sessions:
     readiness:
     - topic: Writing and summarising
       facts: full
-      evidence: partial
+      evidence: full
       examples: partial
       currency: full
       company_fit: partial
       assessment: missing
-      gap: Small studies; none on customer-facing insurance writing
-    - topic: Prompt anatomy
+      gap: Strong customer-support field study, but suggestions in a software firm; no insurance writing data
+    - topic: Prompt anatomy and a short routine
       facts: full
       evidence: partial
       examples: partial
       currency: partial
       company_fit: full
       assessment: missing
-      gap: Vendor guidance converges but evidence on teaching it alone is thin
+      gap: Vendor guidance converges; one small study shows training raises felt skill, output quality unclear
+    - topic: Customer-facing replies and AI disclosure
+      facts: partial
+      evidence: partial
+      examples: partial
+      currency: full
+      company_fit: missing
+      assessment: missing
+      gap: Labelled-as-human effect is from secondary coverage; disclosure rules are company and regulator specific
+    - topic: Check before sending (names, numbers, dates, colleague impact)
+      facts: full
+      evidence: partial
+      examples: partial
+      currency: full
+      company_fit: full
+      assessment: missing
+      gap: Workslop figures are self-reported survey data
   S3:
     title: Reading and making sense of documents
     note: s3_documents_models.md
@@ -237,37 +261,44 @@ sessions:
     readiness:
     - topic: Long documents, context window
       facts: full
+      evidence: full
+      examples: partial
+      currency: full
+      company_fit: partial
+      assessment: missing
+      gap: Strong on length effects; no published recall figure for exclusions in insurance summaries
+    - topic: Images and scans (image to text)
+      facts: full
       evidence: partial
-      examples: missing
+      examples: partial
+      currency: partial
+      company_fit: partial
+      assessment: missing
+      gap: Preprint benchmarks on forms; no insurance scans; per-capability tables not read
+    - topic: Models differ (fast versus thinking)
+      facts: full
+      evidence: partial
+      examples: partial
       currency: partial
       company_fit: missing
       assessment: missing
-      gap: Evidence from specific models; no insurance documents; no sample claims or policies
-    - topic: Images and scans
+      gap: Help-centre guidance and preprints; which models the company provides is unknown
+    - topic: Verify against the source (quotes, tables of exclusions)
+      facts: full
+      evidence: partial
+      examples: partial
+      currency: full
+      company_fit: full
+      assessment: missing
+      gap: Practitioner advice and vendor case study; not tested in a trial
+    - topic: Speech and audio
       facts: partial
       evidence: partial
-      examples: missing
-      currency: missing
+      examples: partial
+      currency: partial
       company_fit: missing
       assessment: missing
-      gap: 2026 benchmark mostly non-English; no sample scans; tool support varies by company
-    - topic: Models differ
-      facts: partial
-      evidence: missing
-      examples: missing
-      currency: missing
-      company_fit: missing
-      assessment: missing
-      gap: No evidence on small versus large for non-technical use; model names go stale fast; depends on which
-        models the company provides
-    - topic: Speech and audio
-      facts: missing
-      evidence: missing
-      examples: missing
-      currency: missing
-      company_fit: missing
-      assessment: missing
-      gap: Not in the KB at all although the analysis names voice
+      gap: Vendor and press figures; scope decision pending; meeting tool and consent rules unknown
   S4:
     title: Judging and deciding responsibly
     note: s4_judgment_responsible_use.md
@@ -352,39 +383,48 @@ sessions:
       currency: full
       company_fit: partial
       assessment: missing
-      gap: No insurance evidence; sycophancy and dropped-condition errors untested in the domain
-    - topic: Data share, redact, withhold
-      facts: partial
-      evidence: partial
-      examples: missing
+      gap: No insurance evidence; insurer practice from company pages and consultancy
+    - topic: 'Data: share, redact, withhold'
+      facts: full
+      evidence: full
+      examples: partial
       currency: partial
-      company_fit: missing
+      company_fit: partial
       assessment: missing
-      gap: Rule is inferred from GDPR principles; no company policy; no list of approved tools
-    - topic: Accountability, bias
+      gap: Regulators outside the EU plus EU principles; company policy and approved tools unknown; vendor terms
+        change
+    - topic: Accountability, fairness, regulation
       facts: partial
-      evidence: missing
-      examples: missing
-      currency: full
-      company_fit: missing
+      evidence: full
+      examples: partial
+      currency: partial
+      company_fit: partial
       assessment: missing
-      gap: Bias not covered in the KB at all; accountability is thin and not tied to the insurer's rules
-    - topic: Leads review and coaching
-      facts: partial
+      gap: EIOPA, NAIC and Article 4 found; staff-level duties not found; Digital Omnibus status unconfirmed
+    - topic: Leads reviewing and coaching AI-assisted work
+      facts: full
       evidence: partial
-      examples: missing
+      examples: partial
       currency: full
-      company_fit: missing
+      company_fit: partial
       assessment: missing
-      gap: Evidence is about adoption and oversight, not how to review AI-assisted work
+      gap: One working paper and practitioner frameworks
     - topic: Net time saved
-      facts: partial
-      evidence: partial
-      examples: missing
+      facts: full
+      evidence: full
+      examples: partial
       currency: full
       company_fit: full
       assessment: missing
-      gap: Gains are task-dependent; no measure of checking time
+      gap: Trials are in software and email work; not this audience
+    - topic: Verification practice (omissions, sycophancy, planted errors)
+      facts: full
+      evidence: partial
+      examples: partial
+      currency: full
+      company_fit: full
+      assessment: missing
+      gap: Error-spotting training has no durable field evidence; measure with a drill
   S5:
     title: AI in my work
     note: s5_own_work_and_confidence.md
@@ -444,14 +484,6 @@ sessions:
       priority: Standard
       why: Behaviour check
     readiness:
-    - topic: Fear, job worry, comfort
-      facts: partial
-      evidence: missing
-      examples: missing
-      currency: full
-      company_fit: missing
-      assessment: partial
-      gap: Only student and trainee-teacher studies; no employee trial; no company stance on roles
     - topic: Transfer, commitment, spacing
       facts: full
       evidence: full
@@ -460,6 +492,30 @@ sessions:
       company_fit: full
       assessment: partial
       gap: Evidence is from education, not workplace AI training
+    - topic: Fear, job worry, comfort
+      facts: full
+      evidence: partial
+      examples: missing
+      currency: full
+      company_fit: missing
+      assessment: partial
+      gap: Employee field evidence is mixed (anxiety can rise early); no company stance on roles
+    - topic: Training and sustained adoption
+      facts: partial
+      evidence: partial
+      examples: missing
+      currency: full
+      company_fit: full
+      assessment: missing
+      gap: Training effect was not measured in the large trial; one randomised result not retrieved
+    - topic: Calibrated confidence (self-rating versus test)
+      facts: full
+      evidence: full
+      examples: partial
+      currency: full
+      company_fit: full
+      assessment: partial
+      gap: Studied on logic tasks with one assistant
 cross_cutting_readiness:
 - topic: Frameworks and assessment
   facts: full
@@ -487,6 +543,9 @@ gaps:
   close: Ask the sponsor for the policy and the approved assistant; until then teach principles and fictional data
   owner: Sponsor
   design_changing: true
+  status: open
+  progress: Regulator common core and an account-type check gathered (kb/s4); the sponsor's own policy is still
+    needed
 - id: G2
   sessions:
   - S1
@@ -499,6 +558,8 @@ gaps:
   close: Confirm the tool; write exercises tool-neutral with a tool-specific job aid
   owner: Sponsor
   design_changing: true
+  status: open
+  progress: Guidance on telling consumer from business accounts gathered; the sponsor's tool is still unknown
 - id: G3
   sessions:
   - S1
@@ -508,6 +569,8 @@ gaps:
   close: Run the S1 needs poll; apply first-session results; consider a short pre-survey
   owner: Trainer
   design_changing: true
+  status: open
+  progress: Role-level fear and training-gap surveys found (BCG, ADP); no baseline for this population
 - id: G4
   sessions:
   - S2
@@ -519,6 +582,9 @@ gaps:
     samples from the sponsor
   owner: '`addie-develop` / sponsor'
   design_changing: false
+  status: partly closed
+  progress: Open generators found (RISC synthetic EN/FR auto contracts, SynthETIC claim simulator, synthetic UK
+    insurance datasets); licences to check and exercises still to author
 - id: G5
   sessions:
   - S3
@@ -527,6 +593,9 @@ gaps:
   close: 'Decide: drop from scope or research and add a short S3 block'
   owner: Owner
   design_changing: false
+  status: partly closed
+  progress: 'Evidence found: accuracy drops with noise and accents, accent bias, speaker and vocabulary errors (vendor
+    and press); scope decision remains'
 - id: G6
   sessions:
   - S4
@@ -535,6 +604,9 @@ gaps:
   close: Add a short KB note and decide whether S4 includes it
   owner: Owner / `addie-design`
   design_changing: false
+  status: partly closed
+  progress: EIOPA 2021 and 2025, NAIC, IAIS and EU AI Act Article 4 added to s4; still need a decision on depth,
+    and staff-level duties were not found
 - id: G7
   sessions:
   - S1
@@ -544,6 +616,9 @@ gaps:
   close: Treat as hypothesis; measure with the pulse at S1, S5 and 30 and 60 days
   owner: Trainer
   design_changing: false
+  status: partly closed
+  progress: 'Employee evidence found and it is mixed (short-term anxiety rise in a field experiment); design response:
+    staged, control-restoring; no trial of that design'
 - id: G8
   sessions:
   - S3
@@ -553,6 +628,9 @@ gaps:
   close: Test the chosen tool on the sample material and record what it misses
   owner: Author
   design_changing: false
+  status: partly closed
+  progress: Chubb claim-question study, Verisk vendor case, InsLogicBench found; no recall benchmark for summaries;
+    still test the chosen tool on sample material
 - id: G9
   sessions:
   - S3
@@ -561,6 +639,8 @@ gaps:
   close: Keep content as principles; hold tool facts in one dated job aid
   owner: Author
   design_changing: false
+  status: open
+  progress: Unchanged; hold tool-specific facts in one dated job aid
 - id: G10
   sessions: []
   gap: Reports behind registration not yet downloaded
@@ -568,6 +648,8 @@ gaps:
   close: Owner downloads items from `reports_to_download.md` and asks for an ingest
   owner: Owner
   design_changing: false
+  status: open
+  progress: Download list extended below; nothing downloaded yet
 - id: G11
   sessions:
   - S1
@@ -581,24 +663,55 @@ gaps:
     scales, do not claim validated scores
   owner: '`addie-design`'
   design_changing: false
+  status: open
+  progress: Calibration and drill designs found (Aalto studies, reliance drills); items still to write
+- id: G12
+  sessions:
+  - S3
+  gap: Tidying tables and data (a Standard S3 topic) was not researched
+  impact: Operations and analyst roles
+  close: One targeted scan on AI and spreadsheets or table accuracy
+  owner: Author
+  design_changing: false
+  status: open
+  progress: Tables with empty cells score far lower in one benchmark; nothing else gathered
+- id: G13
+  sessions:
+  - S2
+  gap: Rules on disclosing AI use in customer communications are unknown
+  impact: S2 customer-reply exercise and what learners may send
+  close: Ask the sponsor and compliance for the disclosure and approval rules
+  owner: Sponsor
+  design_changing: false
+  status: open
+  progress: Disclosure evidence is mixed; empathy penalty when AI is suspected
 confidence:
 - question: Do we know what to teach (topics and skills)?
   level: High
-  basis: 'Five sources agree on the core: how it works and fails, prompting, verification, delegation, responsible
-    use. The benchmark confirms nothing important is missing'
+  basis: Frameworks, the course benchmark and eight scans agree on the core; no important topic is missing
 - question: Is the core claim set substantiated?
-  level: Medium to high
-  basis: S1, S2 and S4 have independent studies; S3 and S5 are thinner and based on specific models or education
-    settings
+  level: High
+  basis: S1, S2, S4 and the long-document claims have several independent studies; models, speech and fear are thinner
 - question: Is it substantiated for this audience (insurance employees)?
-  level: Low to medium
-  basis: No insurance-specific accuracy or writing data; role evidence is indicative; fear reduction is from students
+  level: Medium
+  basis: Customer-support field evidence and insurer practice found; still no insurance accuracy figures and employee
+    fear evidence is mixed
 - question: Do we have the inputs from the sponsor (policy, tools, samples)?
   level: Low
-  basis: Not yet requested; G1, G2, G4
+  basis: Not yet requested; G1, G2, G13; synthetic sample sources found but exercises not authored
 - question: Do we have teaching material ready (exercises, samples, answer keys, assessment items)?
   level: Not started
-  basis: Belongs to `addie-develop`; ideas exist, material does not
+  basis: Belongs to addie-develop; calibration and drill designs identified
 - question: Is the content stable over the next year?
   level: Medium
-  basis: Principles are stable; model names, features and benchmarks are not
+  basis: Principles are stable; model names, features, account terms and benchmark numbers are not
+summary: '**Summary:** after scan 2, topic and structure coverage is about 85%, and fit to this specific audience
+  about 65% (judgment, not measurement). The remaining risk is sponsor inputs (policy, tool, disclosure rules, sample
+  documents), unwritten material and two open scope decisions (speech, bias depth), not missing topics. S3 stays
+  below 70% mainly because the tool and samples are company-specific and cannot be found on the web. All facts come
+  from search excerpts, not full documents.'
+scan_log:
+- '2026-12-17 scan 1: frameworks, per-session facts, course benchmark.'
+- '2026-12-17 scan 2: 24 searches on insurance-document accuracy, data rules, bias and regulation, fear and training,
+  speech, model choice, sycophancy, review by leads, customer-facing evidence, scans and forms, long-context degradation,
+  calibration, net time saved.'

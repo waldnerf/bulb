@@ -54,3 +54,18 @@ Download these to confirm the numbers before they reach learner-facing content.
 - A controlled workshop trial on employees' fear and confidence.
 - A source stating in terms what staff may type into a chatbot.
 If your company, sponsor or an industry body (for example an insurance association or training provider) holds internal data or reports on these, those would be worth more than any of the above.
+
+## Added after scan 2 (2026-12-17)
+Save PDFs in `kb/reports/` and ask for an ingest.
+
+| # | Item | Why | Access guess |
+|---|---|---|---|
+| 29 | Nature Human Behaviour 2025, experiments on AI-written replies labelled human or AI (empathy penalty) | Customer-facing disclosure evidence is from secondary coverage only | Journal paywall; check institutional access or the author preprint |
+| 30 | CJR Tow Center, "AI Search Has a Citation Problem" (full report) | Confirm the headline error figures before quoting | Free on cjr.org |
+| 31 | RealDocBench (arXiv 2606.07401) per-capability tables and VAREX (arXiv 2603.15118) full model tables | Field-level error rates for handwriting, checkboxes, blank fields | Free on arXiv |
+| 32 | Verisk Mozart case study and the Chubb claim-question paper | Insurance-document accuracy; locate the Chubb paper (link not captured) | Free |
+| 33 | Gap Inc. partnership-training experiment (arXiv 2604.08678) results section | Only randomised training-versus-training result found | Free on arXiv |
+| 34 | Anxiety-paradox field experiment (Chinese carmaker, conference paper) full text | Employee fear evidence is from an abstract | Conference proceedings; may need registration |
+| 35 | EIOPA Opinion on AI governance and risk management (Aug 2025) full text | Staff-level duties for insurers | Free on eiopa.europa.eu |
+| 36 | Korn Ferry or the underlying working paper on managers reviewing AI agents | Leads' review evidence is from a summary | Check the original working paper |
+| 37 | Insurer or regulator disclosure rules for AI in customer communications (your market) | Gap G13 | Compliance team |

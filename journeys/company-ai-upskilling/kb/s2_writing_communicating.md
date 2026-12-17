@@ -23,5 +23,13 @@
 - Teach prompt anatomy as task, context, format, constraints, plus one example; leave out tricks and long frameworks.
 - Place the first verification habit here: check names, numbers and dates before sending.
 
+
+## Scan 2 additions (2026-12-17; search excerpts, check sources before quoting)
+- Customer-facing evidence: in a field study of 5,172 customer-support agents, an AI chat assistant that suggested replies raised issues resolved per hour by about 14% on average and about 34% for novices, with minimal gain for experienced agents, improved customer sentiment, and a small quality decrease among the most skilled agents ([Brynjolfsson, Li and Raymond, QJE 2025](https://www.nber.org/papers/w31161); strong; one software company, suggestions not drafted emails).
+- Disclosure and empathy: in nine experiments with over 6,000 participants (secondary coverage of a 2025 Nature Human Behaviour paper) the same AI-written reply was rated more empathic when labelled human ([ServiceNow summary](https://www.servicenow.com/workflow/ai/your-customers-know-when-its-ai.html); indicative). Chatbot disclosure experiments are mixed: no trust effect in one study, a positive effect when the chatbot failed to resolve the issue in another ([AI and Society 2023](https://link.springer.com/article/10.1007/s00146-023-01818-7)). A survey found 81% of UK consumers think AI use in customer service should be disclosed (Quadient, via same literature; vendor).
+- Cost of unchecked output: a Stanford and BetterUp survey (about 1,150 employees, self-reported) found 40% had received low-substance AI work in the past month, about two hours to resolve each case, and employees who felt in control of AI tools were half as likely to send it ([Fortune](https://fortune.com/2025/09/23/ai-workplace-productivity-workslop-nvidia-openai-deepmind/), [BetterUp](https://www.betterup.com/workslop); indicative).
+- Prompt training: in a study of 29 journalists, in-person prompt training raised how expert they felt but lowered how helpful they found the model, and the snippets do not show output quality ([Bashardoust et al.](https://arxiv.org/html/2409.12320v1); weak). So: teach a short routine and judge it by output, not by how skilled learners feel.
+- So what: add a "reply to a customer" exercise where the emotional tone needs a human check; make the check-before-sending habit about colleagues as well as customers; leave the disclosure rule to company policy (open question for the sponsor).
+
 ## Gaps
 - No role-specific data for insurance customer-facing writing; the Trane study is not about writing for customers.

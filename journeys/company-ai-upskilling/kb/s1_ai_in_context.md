@@ -23,6 +23,15 @@
 - Include "answer with cited sources" in the AI-versus-search contrast and have learners check one citation.
 - Introduce only three terms in S1: model, prompt, hallucination. Tokens and context windows wait until S3 where a document makes them matter.
 
+
+## Scan 2 additions (2026-12-17; search excerpts, check sources before quoting)
+- AI search and citations: a Columbia Tow Center test of eight AI search tools on news-citation queries found them collectively wrong on more than 60%; they rarely signalled doubt (ChatGPT flagged low confidence 15 times in 200 responses), premium tiers answered more correctly but also erred more confidently, and some fabricated links ([CJR, March 2025](https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php); indicative; one task type, check the report for exact figures).
+- Misconceptions to expect: users believe the assistant browses the web or runs code ([O'Brien et al., 500 conversations, programming context](https://arxiv.org/abs/2510.25662v2)); non-programmers expect rigid, rule-based or database-like behaviour rather than probabilistic generation (same paper). A classroom intervention cut "it searches the web" explanations from 37 to 10 mentions ([arXiv 2601.21631](https://arxiv.org/pdf/2601.21631); students, no expert mental models reached).
+- Framing: presenting LLMs as machines rather than companions reduced reliance on logically flawed responses in a randomised study ([Chen and Kim](https://arxiv.org/pdf/2510.18039v2); indicative). So: describe the assistant as a text-generating machine, not a colleague.
+- Hallucination when summarising a supplied document is measurable: Vectara's leaderboard scores how often models add unsupported content, with rates from low single digits to about 20% across models; one reasoning versus non-reasoning pair differed little (20.2% vs 19.7%). Detection of such errors is itself only about 50% accurate on FaithBench ([Vectara](https://github.com/vectara/hallucination-leaderboard/), [FaithBench](https://arxiv.org/html/2410.13210v1)). This measures faithfulness to a document, not general factual accuracy.
+- So what: open S1 with a "which of these statements about AI are true" poll built from the misconceptions above, and keep the machine framing throughout.
+- Still untested: whether the "predict the next word" analogy beats other explanations for non-technical staff.
+
 ## Gaps
 - No official vendor plain-language explainer was retrieved; use explainers, state that they simplify.
 - No role-specific evidence on what mental model works best for non-technical staff (assumed).
