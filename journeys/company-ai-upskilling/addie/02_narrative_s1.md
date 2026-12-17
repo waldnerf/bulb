@@ -1,9 +1,9 @@
 ---
 session: S1
 step: 5
-step_name: draft
-rev: v2
-status: draft
+step_name: narrative-with-page-list
+rev: v3
+status: in_review
 method_done: "steps 1-7 and step 8; screens built (38 screens, 90 min); waiting for the owner's re-approval of the Session 1 table rows"
 inputs:
   - addie/02_concept_map_s1.md
@@ -12,6 +12,12 @@ inputs:
   - kb/evidence_s1.md
   - style/voice_and_style.md
 updated: 2026-12-17
+lineage:
+  addie/02_concept_map_s1.md: 292968b28ab1
+  addie/02_sequencing_s1.md: 33c3cab50962
+  addie/02_angle_s1.md: e91e593af4fc
+  kb/evidence_s1.md: 05f05e65ff0f
+  style/voice_and_style.md: be7f0e6da8a2
 ---
 
 # Session 1 narrative draft: AI in context
@@ -34,6 +40,109 @@ Angle A, enriched: two moments. Order C, with part 2 split. Wording follows the 
 | 6 | `diagnostic_poll` (three ratings) | 1 | Change in confidence, comfort and literacy | The only measure of movement in Session 1 |
 
 Considered and left out: a retrieval quiz at the end (re-asking the five statements would spoil the baseline, so they are answered in the reveal instead); an interaction in part 1 (the discussion question is enough and a primitive would slow the hook); a commitment card (the habit to commit to starts in Session 2).
+
+## Page list
+
+One line per future page, in order. The title is the exact title of the page. The screen file, the navigation and the trainer view reuse it word for word. A change to a title starts here. Rev v3 of this file; the page list awaits the owner's approval.
+
+### Part 0. Starting point (6 min)
+
+Opens the session. Hands over to the first moment with the baseline in place.
+
+| Page | Exact title | Nav label | The one idea | Form | Min | Sources | Map ideas |
+|---|---|---|---|---|---|---|---|
+| S1-T1-01 | Session 1: AI in context | Session 1 at a glance | Opens the session and names the three outcomes | text | 1 | [design decision] | none (opens the session) |
+| S1-T1-02 | Starting ratings and five statements | Starting ratings and statements | Baseline: three ratings and five true or false statements, answered later in the session | diagnostic_poll | 5 | [design decision] | none (baseline) |
+
+### Part 1. The first moment: it writes (6 min)
+
+Links in from the baseline. Shows the change in kind (a score to words), which the next part sorts and explains.
+
+| Page | Exact title | Nav label | The one idea | Form | Min | Sources | Map ideas |
+|---|---|---|---|---|---|---|---|
+| S1-T2-01 | Before late 2022: software that sorts and scores | Software before late 2022 | Names what most software at work did before a tool began to write | text | 2 | [IBM, machine learning; spam filter example] [course reading: the working-day examples] | AI already in the working day; Rule-based software |
+| S1-T2-02 | A tool that writes: a rough note and a polished reply | A rough note and a polished reply | Shows the first moment: a plain request returns full text, and the learner finds what nobody typed | chat example | 2 | [constructed example, labelled] [course reading: what generative AI changed] | What generative AI changed |
+| S1-T2-03 | From a score to words | From a score to words | Names the change in kind: from scores and labels to full sentences, with the dated marker | table | 2 | [OpenAI, Introducing ChatGPT, 30 November 2022, page opened 2026-12-17, strong] [course reading: what generative AI changed] | What generative AI changed; Score versus words |
+
+### Part 2. Place it: which tools are AI (18 min)
+
+Links in from the vote on what counts as AI. Gives the three kinds, so the next part can say how the third kind produces text.
+
+| Page | Exact title | Nav label | The one idea | Form | Min | Sources | Map ideas |
+|---|---|---|---|---|---|---|---|
+| S1-T3-01 | Vote: which of these tools count as AI? | Vote: which tools are AI | Senses how loosely the room uses the word AI before the three kinds are taught | diagnostic_poll | 3 | [IBM, What is machine learning? for the spam filter] [course reading: the six tools and the sort] | Artificial intelligence |
+| S1-T3-02 | One widely used definition of an AI system | A widely used definition | Gives one defined reference point so the three kinds can be placed against it | text | 2 | [OECD.AI, definition of an AI system, official, strong] | Artificial intelligence |
+| S1-T3-03 | Three kinds of tools: rules, learned patterns, new content | Three kinds of tools | Sorts the six tools into three kinds and shows that some tools mix kinds | cards | 3 | [IBM, AI vs machine learning vs deep learning, vendor, indicative] [AWS and IBM, predictive against generative, vendor, indicative] [course reading: the three-way sort] | Rule-based software; Machine learning; Generative AI |
+| S1-T3-04 | Rules written by hand and patterns learned from examples | Rules and learned patterns | Contrasts hand-written rules with machine learning using the spam filter, and defines training data and model | table | 3 | [IBM, What is machine learning?, vendor, indicative] | Machine learning; Training data and model |
+| S1-T3-05 | A score predicts. An assistant writes. | A score predicts, an assistant writes | Separates predictive analytics from generative AI, and defines generative AI for use | table | 3 | [AWS, generative against predictive AI, vendor, indicative] [IBM, generative against predictive AI, vendor, indicative] [course reading: "a score predicts, an assistant writes"] | Predictive analytics; Generative AI; Score versus words |
+| S1-T3-06 | A chatbot is the surface | A chatbot is the surface | Separates the chat window from what sits behind it | diagram | 2 | [AWS, enterprise chatbot example, vendor, indicative] [course reading: a chatbot is an interface] | Chatbot |
+| S1-T3-07 | Learned patterns were already at work | AI already in the working day | Closes the placing part: learned-pattern software was at work long before 2022, and what 2022 added | text | 2 | [IBM, What is machine learning?] [AWS, predictive AI] [course reading: what 2022 added] | AI already in the working day |
+
+### Part 3. How text is produced (16 min)
+
+Links in from the three kinds. Explains how a model produces text, which sets up what the model sees and why it can be wrong.
+
+| Page | Exact title | Nav label | The one idea | Form | Min | Sources | Map ideas |
+|---|---|---|---|---|---|---|---|
+| S1-T4-01 | The suggestion bar as a bridge | The suggestion bar | Bridges from a familiar keyboard suggestion to what a language model does | table | 2 | [IBM, What are large language models?, vendor, indicative] [course reading: the suggestion bar as a bridge] | Next-text prediction; Score versus words |
+| S1-T4-02 | Tokens: the chunks a model reads and writes | Tokens | Defines token and shows the cut of a sentence in an interactive view | token view | 3 | [OpenAI Help Center, Understanding and counting tokens, vendor documentation, strong] [Microsoft Learn, Understanding tokens, vendor documentation, strong] | Token; Why tokens matter |
+| S1-T4-03 | Predict the ending | Predict the ending | Checks whether several continuations look plausible before the reveal of how a model picks | diagnostic_poll | 2 | [course reading: next-text prediction made visible] [IBM, What are large language models?, vendor, indicative] | Next-text prediction |
+| S1-T4-04 | The model picks a likely next token, adds it, and repeats | Pick, add, repeat | Shows next-token prediction as a loop, with schematic likelihoods for the poll sentence | chart | 3 | [IBM, What are large language models?, vendor, indicative] [schematic illustration, labelled] | Next-text prediction; Variation between runs |
+| S1-T4-05 | Large and small language models | Large and small language models | Defines large language model and small language model, with size as a relative idea | table | 3 | [IBM, What are large language models?, vendor, indicative] [IBM, What are small language models?, vendor, indicative] [course reading: gloss of parameter] | Large language model; Small language model |
+| S1-T4-06 | Plausible by construction, not checked | Plausible, not checked | States the first consequence: fluent output says nothing about support | text | 2 | [IBM, What are large language models?] [OpenAI, Why language models hallucinate] | Plausible, not checked |
+| S1-T4-07 | The same question can give different answers | Different answers each time | States the second consequence: the pick is not fixed, so answers vary between runs | text | 1 | [course reading: variation follows from picking among likely tokens] [IBM, What are large language models?] | Variation between runs |
+
+### Part 4. What the model sees and where it goes wrong (18 min)
+
+Links in from how text is produced. Shows what the model sees and where a fluent answer goes wrong, which makes the second moment matter.
+
+| Page | Exact title | Nav label | The one idea | Form | Min | Sources | Map ideas |
+|---|---|---|---|---|---|---|---|
+| S1-T5-01 | Assistant, model and provider | Assistant, model and provider | Separates assistant, model and provider, with dated examples of how providers sort their models | table | 2 | [Anthropic, Models overview, vendor documentation, strong, dated example] [OpenAI, Models, vendor documentation, strong, dated example] [Google, Gemini API models, vendor documentation, strong, dated example] [course reading: what lasts, from the three pages] | AI assistant; Provider and model family |
+| S1-T5-02 | What the model sees: one window | What the model sees | Shows that instructions, request and files share one window, and defines system prompt, prompt and context window | context window | 3 | [Microsoft Learn, Understanding tokens, vendor documentation, strong] [Anthropic, prompting best practices, vendor documentation, indicative] [course reading: system prompt wording] | Prompt; System prompt; Context window; What the model sees |
+| S1-T5-03 | Limits that follow from the window | Limits of the window | Teaches the four consequences of a fixed window: size, shared space, position and cost | text | 2 | [Microsoft Learn, Understanding tokens, strong] [Liu et al., Lost in the Middle, TACL 2024, peer-reviewed, strong for the tested models] [OpenAI Help Center, tokens, strong] | Context window; Why tokens matter |
+| S1-T5-04 | No lookup unless the tool is connected | No lookup unless connected | States that a model does not look facts up unless connected, and that it does not know the company's files unless they are supplied | text | 2 | [OpenAI, Why language models hallucinate, vendor research, indicative] [course reading: connected sources and citations need checking] | No lookup unless connected; Connected sources and citations |
+| S1-T5-05 | Hallucination: plausible but false | Hallucination | Defines hallucination and gives the reason it happens | text | 2 | [OpenAI, Why language models hallucinate, vendor research, indicative] | Hallucination |
+| S1-T5-06 | Which statements does the source support? | Spot the unsupported statement | Senses whether the room separates 'reads well' from 'is supported' on a constructed meeting summary | spot_the_flaw | 6 | [course reading: constructed minutes and summary, labelled] [OpenAI, Why language models hallucinate, vendor research, indicative] | Plausible, not checked; Hallucination |
+| S1-T5-07 | Showing steps is not proof | Showing steps is not proof | One recognise-only line on reasoning models | text | 1 | [IBM, What is a reasoning model?, vendor, indicative] | Reasoning models |
+
+### Part 5. The second moment: it acts (18 min)
+
+Links in from the checking part. Moves from a tool that writes to a tool that acts, and what stays with the person.
+
+| Page | Exact title | Nav label | The one idea | Form | Min | Sources | Map ideas |
+|---|---|---|---|---|---|---|---|
+| S1-T6-01 | Generative AI responds, then waits | It responds, then waits | Sets the starting point for the second moment: generative AI is reactive | text | 2 | [IBM, Agentic AI vs generative AI, vendor, indicative] [course reading: the two moments] | Autonomy |
+| S1-T6-02 | Agents work toward a goal across several steps | Agents work toward a goal | Defines AI agent, agentic AI and autonomy, and contrasts them with generative AI that waits | table | 3 | [IBM, Agentic AI vs generative AI, vendor, indicative] [course reading: autonomy gloss] | AI agent; Agentic AI; Autonomy |
+| S1-T6-03 | A scale of autonomy | A scale of autonomy | Gives the three-step scale used for the ranking item, and where the person decides on each step | diagram | 2 | [course reading: the three-step scale] [Anthropic AI Fluency course, vendor course, indicative, trainer reference only] | Autonomy |
+| S1-T6-04 | Two moments: it writes, then it acts | Two moments | Sets the two moments side by side and names what the person decides in each | table | 2 | [OpenAI, Introducing ChatGPT] [IBM, Agentic AI vs generative AI] [course reading: the two moments] | Two moments: it writes, then it acts; What agentic AI adds |
+| S1-T6-05 | Place five cases on the scale | Place five cases on the scale | Senses whether 'acts' is read as a change in who decides, using five everyday cases | compare_and_rank | 3 | [course reading: five constructed cases, labelled] [IBM, Agentic AI vs generative AI, vendor, indicative] | Autonomy; What stays with the person |
+| S1-T6-06 | What stays with the person | What stays with the person | States that the decision and the accountability stay with the person, with one constructed example | text | 2 | [course reading: what stays with the person; constructed example, labelled] | What stays with the person |
+| S1-T6-07 | Overseeing an agent in three questions | Overseeing an agent | Gives a plain three-step way to oversee an agent, with one everyday example | text | 2 | [course reading: three questions; constructed example] | Oversight of agents |
+| S1-T6-08 | Why this matters in a working day | Why this matters in a working day | Connects the two moments to the small decisions of a working day, without usage claims | text | 2 | [course reading: the three decisions] | Why it matters in a working day |
+
+### Part 6. Handoff (8 min)
+
+Links in from the second moment. Returns to the suggestion bar, answers the starting statements and hands over to Session 2.
+
+| Page | Exact title | Nav label | The one idea | Form | Min | Sources | Map ideas |
+|---|---|---|---|---|---|---|---|
+| S1-T7-01 | Every suggestion is accepted or rejected by a person | A suggestion, accepted or rejected | Returns to the suggestion bar and widens it to an agent's step | text | 2 | [course reading: the suggestion bar as a through-line] | The suggestion the person accepts |
+| S1-T7-02 | The five starting statements, answered | The five statements, answered | Answers the five starting statements, naming the part that answered each. No new vote | table | 3 | [design decision: no new vote] | Plausible, not checked; No lookup unless connected; Variation between runs; AI already in the working day |
+| S1-T7-03 | The same three ratings, again | Ratings again | Measures the change in confidence, comfort and literacy against the starting ratings | diagnostic_poll | 1 | [design decision] | none (measure) |
+| S1-T7-04 | What Session 2 adds | What Session 2 adds | Closes the session and sets up the question for Session 2 | text | 2 | [design decision: 4D deferred to Session 2; role questions moved to Session 5] | none (handoff) |
+
+## Ideas not on a page
+
+| Idea | Where it went |
+|---|---|
+| Deep learning | A trainer deep dive on the page "Three kinds of tools: rules, learned patterns, new content". No learner page. |
+| The tools compared | A trainer deep dive on the page "No lookup unless the tool is connected" and a handout. No learner page, to keep the six minutes of the checking item whole. |
+| Common questions about the role | Moved to Session 5 by the owner on 2026-12-17. |
+
+## The story by part
+
+The parts below carry the story, the wording and the sources behind each page. The page list above is the plan. Screens follow the page list.
 
 ## Part 0. Starting point (6 min, objective: baseline)
 

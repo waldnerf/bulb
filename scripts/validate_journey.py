@@ -178,7 +178,7 @@ def validate(journey_dir: Path, max_tier: int = 4) -> dict:
                     warnings.append(f"{md_path.name} interaction block type does not match interaction_type.")
             for sub in sub_needed:
                 if sub not in txt:
-                    warnings.append(f"{md_path.name} lacks subsection '{sub}' (word-for-word standard, see addie-develop/templates/screen.md).")
+                    warnings.append(f"{md_path.name} lacks subsection '{sub}' (word-for-word standard, see addie-develop/references/screen_templates.md).")
             m = re.search(r"^status:\s*[\"']?([a-zA-Z0-9_\-]+)", txt, re.MULTILINE)
             if m and m.group(1) in ("stale_upstream", "rework_late"):
                 warnings.append(f"{md_path.name} is in {m.group(1)} state.")
@@ -191,6 +191,15 @@ def validate(journey_dir: Path, max_tier: int = 4) -> dict:
     )
     reported_active_pct = round((interactive_screens / len(sp_rows)) * 100, 1) if sp_rows else 0.0
 
+    if max_tier >= 3 and (journey_dir / "modules").exists():
+        try:
+            import check_lineage
+            for sd in sorted((journey_dir / "modules").glob("S*")):
+                li, lw = check_lineage.check(journey_dir, sd.name)
+                issues.extend(li)
+                warnings.extend(lw)
+        except ImportError:
+            warnings.append("Lineage: scripts/check_lineage.py not found.")
     return {
         "valid": len(issues) == 0,
         "issues": issues,

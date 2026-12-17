@@ -14,6 +14,8 @@ status: draft                # draft | in_review | approved | stale
 method_done: "steps 1-2"     # what has been completed for this session
 inputs:                      # files read to produce this one
   - kb/frameworks_and_assessment.md
+lineage:                     # hashes of those inputs when this file was written; stamped by scripts/check_lineage.py --stamp
+  kb/frameworks_and_assessment.md: 3fa9c1d20b77
 updated: 2026-12-17
 ---
 ```
@@ -25,6 +27,7 @@ updated: 2026-12-17
 - **Sources:** every claim cites a link, a date and a type (primary, official, vendor, secondary, preprint, blog). The column "page opened" says yes or no. Only "yes" is quote-ready.
 - **Versioning:** before a file is rewritten, snapshot it with `scripts/sync_addie.py` into `history/<step_name>/` and log it in `versions.jsonl`.
 - **Review:** the owner's comments go to `reviews/comments.jsonl` with `--level session`, `--target-id <file stem>`, and `--late` if the step was approved. A stale upstream file marks every later file `stale`.
+- **Lineage:** a file is stale when an upstream file in `inputs` changed after it was stamped. Regenerate it, then stamp. The chain is concept map idea, page-list line, screen file, blueprint row.
 - **Language:** plain, short sentences, in the voice file's rules. Tables keep a cell to one idea.
 
 ## Step formats
@@ -59,11 +62,17 @@ Files: `addie/02_sequencing_<s>.md` and `addie/02_angle_<s>.md`
   - **Angles table:** Angle | Hook (in the voice) | Fits | Misses | Evidence | Risk | How the session returns to it
   - **Topic hooks table:** Topic | How it opens | Question it raises | Link from the previous topic
 
-### 5. Draft and checks
+### 5. Narrative with a page list, and checks
 Files: `addie/02_narrative_<s>.md` and `addie/02_narrative_<s>_checks.md`
-- **Narrative sections:** one block per beat, in order: Concepts · How it is told · Discovery moment · What it senses (if any interaction) · Wording in the voice · Trainer explanation · Deep dive · Source tags · Decisions · Open points
-- **Checks sections:** Voice · Fluff · Coverage (every idea in the map placed) · Density (ideas per minute) · Interaction share · Simulated audience read (`learner-panel` table and JSON) · Shortfalls
-- Rule: the draft opens with the front matter's `method_done` line.
+- **Narrative sections:** The arc (one line) · Minutes · Interactions table · one block per part (`## Part N. <part name> (<minutes> min, objective)`) · Decisions · Open points
+- **Each part block:** a short story paragraph (what the part does, how it links in from the previous part and out to the next) and a **Page list** table. Then, per part, the fields the page list cannot hold: discovery moment, what the interaction senses, trainer note, deep dive, source tags.
+- **Page list table, one line per future page, in order:** Page | Exact title | Nav label (40 characters at most) | The one idea | Form | Min | Sources
+  - **Exact title:** the page's final title. The screen file uses it as its heading, word for word. A title states the message and follows the voice file. A change to a title starts here, and the screen follows.
+  - **Form:** `text`, `table`, `cards`, `diagram`, `chart`, `chat example`, `token view`, `context window`, or the interaction type (`diagnostic_poll`, `spot_the_flaw`, `compare_and_rank` and so on).
+  - **Sources:** the source tags the page rests on, or `course reading`, `constructed`, `design decision`.
+  - The minutes of a part's pages sum to the part's minutes. The parts sum to the session budget.
+- **Checks sections:** Voice · Fluff · Coverage (every idea in the map on a page, or marked left out) · One idea per page · Density (ideas per minute) · Interaction share · Simulated audience read (`learner-panel` table and JSON) · Shortfalls
+- Rule: the draft opens with the front matter's `method_done` line. The page list is a gate: no screen is written until the owner approves it.
 
 ### 6. Owner's opinion
 Files: `addie/02_decisions_<s>.md` and entries in `reviews/comments.jsonl`
@@ -73,11 +82,11 @@ Files: `addie/02_decisions_<s>.md` and entries in `reviews/comments.jsonl`
 ### 7. Visuals
 File: `addie/02_visuals_<s>.md`
 Sections: Visual list · What must be built · Decisions · Open points
-- **Visual list:** Idea | Visual | What it must make clear | What the learner does with it | Interactive type (chart, diagram, step-through, explorer; never SVG alone) | Voice and accessibility check | App support (exists, to build) | Topic
+- **Visual list:** Page (exact title) | Idea | Visual | What it must make clear | What the learner does with it | Interactive type (chart, diagram, step-through, explorer; never SVG alone) | Voice and accessibility check | App support (exists, to build) | Topic
 
 ### 8. Blueprint update
 File: `addie/02_blueprint.xlsx` (Session rows), with the old version in `history/blueprint/`
-- Rewrite the Session rows to match the agreed draft: topics, minutes, hands-on type, primitives, outcomes. Run `scripts/sync_addie.py --cascade-from design`. The owner re-approves the session rows (Gate 2) before develop starts.
+- Rewrite the Session rows from the approved page list: one topic row per part and one primitive row per page, same order and minutes, plus outcomes. Run `scripts/sync_addie.py --cascade-from design`. The owner re-approves the session rows (Gate 2) before develop starts.
 
 ## What the tracker should show (not built yet)
 

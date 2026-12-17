@@ -10,6 +10,9 @@ inputs:
   - style/voice_and_style.md
   - packages/content-schema/src/index.ts
 updated: 2026-12-17
+lineage:
+  addie/02_narrative_s1.md: 04f30be62bf7
+  style/voice_and_style.md: be7f0e6da8a2
 ---
 
 # Session 1 visuals: AI in context

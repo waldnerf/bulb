@@ -11,7 +11,9 @@
 
 ## Working method
 - Before drafting or changing course content, read the journey's knowledge base and voice file, trace facts to sources, and benchmark how comparable courses teach the same idea. Agree the method with the owner, then draft, then ask for opinions in chat with numbered choices.
-- The method has seven steps, in order, for every session: concept map, benchmark, evidence, sequencing and angle (the `storyteller` agent proposes the hook), draft with checks and a simulated audience read, the owner's opinion, then visuals (full text in the `addie-design` skill, Phase C). Stop after each step and wait for the owner's go. Do not draft or reorder content until the concept map, benchmark and evidence files exist. Every draft starts with a status line naming the steps done.
+- The method has eight steps, in order, for every session: concept map, benchmark, evidence, sequencing and angle (the `storyteller` agent proposes the hook), the narrative with a page list and checks plus a simulated audience read, the owner's opinion on that page list, visuals, then the blueprint rows (full text in the `addie-design` skill, Phase C). Stop after each step and wait for the owner's go. Do not draft or reorder content until the concept map, benchmark and evidence files exist. Every draft starts with a status line naming the steps done.
+- The narrative holds one line per future page. The title on that line is the exact title of the page. The owner approves the page list before any screen text exists. Develop builds exactly those pages, one markdown file per page, with the structure of its form (`.claude/skills/addie-develop/references/screen_templates.md`). Develop never decides the page split.
+- Every output is tied to the one before: concept-map idea, page-list line, screen file, blueprint row, visual. Run `python3 scripts/check_lineage.py --journey ./journeys/<slug>` before and after each generation. When an upstream file changes, the later files are stale and are regenerated, never patched by hand.
 - Do not create claude.ai artifacts or docs unless asked. Keep drafts in the repository.
 
 ## Secrets
