@@ -11,8 +11,9 @@ Built 2026-12-17 from web search excerpts. Full documents were not opened; check
 | [s3_documents_models.md](s3_documents_models.md) | S3 | Long documents, tokens and context windows, scans and images, model differences |
 | [s4_judgment_responsible_use.md](s4_judgment_responsible_use.md) | S4 | How AI errors look, automation bias, delegation and the jagged frontier, data and accountability |
 | [s5_own_work_and_confidence.md](s5_own_work_and_confidence.md) | S5 | Transfer, calibrated confidence, fear and comfort, commitments |
+| [course_benchmark.md](course_benchmark.md) | All | What Coursera and Udemy AI-literacy courses teach, patterns, and what it means for Variant B |
 | [frameworks_and_assessment.md](frameworks_and_assessment.md) | All | Frameworks to be familiar with and how to assess |
 
 Reports to download by hand (registration or paywall): [reports_to_download.md](reports_to_download.md). Save them in `kb/reports/` and ask for an ingest.
 
-Refinements drawn from this KB are recorded in `addie/02_design_options.md` under "Refinement 2".
+Refinements drawn from this KB are recorded in `addie/02_design_options.md` under "Refinement 2" and "Refinement 3" (course benchmark).

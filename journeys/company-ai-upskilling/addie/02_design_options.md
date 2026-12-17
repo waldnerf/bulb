@@ -108,3 +108,19 @@ Status: draft, for reaction. Source: `kb/` (index in `kb/00_index.md`). The prim
 | S5 | Add the 30 and 60 day follow-up pulse to the plan; keep S5 almost entirely practice on own tasks | Spacing and transfer evidence; fear reduction is a hypothesis (kb/s5) |
 
 Evidence gaps carried forward: no insurance-document accuracy data, no employee-workshop trial on fear reduction, no source that states in terms what staff may type into a chatbot (the data rule is an inference from GDPR principles).
+
+## Refinement 3 — Course benchmark (Coursera, Udemy)
+
+Source: [kb/course_benchmark.md](../kb/course_benchmark.md). Search excerpts only.
+
+**What the market teaches:** four families in nearly every course (how it works and limits; prompting; use cases; responsible use). Courses are short (1 to 6 hours), mostly self-paced, with little practice on learners' own work and rare assessment. Verification of output and delegation judgment are thin outside the 4D course.
+
+**Effect on Variant B:** no coverage gap; the structure is confirmed. Proposed tweaks, for the owner's reaction:
+1. S2: add a simple, repeatable "how to ask" routine (context, task, format, constraints, example).
+2. S1: a short orientation on what assistants are and how they differ from search and other tools, with no tool-specific tutorials.
+3. S3: treat image-to-text and long documents as one block with a scan or photo exercise; keep model differences to what changes for the learner.
+4. S4: protect time for planted-error spotting and the delegation sort; these are the differentiators.
+5. Whether to use the 4Ds as visible labels remains open.
+
+Status: proposed, not yet reacted to by the owner.
+
