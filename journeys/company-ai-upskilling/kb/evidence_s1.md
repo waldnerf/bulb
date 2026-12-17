@@ -3,8 +3,8 @@ session: S1
 step: 3
 step_name: evidence
 rev: v1
-status: draft
-method_done: "steps 1-3 (evidence partly complete)"
+status: in_review
+method_done: "steps 1-3 (evidence complete except four ideas)"
 inputs:
   - addie/02_concept_map_s1.md
   - kb/course_benchmark.md
@@ -77,9 +77,10 @@ Each claim below was read on the page on 2026-12-17 unless the column says other
 
 | Date | Question | Choice | Consequence |
 |---|---|---|---|
+| 2026-12-17 | Is "Automation, Augmentation and Agency" (AI Fluency course) a usable way to teach autonomy? | Yes, okay to use | Autonomy ideas may use it, labelled as that course's framing. |
+| 2026-12-17 | Do the course's own readings stay (what generative AI changed, what agentic AI adds, a chatbot is an interface)? | Yes, they stay, labelled as the course's own reading | No further sourcing needed for those three. |
 | 2026-12-17 | Which providers does the models example use? | Anthropic, Google and OpenAI, as dated examples | Two more hosts allowed (`developers.openai.com`, `aistudio.google.com`); evidence rows added for all three. |
 
 ## Open points for the owner
 
-1. Is "Automation, Augmentation and Agency" a useful way to teach autonomy, or too tied to one vendor's course?
-2. Do the course's own readings ("what generative AI changed", "what agentic AI adds", "a chatbot is an interface") stay, labelled as such?
+1. Four ideas still lack a plain-language source: what stays with the person, common questions about the role, the plain meaning of system prompt, and a plain definition of large language model (the IBM page was not opened). Search for them now, or label them as the course's own wording?
