@@ -4,7 +4,7 @@ step: 1
 step_name: objectives-and-concept-map
 rev: v1
 status: draft
-method_done: "steps 1-2"
+method_done: "steps 1-4"
 inputs:
   - kb/frameworks_and_assessment.md
   - kb/s1_ai_in_context.md
@@ -86,13 +86,17 @@ Objective numbers show which objective each idea serves. "Found in" is a pointer
 | What generative AI changed | Anyone can work with language tasks by asking in plain words. The output is new content, not a score. It arrives fluent, without a check. | Generative AI, AI assistant, Plausible, not checked | 1, 2 | Target | 9 | **Not found** as one claim; the owner's framing |
 | What agentic AI adds | The step from answering to acting: more done for the person, more that can go wrong unseen. | Agentic AI, What generative AI changed | 3 | Target | 12 | **Not found** as one claim |
 | Why it matters in a working day | Where the learner meets these tools in their own work and what they now decide. | What generative AI changed, What agentic AI adds, What stays with the person | 3 | Target | 13 | Needs role evidence from the analysis |
+| AI already in the working day | Spam filters, search and phone suggestions are AI the learner already meets, mostly as rules, scores or recommendations. | Rule-based software, Machine learning | 1 | Enabling | 3 | Course reading; examples to confirm in the starting poll |
+| Score versus words | Predictive analytics outputs a score. A language model outputs words, one after another. The bridge between the two. | Predictive analytics, Next-text prediction | 1, 2 | Enabling | 8 | Course reading |
+| The suggestion the person accepts | Every suggestion, from a phone keyboard to an agent's step, is accepted or rejected by a person. The closing idea. | What stays with the person, Autonomy | 3 | Target | 11 | Course reading |
+| Two moments: it writes, then it acts | Late 2022: the tool starts to write. Now: the tool starts to act. | What generative AI changed, What agentic AI adds | 3 | Target | 13 | Course reading; moment two needs a source |
 
-36 ideas. Every idea serves an objective, except deep learning, which stays a trainer deep dive.
+40 ideas. Every idea serves an objective, except deep learning, which stays a trainer deep dive.
 
 ## What the map shows
 
-- **Objective 2 carries 20 of the 36 ideas.** It is the heart of the session and the part most at risk of overload. Step 4 must decide how it is split and paced.
-- **Four ideas have no source yet:** system prompt, provider and model family, what generative AI changed, what agentic AI adds. The first two need research. The last two are the owner's framing, to be sourced or labelled as the course's own reading.
+- **Objective 2 carries 21 of the 40 ideas.** It is the heart of the session and the part most at risk of overload. Step 4 must decide how it is split and paced.
+- **Ideas with no source yet:** system prompt, provider and model family, what generative AI changed, what agentic AI adds. The first two need research. The last two are the owner's framing, to be sourced or labelled as the course's own reading.
 - **The arc reads in order:** place it (objective 1), see how it works and what it sees (objective 2), see what changes next (objective 3). The "why it matters" idea closes the session.
 - **Session 3 overlap:** tokens and the context window appear in both Session 1 and the Session 3 note. Session 1 gives the idea. Session 3 keeps the long-document habits.
 

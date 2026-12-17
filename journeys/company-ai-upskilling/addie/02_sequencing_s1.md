@@ -3,8 +3,8 @@ session: S1
 step: 4
 step_name: sequencing-and-angle
 rev: v1
-status: draft
-method_done: "steps 1-3; step 4 in progress (angle file pending from the storyteller agent)"
+status: in_review
+method_done: "steps 1-4"
 inputs:
   - addie/02_concept_map_s1.md
   - kb/evidence_s1.md
@@ -46,6 +46,20 @@ Dependencies from the map set what can come before what. The language model need
 
 Interactive share is informational: about 12 to 18 minutes of 90, set later in the draft.
 
+## Chosen order: C, with part 2 split
+
+| Part | Objective | Minutes | Mostly |
+|---|---|---|---|
+| 0. Starting point | baseline | 6 | Interactive (poll) |
+| 1. The first moment: it writes | 1, 2 | 6 | Teaching |
+| 2. Place it: which tools are AI, and which kind | 1 | 18 | Teaching, one vote |
+| 3. How text is produced | 2 | 16 | Teaching |
+| 4. What it sees and what follows | 2 | 18 | Teaching, one check |
+| 5. The second moment: it acts | 3 | 18 | Teaching, one sort |
+| 6. Handoff | all | 8 | Teaching |
+
+Total 90 minutes. A pause falls between parts 3 and 4.
+
 ## Dependency check for option C
 
 - Place it (18 min) holds ideas of layers 0 to 6 and the tools compared (layer 11). The tools compared depends on the assistant and on connected sources. It moves to the end of "how a model works", where its prerequisites are taught. This is the one idea that cannot stay in its part.
@@ -56,7 +70,7 @@ Interactive share is informational: about 12 to 18 minutes of 90, set later in t
 
 | Date | Question | Options | Choice | Consequence |
 |---|---|---|---|---|
-| (pending) | Which order? | A, B, C | | |
+| 2026-12-17 | Which order? | A, B, C | C, hook then ladder; part 2 split in two with a pause | The angle is A (the first moment, then the second). Part 2 becomes "how text is produced" (16 min) and "what it sees and what follows" (18 min). |
 
 ## Open points for the owner
 
