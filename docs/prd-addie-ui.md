@@ -1,6 +1,6 @@
 # PRD: ADDIE Tracker UI
 
-Status: Draft v1 · Owner: trainer/instructional designer · Scope: the localhost UI that sits on top of the ADDIE pipeline (`pipeline/`)
+Status: Draft v2 (decisions: filesystem persistence, always-iterable versioning, review-gated progression) · Owner: trainer/instructional designer · Scope: the localhost UI that sits on top of the ADDIE pipeline (`pipeline/`)
 
 ## 1. Problem & goal
 
@@ -45,6 +45,24 @@ Rules: cascades never overwrite content; a prior version is snapshotted (`histor
 
 **Iteration loop:** comment on `S2.T1` → *Apply Feedback* → `S2.T1` = `changes_needed`, `S2-02`/`S2-03` = `stale_upstream`, badges update → re-run `addie-design` → approve → re-run `addie-develop` (only flagged screens) → resolve comment → final sign-off.
 
+## 5b. Versioning, iteration & phase progression (decided)
+
+**Persistence:** the journey folder on the local file system is the only store. No database, no cloud. The UI runs on localhost and reads/writes that folder through a small local server (same scripts as the CLI).
+
+**Versioning:** every artifact (analysis, design options, blueprint, screen plan, each screen file, persona, eval notes) carries a `rev` (`v1`, `v2`, …). Before any change the previous state is snapshotted to `history/` and logged in `versions.jsonl` with sha256, reason and author. History is append-only; nothing is deleted. The UI offers per-artifact history, side-by-side diff between revs, and **restore** (restore creates a new rev; it never rewinds).
+
+**Iteration is never locked:** a validated gate does not freeze its tier. Any tier can be revised at any time. A revision creates a new rev, records the gate as "approved at v*N*, superseded", returns the artifact to `in_review`, and fires the cascade to descendants (`stale_upstream`, never overwritten). Late changes carry `timing: "late_feedback"` + `target_rev`.
+
+**Progression rule:** a tier may start only when its parent tier is **under review** (`in_review`) or `approved` at a pinned rev. `draft` or `changes_needed` parents block the next phase. Approval is therefore a sign-off, not a prerequisite for starting work, so creative work stays fast. Each child records the parent rev it was built on (`parent_hash`); if the parent later changes, the child is flagged stale rather than blocked.
+
+| Tier state | Meaning | Can next tier start? |
+|---|---|---|
+| `draft` | Being authored | No |
+| `in_review` | Submitted for human review | **Yes** |
+| `approved` | Signed off at a rev | Yes |
+| `changes_needed` | Reviewer asked for changes | No, until back in review |
+| `stale_upstream` | Parent changed after this was built | N/a (flagged for rework) |
+
 ## 6. Data contracts (strict where it matters)
 
 **T2 `02_blueprint.xlsx`** (required): `session_id · title · session_budget_min · suggested_break_min (optional) · new_skills · learning_outcomes · topic_id · topic_name · core_content · topic_duration_min · status · feedback`. Check: `sum(topic_duration_min)` vs `session_budget_min` per session.
@@ -77,15 +95,20 @@ When a parent change invalidates children, the session row shows an amber pill (
 - Each comment shows its tier badge (T1–T4), target, format, timing, and resolution status.
 - *Apply Feedback* runs the cascade (equivalent to `sync_addie.py --cascade-from …`) and refreshes badges.
 
-### 7.5 Gates
-Approve/reopen a gate from the UI; approving records who/when. Reopening a gate raises a cascade banner on its children rather than deleting anything.
+### 7.5 Gates & progression
+- Each tier has a **Submit for review** action (`draft` → `in_review`), which is what unlocks the next phase, and a separate **Approve** sign-off (records who/when/rev).
+- Next-phase actions are disabled with the reason shown ("S2 blueprint is still draft") when the parent is `draft` or `changes_needed`.
+- Editing an approved or in-review tier is always allowed: it creates a new rev, shows "approved at v2, now v3", and raises the cascade banner on children.
+
+### 7.8 Version history
+Per-artifact timeline of revs (who, when, reason), diff between any two revs, and restore-as-new-rev. Cascade-created snapshots are labelled so you can see why a rev exists.
 
 ### 7.6 Tier 4 drawer
 Side-by-side view of the four sections for a screen, with the three-question persona check (credibility, clarity & load, action & feedback) logged as `persona_check` comments.
 
 ### 7.7 Behaviour constraints
-- Runs on localhost, reading the journey folder directly; no database.
-- UI writes are limited to: comments, status changes, gate approvals, cascade application. Content edits happen through the skills.
+- Runs on localhost, reading and writing the journey folder directly (local file system only); no database, no cloud.
+- UI writes are limited to: comments, status changes, submit/approve actions, restore, cascade application. Content is authored through the skills; every UI write snapshots first.
 - Every write goes through the same scripts as the CLI so UI and CLI never disagree.
 
 ## 8. Backend / pipeline requirements
@@ -93,7 +116,8 @@ Side-by-side view of the four sections for a screen, with the three-question per
 1. Single cascade implementation (`scripts/sync_addie.py`, or a `sync_cascade.py` wrapper) used by both CLI and UI.
 2. Write `parent_hash` on T4 files at develop time; validator reports mismatches as `stale_upstream`.
 3. `validate_journey.py` enforces the required columns, status vocabularies, four-section structure, and topic/screen reference integrity; budget and active-ratio checks stay warnings.
-4. Gate state stored in the journey (proposed: `gates.json`) and versioned like other artifacts.
+4. Gate state (`submitted`/`approved` per tier with rev, who, when) stored in the journey as `gates.json`, versioned like other artifacts.
+4b. Skills check the progression rule on start: refuse (with a one-line reason) if the parent tier is `draft` or `changes_needed`; otherwise proceed and pin the parent rev.
 5. Exporter (`export_web.py`) includes status, `upstream_state`, comment counts, and gate state so the UI needs no extra parsing.
 
 ## 9. Acceptance criteria
@@ -104,7 +128,10 @@ Side-by-side view of the four sections for a screen, with the three-question per
 4. Editing a topic outside the UI makes dependent screens show stale via `parent_hash`.
 5. After re-running `addie-develop`, only flagged screens change, each gets a `resolution_note`, and flags clear pending sign-off.
 6. The status strip's budget numbers equal the sums computed from the sheets; the active ratio is never a blocking error.
-7. No UI action deletes history; every status change is snapshotted.
+7. No UI action deletes history; every status change and restore is snapshotted as a new rev.
+8. Revising a tier whose gate was approved succeeds, creates a new rev, and flags exactly the dependent descendants stale.
+9. `addie-develop` refuses to start while the blueprint is `draft`, and starts normally once it is `in_review`.
+10. Restoring v1 of a screen yields v(N+1) with v1's content; v2..vN remain in history.
 
 ## 10. Gaps vs. the current implementation
 
@@ -117,10 +144,16 @@ Side-by-side view of the four sections for a screen, with the three-question per
 | T3 `title` | `screen_title` | Rename |
 | Tracker UI is read/write on localhost | Current app is read-only, static | Needs a small local server for write actions |
 | `sync_cascade.py` | Cascade lives in `sync_addie.py --cascade-from` | Keep one script; alias if wanted |
-| Gates | Not modelled | Add `gates.json` |
+| Gates & progression rule | Not modelled | Add `gates.json` and skill preflight check |
+| Revs on all artifacts | Snapshots exist for some; `rev` columns in sheets, none in analysis/options | Version every artifact uniformly |
+| History/diff/restore UI | None | New |
 | Tier 1 cascade → `needs_review` | Not implemented | Add to cascade |
 
-## 11. Open questions
-1. Should reviewers without Claude be able to comment through the UI alone (needs the local server) or only via Excel/JSONL?
-2. Per-journey UI copies (current design) vs one shared tracker: where should the write server live?
-3. Is gate approval a hard block (skills refuse to proceed past an unapproved gate) or a visible convention?
+## 11. Decisions & remaining questions
+
+Resolved: persistence is the local file system; every artifact is versioned and iterable after validation; the next phase requires the parent to be under review.
+
+Remaining:
+1. Reviewers without Claude: comment via the local UI only, or also via Excel/JSONL import?
+2. Local server: one shared tracker serving all journeys, or each journey's `ui/` carrying its own?
+3. Should Approve be restricted to the owner, or can any reviewer approve?
