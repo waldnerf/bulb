@@ -122,3 +122,11 @@ textarea, input { font: inherit; color: inherit; background: var(--bg); border: 
 .bar2 { display: grid; grid-template-columns: 7rem 1fr 3rem; align-items: center; gap: .6rem; margin: .25rem 0; font-size: .9rem; }
 .bar2 i { display: block; height: .6rem; background: var(--text); border-radius: 999px; min-width: 2px; } .bar2 b { text-align: right; font-variant-numeric: tabular-nums; }
 .kpis .note { margin-top: .6rem; }
+
+/* Scratchpad */
+.drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(26rem, 100%); background: var(--bg); box-shadow: -1px 0 0 var(--line), -8px 0 24px rgba(0,0,0,.06); padding: 1rem 1.25rem; overflow: auto; z-index: 10; display: flex; flex-direction: column; gap: .75rem; }
+.page .drawer { position: static; width: 100%; box-shadow: var(--lift); border-radius: var(--radius-lg); }
+.drawerhead { display: flex; justify-content: space-between; align-items: center; } .drawerhead h3 { margin: 0; }
+.drawer textarea { min-height: 12rem; flex: 1; }
+.printable { display: none; }
+@media print { body * { visibility: hidden; } .printable, .printable * { visibility: visible; } .printable { display: block; position: absolute; left: 0; top: 0; width: 100%; } .printable pre { white-space: pre-wrap; font-family: inherit; } }

@@ -4,6 +4,7 @@ import { mergeKey, type Key } from "../lib/keys";
 import { fetchKey } from "../lib/privateStore";
 import { recordResponse, type Tally } from "../lib/responses";
 import { useAuth } from "../lib/auth";
+import { addCommitment } from "../lib/pad";
 
 type Submit = (payload: Record<string, unknown>) => void;
 
@@ -127,7 +128,7 @@ function Commit({ p, onSubmit }: { p: P<"commitment_card">; onSubmit: Submit }) 
     <div className="card"><p><em>Example: {p.example}</em></p>
       <label>{p.habit_prompt}<input value={h} onChange={(e) => setH(e.target.value)} disabled={done} /></label>
       <label>{p.trigger_prompt}<input value={t} onChange={(e) => setT(e.target.value)} disabled={done} /></label>
-      {!done ? <button type="button" className="primary" disabled={!h.trim() || !t.trim()} onClick={() => { setDone(true); onSubmit({ habit: h, trigger: t }); }}>Save my commitment</button> : <Why>{p.after_submit_text ?? "Saved."}</Why>}
+      {!done ? <button type="button" className="primary" disabled={!h.trim() || !t.trim()} onClick={() => { setDone(true); onSubmit({ habit: h, trigger: t }); addCommitment(h, t); }}>Save my commitment</button> : <Why>{p.after_submit_text ?? "Saved."}</Why>}
     </div>
   );
 }
