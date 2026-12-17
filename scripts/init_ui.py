@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scaffold a self-contained web UI inside a journey: journeys/<slug>/ui/
 
-Copies the app template from ../apps/web and the content schema from
+Copies the app template from ./apps/training and the content schema from
 ../packages/content-schema, and points the UI at the journey's own export
 (journeys/<slug>/dist/web/, written by `export_web.py --journey ...`).
 
@@ -10,8 +10,8 @@ Usage: python3 scripts/init_ui.py --journey ./journeys/<slug> [--force]
 import argparse, json, shutil, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-APP, SCHEMA = ROOT / "apps" / "web", ROOT / "packages" / "content-schema" / "src" / "index.ts"
+ROOT = Path(__file__).resolve().parents[1]
+APP, SCHEMA = ROOT / "apps" / "training", ROOT / "packages" / "content-schema" / "src" / "index.ts"
 SKIP = shutil.ignore_patterns("node_modules", "dist", "package.json", "tsconfig.json", "vite.config.ts")
 
 VITE = '''import { defineConfig } from "vite";
@@ -39,7 +39,7 @@ def main() -> int:
     if not (j / "journey.yaml").exists():
         print(f"error: {j}/journey.yaml not found", file=sys.stderr); return 1
     if not APP.exists() or not SCHEMA.exists():
-        print(f"error: UI template not found under {ROOT} (need apps/web and packages/content-schema)", file=sys.stderr); return 1
+        print(f"error: UI template not found under {ROOT} (need apps/training and packages/content-schema)", file=sys.stderr); return 1
     ui = j / "ui"
     if ui.exists() and not a.force:
         print(f"ui/ already exists in {j}; use --force to overwrite"); return 0

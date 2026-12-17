@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Contract between the ADDIE pipeline (producer: pipeline/scripts/export_web.py)
+ * Contract between the ADDIE pipeline (producer: scripts/export_web.py)
  * and the web app (consumer). Section fields are Markdown strings.
  */
 export const ScreenSchema = z.object({

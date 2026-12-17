@@ -2,7 +2,7 @@
 """Export ADDIE journeys to the web-app contract: content/journeys/<slug>.json.
 
 Usage: python3 scripts/export_web.py [--journey ./journeys/<slug>]   (one journey -> its dist/web/)
-       python3 scripts/export_web.py [--journeys ./journeys] [--out ../content/journeys]   (all -> shared app)
+       python3 scripts/export_web.py [--journeys ./journeys] [--out ./content/journeys]   (all -> shared app)
 Contract is defined in packages/content-schema (JourneySchema).
 """
 import argparse, json, re
@@ -62,7 +62,7 @@ def export(journey: Path) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--journeys", default="./journeys")
-    ap.add_argument("--out", default="../content/journeys")
+    ap.add_argument("--out", default="./content/journeys")
     ap.add_argument("--journey", help="Export one journey dir to <journey>/dist/web/ (feeds its own ui/)")
     a = ap.parse_args()
     if a.journey:

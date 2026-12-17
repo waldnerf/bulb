@@ -5,5 +5,5 @@ dist/
 !.env.example
 *.log
 .DS_Store
-pipeline/**/__pycache__/
-pipeline/.venv/
+__pycache__/
+.venv/
