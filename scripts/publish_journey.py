@@ -152,6 +152,25 @@ def parse_mock(src: str, labels: list) -> dict:
     return {"kind": "mock", "tag": tag, "rows": rows, "callouts": callouts}
 
 
+def parse_xychart(src: str, gid: str) -> dict:
+    """mermaid xychart-beta with one bar series."""
+    if re.search(r"^\s*line\s*\[", src, re.M):
+        raise PublishError(f"chart {gid}: line series are not supported, use bar")
+    title = re.search(r'title\s+"([^"]+)"', src)
+    xs = re.search(r"x-axis\s*\[(.*?)\]", src, re.S)
+    y = re.search(r'y-axis\s*"([^"]+)"\s*(-?\d+(?:\.\d+)?)\s*-->\s*(-?\d+(?:\.\d+)?)', src)
+    bars = re.findall(r"^\s*bar\s*\[(.*?)\]", src, re.M)
+    if not (xs and y and len(bars) == 1):
+        raise PublishError(f"chart {gid}: expected x-axis [..], y-axis \"label\" min --> max and one bar [..]")
+    x = [(q or u).strip() for q, u in re.findall(r'\s*(?:"([^"]*)"|([^,]+?))\s*(?:,|$)', xs.group(1)) if (q or u).strip()]
+    vals = [float(v) for v in bars[0].split(",") if v.strip()]
+    if len(x) != len(vals):
+        raise PublishError(f"chart {gid}: {len(x)} x labels but {len(vals)} bar values")
+    ttl = title.group(1) if title else ""
+    return {"kind": "bar_chart", "title": ttl, "x": x, "yLabel": y.group(1), "yMin": float(y.group(2)), "yMax": float(y.group(3)),
+            "values": vals, "schematic": "schematic" in ttl.lower()}
+
+
 def build_graphic(g: dict, screen: str) -> tuple:
     """Return (spec_or_None, inline_html_or_None)."""
     for k in ("id", "kind", "alt", "source"):
@@ -170,8 +189,10 @@ def build_graphic(g: dict, screen: str) -> tuple:
         if src.lstrip().startswith("|"):
             head, rows = parse_table(src)
             spec = {"kind": "figure_cards", "columns": head, "cards": [dict(zip(head, r)) for r in rows]}
+        elif src.lstrip().startswith("xychart"):
+            spec = parse_xychart(src, gid)
         else:
-            raise PublishError(f"{screen}: chart {gid}: unsupported source (use a markdown table for figure cards)")
+            raise PublishError(f"{screen}: chart {gid}: unsupported source (use a markdown table for figure cards or a mermaid xychart-beta bar chart)")
     else:
         raise PublishError(f"{screen}: graphic {gid}: unsupported kind '{kind}'")
     spec.update({"id": gid, "alt": alt})

@@ -46,7 +46,7 @@ export type Journey = z.infer<typeof JourneySchema>;
 const Id = z.string().min(1);
 
 /** Interactive graphics. Rendered by the app as live components, never as SVG. */
-export const GraphicSchema = z.discriminatedUnion("kind", [
+const GraphicUnion = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("diagram"),
     id: Id,
@@ -65,6 +65,18 @@ export const GraphicSchema = z.discriminatedUnion("kind", [
     callouts: z.array(z.object({ target: z.string(), note: z.string() })),
   }),
   z.object({
+    kind: z.literal("bar_chart"),
+    id: Id,
+    alt: z.string().min(1),
+    title: z.string(),
+    x: z.array(z.string()).min(1),
+    yLabel: z.string(),
+    yMin: z.number(),
+    yMax: z.number(),
+    values: z.array(z.number()).min(1),
+    schematic: z.boolean(),
+  }),
+  z.object({
     kind: z.literal("figure_cards"),
     id: Id,
     alt: z.string().min(1),
@@ -72,6 +84,11 @@ export const GraphicSchema = z.discriminatedUnion("kind", [
     cards: z.array(z.record(z.string())).min(1),
   }),
 ]);
+
+export const GraphicSchema = GraphicUnion.refine(
+  (g) => g.kind !== "bar_chart" || (g.x.length === g.values.length && g.yMax > g.yMin),
+  "bar_chart needs one value per label and yMax above yMin",
+);
 
 const Feedback = z.object({ mode: z.literal("authored") }).passthrough();
 // senses, trainer_use and feedback are trainer-only and live in the private part, so they are optional here

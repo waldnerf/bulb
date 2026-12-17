@@ -113,9 +113,10 @@ Interactive, built from HTML and CSS, keyboard operable, with alt text from the 
 | `diagram` | mermaid flowchart | Click or focus a node: highlights linked nodes, shows detail or outgoing links; loops and return arrows shown |
 | `mock` | screenshot-mock | Chat or document mock-up with tappable callouts that open a note |
 | `figure_cards` | chart from a markdown table | Tap a card to reveal the measure and source |
+| `bar_chart` | mermaid `xychart-beta` with one `bar` series | HTML bars, one button per bar; select to read the value. A chart titled “schematic” shows shape only, no numbers |
 | table | markdown table | Plain HTML table |
 
-Chart sources not yet supported (mermaid `xychart` in Sessions 3 and 4) stop the publisher until a component exists. Reduced motion is respected. On the stage display, graphics render at presentation size without hover dependence.
+Line series and other chart sources stop the publisher until a component exists. Reduced motion is respected. On the stage display, graphics render at presentation size without hover dependence.
 
 ## 7. Functional requirements
 
@@ -212,7 +213,7 @@ Also ruled: Vercel plus Supabase; Supabase free plan for now.
 | 1 **Done** | Learner, stage and trainer cockpit on package v2 with local sync (one browser): generated navigation panel with time per topic, timer, timestamped script cues, KPI, deep dive and cue panes, connected count, start and end. The Reveal button waits for phase 3 (no responses yet). D1 done | n/a |
 | 2 **Code done, not yet tested live** | Schema, row-level security and reveal function pass 25 database tests (`npm run test:db`). The app has magic-link sign-in, role gating, session rows, a Realtime channel on `session_state`, Presence for the connected count, and reconnect by polling. Without project keys it runs in local mode. The live project is untested: it needs the migration run in the Supabase SQL editor and the anon key in the app's environment | 1 to 2 for live testing |
 | 3 **Done in local mode, backend path written** | Responses captured per learner and shown live to the trainer (submitted share, option distribution); Reveal publishes the group result to learners and the stage display; private content and keys split from the learner bundle; trainer-only `senses` and `trainer_use` shown in the KPI pane. With a backend the same flow uses `responses`, `content_private` and `reveal_feedback` (untested live) | 1 for live testing |
-| 4 | Scratchpad and export, admin tables, assignments, theme tokens | 3 to 4 |
+| 4 **Part done** | Scratchpad with autosave, commitments, Markdown export and print to PDF is built (local storage, and the `scratchpads` table with a backend). Still to do: admin tables, assignments, theme tokens | 2 |
 | 5 | Remaining primitives, chart component, accessibility pass, 100-attendee rehearsal | 3 to 4 |
 
 ## 17. Acceptance criteria (MVP)

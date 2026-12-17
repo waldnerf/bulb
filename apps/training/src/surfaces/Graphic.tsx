@@ -75,10 +75,34 @@ function Cards({ g }: { g: Of<"figure_cards"> }) {
   );
 }
 
+/** Bar chart built from HTML bars (no SVG). Select a bar to read its value; a schematic chart shows shape only, never numbers. */
+function Bars({ g }: { g: Of<"bar_chart"> }) {
+  const [sel, setSel] = useState<number | null>(null);
+  const pct = (v: number) => Math.max(2, Math.round(((v - g.yMin) / (g.yMax - g.yMin)) * 100));
+  return (
+    <figure className="gbars">
+      {g.title && <figcaption>{g.title}</figcaption>}
+      <div className="gplot" role="group" aria-label={g.alt}>
+        <span className="gy">{g.yLabel}</span>
+        {g.x.map((label, i) => (
+          <button key={label} type="button" className={`gbar${sel === i ? " on" : ""}`} aria-pressed={sel === i}
+            aria-label={g.schematic ? label : `${label}: ${g.values[i]}`} onClick={() => setSel(sel === i ? null : i)}>
+            <span className="gval">{g.schematic ? (sel === i ? "selected" : "") : g.values[i]}</span>
+            <span className="gcol" style={{ height: `${pct(g.values[i])}%` }} />
+            <span className="glab">{label}</span>
+          </button>
+        ))}
+      </div>
+      {g.schematic && <small>Schematic: the shape of the effect, not measured values.</small>}
+    </figure>
+  );
+}
+
 export function GraphicView({ graphic }: { graphic: Graphic }) {
   switch (graphic.kind) {
     case "diagram": return <Diagram g={graphic} />;
     case "mock": return <Mock g={graphic} />;
     case "figure_cards": return <Cards g={graphic} />;
+    case "bar_chart": return <Bars g={graphic} />;
   }
 }

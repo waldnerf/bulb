@@ -130,3 +130,13 @@ textarea, input { font: inherit; color: inherit; background: var(--bg); border: 
 .drawer textarea { min-height: 12rem; flex: 1; }
 .printable { display: none; }
 @media print { body * { visibility: hidden; } .printable, .printable * { visibility: visible; } .printable { display: block; position: absolute; left: 0; top: 0; width: 100%; } .printable pre { white-space: pre-wrap; font-family: inherit; } }
+
+/* Bar chart */
+.gbars { margin: 1rem 0; } .gbars figcaption { font-weight: 600; margin-bottom: .5rem; }
+.gplot { position: relative; display: flex; align-items: flex-end; gap: 1rem; height: 14rem; padding: 1.5rem 0 0 1.5rem; border-left: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.gy { position: absolute; left: .4rem; top: 0; font-size: .75rem; color: var(--text-3); }
+.gbar { flex: 1; max-width: 8rem; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .25rem; background: none; box-shadow: none; padding: 0; }
+.gbar:hover:not(:disabled) { background: none; box-shadow: none; }
+.gcol { width: 100%; background: var(--text); border-radius: var(--radius) var(--radius) 0 0; opacity: .85; transition: height .2s; } .gbar.on .gcol { background: var(--accent); opacity: 1; }
+.gval { font-variant-numeric: tabular-nums; font-weight: 600; min-height: 1.2em; } .glab { font-size: .8rem; color: var(--text-2); position: absolute; bottom: -1.7rem; }
+.gplot { margin-bottom: 2.2rem; } .gbar { position: relative; }
