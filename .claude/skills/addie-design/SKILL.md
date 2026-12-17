@@ -5,7 +5,7 @@ description: Execute Tier 2 (Design) of ADDIE using Backward Design — research
 
 # addie-design
 
-Use this skill to design the course structure (`addie/02_design_options.md` and `addie/02_blueprint.xlsx`) without defining screens. **Objective of this step:** map clear learning objectives, lesson structure, activities and media choices; set the overall course structure (session count, titles, logical order, formats such as lecture / workshop / seminar / lab), session-level learning goals and the assessment plan.
+Use this skill to design the course structure (`addie/02_design_options.md` and `addie/02_blueprint.xlsx`) without defining screens. **Objective of this step:** map clear learning objectives, lesson structure, activities and media choices; set the overall course structure (session count, titles, logical order, format as a hands-on / hands-off split from the primitives chosen), session-level learning goals and the assessment plan.
 
 ## Working Style (Research First, Then One Decision at a Time)
 - **Research before any question:** run the Design research phase below and write the brief first. Do not ask the user for structural inputs until the brief exists.
@@ -28,7 +28,7 @@ Use this skill to design the course structure (`addie/02_design_options.md` and 
 ## Phase A — Design Research (always first)
 Use WebSearch (load via ToolSearch if deferred). Aim for 4-7 focused searches, then write a **Design Research Brief** at the top of `addie/02_design_options.md`:
 1. **Needs to core topics:** map each approved need (HN) to the core topics, themes, skills and capabilities the field says are needed, including established frameworks and standards learners should be familiar with.
-2. **Structure evidence:** what works for this kind of audience and subject: session length and count, spacing, mix of formats (lecture, workshop, seminar, lab), hands-on and media choices, how comparable programmes are structured.
+2. **Structure evidence:** what works for this kind of audience and subject: session length and count, spacing, mix of formats (hands-on versus hands-off, from primitives), hands-on and media choices, how comparable programmes are structured.
 3. **Assessment evidence:** how this subject's skills and confidence are assessed (formative checks, performance tasks, self-rating and calibration, delayed transfer measures).
 Brief format: a table `Need -> core topics / themes -> skills & capabilities -> frameworks to know -> so what for structure`, then 5-8 findings each with a so-what for structure, formats, activities or assessment, then caveats and sources (one line each). Synthesise; do not list sources.
 
@@ -36,9 +36,9 @@ Brief format: a table `Need -> core topics / themes -> skills & capabilities -> 
 Each step: state the recommendation and why in one or two lines, ask a single AskUserQuestion, log any pushback, then go to the next. Recommended order:
 1. **Session count and budgets:** number of sessions, `session_budget_min` each, optional `suggested_break_min`.
 2. **Session titles and logical order:** themes grouped from the brief; order by dependency and load.
-3. **Session formats:** lecture, workshop, seminar, lab (or a mix) per session, and what each means for room and trainer.
+3. **Session format (high-level hands-on / hands-off split, derived from primitives):** at this stage format is not lecture / workshop / seminar / lab labels. Choose the primitives per topic from `style/interactions-primitives.md` (interactive = hands-on, deep-dive = hands-off) with minutes, and report the hands-on and hands-off split per session and overall. Propose the split first; the user confirms or tweaks.
 4. **Session-level learning goals:** one observable goal per session tied to the approved objectives.
-5. **Activities, media and framing:** hands-on type per topic (`diagnostic_poll`, `decision_scenario`, `spot_the_flaw`, `compare_and_rank`, `before_after_rewrite`, `tradeoff_slider_or_toggles`, `copy_prompt_sandbox`, `live_prompt_chat`, `commitment_card`, `none`), media (text, diagram, example, short demo, worksheet), and the through-line or story framing, if any.
+5. **Activities, media and framing:** confirm the hands-on type per topic (`diagnostic_poll`, `decision_scenario`, `spot_the_flaw`, `compare_and_rank`, `before_after_rewrite`, `tradeoff_slider_or_toggles`, `copy_prompt_sandbox`, `live_prompt_chat`, `commitment_card`, `none`), media (text, diagram, example, short demo, worksheet), and the through-line or story framing, if any.
 6. **Assessment plan:** per objective, the evidence (formative checks, performance tasks, ratings), when, and who sees the results.
 7. **Skills, outcomes and topics:** new skills, learning outcomes, topics with `topic_duration_min` only.
 8. **Snapshot, write artifacts, log feedback and sync.**
