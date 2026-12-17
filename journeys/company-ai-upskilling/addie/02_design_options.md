@@ -126,7 +126,7 @@ Status: proposed, not yet reacted to by the owner.
 
 ## Session plan v4 (foundation first) — draft for review
 
-Status: draft (Gate 2 not approved). Supersedes plan v3 (same content-led rules; new order). The full plan is the table in `02_session_walkthrough.md`, generated from `02_blueprint.xlsx` (revision v8).
+Status: draft (Gate 2 not approved). Supersedes plan v3 (same content-led rules; new order). The full plan is the table in `02_session_walkthrough.md`, generated from `02_blueprint.xlsx` (revision v9).
 
 **Why v4.** The owner approved a foundation-first order: right after the introduction the first session now teaches the working loop (with its four step names, Delegation, Description, Discernment, Diligence) and the first clear request, matching how other AI-literacy courses sequence (foundation and prompting before tasks). Later sessions deepen one part of the loop each. Panel fixes applied: the long-document topic opens with the problem; the fast-or-thinking topic is conditional on the company tool; Team work gets 12 minutes; role blocks are taken by own role. The content-led rules still hold: the owner decided that this journey is content-led: most time is teaching, interactions are dedicated consolidation moments (not learning by doing), and the table must be self-contained for the Develop step. Segments that only opened or recapped a topic were removed, and every teaching segment now carries its facts, sources, definitions, examples and exact prompts. The principle is recorded in `style/learning_principles.md` (section 5) and enforced by a validator warning; `delivery_style: content_led` is set in `journey.yaml`.
 
