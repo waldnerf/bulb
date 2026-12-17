@@ -28,7 +28,7 @@ function Home() {
   return (
     <main className="page">
       <h1>Bulb</h1>
-      {a.enabled && a.userId && <p>Signed in as {a.email} ({a.role}). <button type="button" onClick={() => void a.signOut()}>Sign out</button></p>}
+      {a.enabled && a.userId && !a.open && <p>Signed in as {a.email} ({a.role}). <button type="button" onClick={() => void a.signOut()}>Sign out</button></p>}
       {list.length === 0 && <p>{a.enabled ? "No pathway is assigned to this account yet." : <>No pathways yet. Run <code>python3 scripts/publish_journey.py</code>.</>}</p>}
       {list.map((p) => (
         <section key={p.slug} className="card">

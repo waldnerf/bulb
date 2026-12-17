@@ -46,6 +46,7 @@ Python deps: `pyyaml`, `openpyxl`. API keys go in `.env` (see `.env.example`), n
 1. In Vercel choose Add New, Project, import `waldnerf/bulb`, and set the production branch.
 2. Leave the root directory as the repository root. `vercel.json` sets the install, build and output.
 3. Under Environment Variables add `VITE_SUPABASE_URL` (the project URL) and `VITE_SUPABASE_ANON_KEY` (the `sb_publishable_` key). Never add the secret key.
-4. Deploy. Then put the deployed address in Supabase, Authentication, URL configuration: the Site URL, plus the same address followed by `/**` in the redirect URLs.
+4. Open access is the default: visitors get an anonymous account and no sign-in page. In Supabase switch on Authentication, Sign In / Providers, Allow anonymous sign-ins, and run `supabase/open_access.sql` once. To require email sign-in instead, set `VITE_REQUIRE_SIGNIN=true` and re-run `supabase/setup.sql`.
+5. Deploy. Then put the deployed address in Supabase, Authentication, URL configuration: the Site URL, plus the same address followed by `/**` in the redirect URLs.
 
 The build runs without the private folder, so the deployed bundle holds no trainer notes or answer keys. Those live in the database table `content_private`.

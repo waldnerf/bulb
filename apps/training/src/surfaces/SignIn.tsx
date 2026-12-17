@@ -27,8 +27,9 @@ export function RequireAuth({ roles, children }: { roles?: Role[]; children: Rea
   const a = useAuth();
   if (!a.enabled) return <>{children}</>;
   if (a.loading) return <main className="page narrow center"><p>Loading…</p></main>;
+  if (a.open && !a.userId) return <main className="page narrow"><h1>Cannot open the app</h1><p>{a.error ?? "Anonymous access is not available."}</p><p>In Supabase, open Authentication, then Sign In / Providers, and switch on Allow anonymous sign-ins.</p></main>;
   if (!a.userId) return <SignIn />;
-  if (roles && !(a.role && roles.includes(a.role)))
+  if (!a.open && roles && !(a.role && roles.includes(a.role)))
     return <main className="page narrow"><h1>Not available</h1><p>This page is for {roles.join(" or ")} accounts. You are signed in as {a.email}.</p></main>;
   return <>{children}</>;
 }
