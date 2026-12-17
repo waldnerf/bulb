@@ -15,6 +15,8 @@ Use this skill to turn approved/designed topics (`addie/02_blueprint.xlsx`) into
 - **Structure stays on the backend:** Tier boundaries, `v1`/`v2` snapshots, `stale_upstream`/`rework_late` cascades, and `versions.jsonl` run quietly through the scripts; do not make the user track state in chat.
 - **Log feedback in the flow:** When the user pushes back, tweaks a number, or raises late feedback, immediately append it to `reviews/comments.jsonl` (`--add-comment` with the right `--level`, `--target-id`, `--target-rev`, `--format`, and `--late` when revising reviewed/approved work).
 - **No pacing cages:** Breaks and active ratio are optional/informational hints only.
+- **Use only the blueprint:** build screens from the content in `02_blueprint.xlsx` and do not research or add new facts. If something needed is missing, record a comment for `addie-design` instead of filling the gap.
+- **Content-led by default:** keep presentation screens as the bulk of a session; interaction screens are consolidation moments (see `style/learning_principles.md`, section 5).
 
 ## Core Rules
 - **Hierarchy & Granularity:**

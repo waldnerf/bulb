@@ -18,6 +18,12 @@ Canonical `interaction_type` values for screens. They map one-to-one to the trai
 ## Deep-dive primitives (read-only)
 `story_beat`, `anatomy_breakdown`, `mental_model_explainer`, `failure_mode_case`, `side_by_side_contrast`, `guided_walkthrough`, `faq_or_objection_drill`, `debrief_and_synthesis`.
 
+## Placement rules (content-led journeys, the default)
+- Interactions consolidate teaching that has already happened (or take a baseline at the start). They are not how learners first meet an idea.
+- A topic has no interaction or one, never more. Most topics have none.
+- Use `story_beat` and `debrief_and_synthesis` only when they carry a teaching point; do not use them as openers or fillers.
+- In a journey stated as exercise-led (`delivery_style: exercise_led`) these limits do not apply.
+
 ## Authoring rules
 - One primary primitive per screen. Authored feedback (answer keys, explanations, consequences) belongs in the screen's content so the publisher can place it in the primitive.
 - Interactive primitives count toward the reported active ratio; deep-dive primitives do not.

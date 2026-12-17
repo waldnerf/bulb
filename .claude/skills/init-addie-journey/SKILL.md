@@ -61,7 +61,7 @@ Re-running is safe and additive. The skill only touches what the user changes an
    - `history/`
    - `dist/`
    - `tracker/` (created in step 7 from this skill's `templates/tracker/`)
-3. Write `journey.yaml` with `slug`, `title`, `audience`, `industry_overlay`, `kb_optional: true`, `active_ratio_constraint: false`, and `sessions: []` (session count, titles and budgets are set later by `addie-design`).
+3. Write `journey.yaml` with `slug`, `title`, `audience`, `industry_overlay`, `kb_optional: true`, `active_ratio_constraint: false`, `delivery_style: content_led` (use `exercise_led` only if the user clearly says the journey is an exercise-led workshop), and `sessions: []` (session count, titles and budgets are set later by `addie-design`).
 4. Confirm the shared `./style/learning_principles.md` exists in the workspace (do not copy it per journey; every ADDIE skill reads it from there). Then write the journey's `style/voice_and_style.md` from the voice answers: clear, non-restrictive guidance on tone, address, clarity, terms to avoid or explain, and example style.
 5. Write `addie/01_analysis.md` (starter template, including empty sections for Audience, `## Target Learner Persona (Review Lens)` (a segments-and-use-cases table), Objectives & How We Reach Them, Core Topics & Grouping into Sessions, Evidence & Sources), `addie/02_design_options.md` (starter template), and initialize `reviews/comments.jsonl` and `versions.jsonl` (empty JSONL files).
 6. Run `python3 scripts/sync_addie.py --journey ./journeys/<journey_slug> --init-sheets` if the script is available so `02_blueprint.xlsx` and `03_screen_plan.xlsx` exist cleanly.

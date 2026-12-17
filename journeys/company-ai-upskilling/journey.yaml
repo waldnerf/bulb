@@ -4,6 +4,7 @@ audience: 'General employees (non-technical); non-goal: building or fine-tuning 
 industry_overlay: insurance
 kb_optional: true
 active_ratio_constraint: false
+delivery_style: content_led
 sessions:
 - session_id: S1
   title: AI in context

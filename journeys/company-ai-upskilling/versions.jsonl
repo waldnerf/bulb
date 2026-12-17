@@ -21,3 +21,5 @@
 {"timestamp": "2026-12-17T09:32:46.278983+00:00", "entity_id": "design_options", "rev": "v3", "sha256": "c5bfdf583efe", "snapshot_path": "history/design_options/design_options_v3.md", "reason": "skeleton v2 section (before the voice pass)"}
 {"timestamp": "2026-12-17T09:44:37.804692+00:00", "entity_id": "blueprint", "rev": "v4", "sha256": "722366932953", "snapshot_path": "history/blueprint/blueprint_v4.xlsx", "reason": "skeleton v2 (before the voice pass)"}
 {"timestamp": "2026-12-17T09:44:37.805486+00:00", "entity_id": "design_options", "rev": "v4", "sha256": "6d55842b9337", "snapshot_path": "history/design_options/design_options_v4.md", "reason": "skeleton v2 section (before the voice pass)"}
+{"timestamp": "2026-12-17T09:54:37.840849+00:00", "entity_id": "blueprint", "rev": "v5", "sha256": "6296bf0f45e8", "snapshot_path": "history/blueprint/blueprint_v5.xlsx", "reason": "plan v2 (before the content-led rewrite)"}
+{"timestamp": "2026-12-17T09:54:37.841472+00:00", "entity_id": "design_options", "rev": "v5", "sha256": "0358b887dd55", "snapshot_path": "history/design_options/design_options_v5.md", "reason": "skeletons v2 (before the content-led rewrite)"}

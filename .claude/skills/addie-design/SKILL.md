@@ -15,6 +15,9 @@ Use this skill to design the course structure (`addie/02_design_options.md` and 
 - **Structure stays on the backend:** snapshots, cascades and `versions.jsonl` run quietly through the scripts.
 - **Log feedback in the flow:** pushback, tweaks and late feedback go straight to `reviews/comments.jsonl` (`--add-comment` with `--level`, `--target-id`, `--target-rev`, `--format`, `--late` when revising reviewed/approved work).
 - **No pacing cages:** breaks and active ratio are optional/informational hints.
+- **Content-led by default (`delivery_style` in `journey.yaml`; see `style/learning_principles.md`, section 5):** most minutes are hands-off teaching of specific content. Interactions are dedicated consolidation moments after teaching, at most one per topic, and most topics have none. Never add an interaction to reach a ratio. Only a journey the owner clearly states is exercise-led may be mostly interactive.
+- **Self-contained blueprint:** the blueprint must carry everything `addie-develop` needs: each fact with its source (from `kb/`), definitions, examples, worked examples with exact prompts, and for every interaction its items, answer key and what it senses. `addie-develop` uses only this table and does not look for other content.
+- **Fluff test:** every segment must teach something nameable; cut openers, generic wrap-ups and repeated exercises.
 
 ## Core Rules
 - **Backward Design:** start from the approved analysis (objectives, hypotheses), define **new skills** and **learning outcomes** with the assessment evidence for each, then session goals, then topics (`topic_id`, `topic_name`, `core_content`, `topic_duration_min`).

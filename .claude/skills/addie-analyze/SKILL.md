@@ -13,6 +13,7 @@ Use this skill to build or update `addie/01_analysis.md` for a journey.
 - **Structure stays on the backend:** Tier boundaries, `v1`/`v2` snapshots, `stale_upstream`/`rework_late` cascades, and `versions.jsonl` run quietly through the scripts; do not make the user track state in chat.
 - **Log feedback in the flow:** When the user pushes back, tweaks a number, or raises late feedback, immediately append it to `reviews/comments.jsonl` (`--add-comment` with the right `--level`, `--target-id`, `--target-rev`, `--format`, and `--late` when revising reviewed/approved work).
 - **No pacing cages:** Breaks and active ratio are optional/informational hints only.
+- **Content-led by default:** suggest `hands_on_type` only where a consolidation moment clearly helps; `none` is the normal value.
 
 ## Ground Rules
 - **Research the audience's needs first, then the content:** Use WebSearch (load it via ToolSearch if deferred) in two ordered phases before drafting.

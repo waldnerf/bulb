@@ -54,6 +54,37 @@ def validate(journey_dir: Path, max_tier: int = 4) -> dict:
                 issues.append(f"Primitive rows reference unknown parent topic '{par}'.")
             elif abs(prim_sum.get(par, 0) - topic_dur[par]) > 0.01:
                 warnings.append(f"Topic {par}: primitive minutes ({prim_sum.get(par, 0):g}) differ from topic_duration_min ({topic_dur[par]:g}).")
+        # Delivery style: content-led by default (style/learning_principles.md, section 5).
+        style = "content_led"
+        jy = journey_dir / "journey.yaml"
+        if jy.exists():
+            try:
+                import yaml as _yaml
+                style = str((_yaml.safe_load(jy.read_text(encoding="utf-8")) or {}).get("delivery_style", "content_led"))
+            except Exception:
+                pass
+        if style != "exercise_led":
+            sess_on, sess_all, topic_on = {}, {}, {}
+            for r in bp_rows:
+                if str(r.get("row_type", "")).strip() != "primitive":
+                    continue
+                sid = str(r.get("session_id", "")).strip()
+                par = str(r.get("parent_topic_id", "")).strip()
+                try: m = float(r.get("primitive_duration_min") or 0)
+                except ValueError: m = 0
+                sess_all[sid] = sess_all.get(sid, 0) + m
+                if str(r.get("primitive_mode", "")).strip() == "hands_on":
+                    sess_on[sid] = sess_on.get(sid, 0) + m
+                    topic_on[par] = topic_on.get(par, 0) + 1
+            for par, n in topic_on.items():
+                if n > 1:
+                    warnings.append(f"Topic {par} has {n} interactions; content-led journeys use at most one per topic.")
+            for sid, tot in sess_all.items():
+                if tot and 100 * sess_on.get(sid, 0) / tot > 20:
+                    warnings.append(f"Session {sid}: interactions use {100 * sess_on.get(sid, 0) / tot:.0f}% of minutes; content-led ceiling is about 20%.")
+            all_min = sum(sess_all.values())
+            if all_min and 100 * sum(sess_on.values()) / all_min > 25:
+                warnings.append(f"Journey: interactions use {100 * sum(sess_on.values()) / all_min:.0f}% of minutes; content-led ceiling is about 25% (set delivery_style: exercise_led only if the owner states it).")
         for r in bp_rows:
             if str(r.get("row_type", "")).strip() == "primitive":
                 continue
