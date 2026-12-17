@@ -2,6 +2,8 @@
 
 Method: step 1 revised to the new scope. Step 2 done (`kb/course_benchmark.md`, second pass). Steps 3 to 7 pending. Do not draft content from this file yet.
 
+Framing set by the owner: familiarity, comfort and literacy, never fear. The analysis still says "fear" in HN4, goal 4 and G7; a late-feedback comment is logged and the wording awaits approval.
+
 Scope set by the owner on 2026-12-17: what AI is and how it works; generative AI, large and small language models, tokens; the working loop; generative AI against a chatbot, predictive analytics, thinking and autonomy; what generative and agentic AI changed and why it matters for the learners. "What assistants can do" is dropped.
 
 This file lists what a learner must understand and what each idea depends on. It sets no teaching order. Order is step 4.
@@ -80,7 +82,7 @@ This file lists what a learner must understand and what each idea depends on. It
 | Idea | Plain definition (draft) | Depends on | Role | Layer | Found in |
 |---|---|---|---|---|---|
 | What stays with the person | The decision and the accountability. | The working loop | Target | 12 | Not found in Session 1 notes |
-| The common worries | Replacement, errors, safety, technical skill: what the evidence says about each. | Plausible, not checked, What stays with the person | Target (need HN4); **scope to confirm** | 13 | Analysis only (indicative) |
+| Common questions about the role | Replacement, errors, safety, technical skill: plain, evidenced answers that build familiarity. | Plausible, not checked, What stays with the person | Target (need HN4, framed as familiarity, comfort and literacy); **scope to confirm** | 13 | Analysis only (indicative) |
 
 ## What changed from the earlier map
 
@@ -93,10 +95,10 @@ This file lists what a learner must understand and what each idea depends on. It
 - **34 ideas.** The earlier map had 28, and the new scope adds more than it removes.
 - **The longest chains end in agents and in "why it matters".** Both sit at layer 13, after the working loop and what stays with the person. The scope asks for them to carry the session's point, so the end of the session needs the most careful planning in step 4.
 - **Two ideas that I added are not found as claims anywhere:** what generative AI changed and what agentic AI adds. They are built from other ideas and are the owner's framing. Step 3 must either source them or label them as the course's own reading.
-- **The worries and the five parts of a request are in the design table but not in the new scope.** They are marked "scope to confirm".
+- **The common questions about the role and the five parts of a request are in the design table but not in the new scope.** They are marked "scope to confirm".
 
 ## Open points for the owner
 
-1. Do the five parts of a request and the worries stay in Session 1, or move to Session 2 and Session 5?
+1. Do the five parts of a request and the common questions stay in Session 1, or move to Session 2 and Session 5?
 2. The word "token" is now in scope. Confirm the plain wording "a piece of text, about three quarters of a word".
 3. Is "does it think" taught as "debated, and not in the human sense", or should the course take a firmer line?
