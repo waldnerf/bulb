@@ -31,8 +31,8 @@ Each beat answers the question the previous beat raises.
 ## Beat 2. Rules versus examples (6 min)
 
 **Concepts:** rules-based software, machine learning, training data, model.
-**Told:** the same task done two ways. *Constructed:* rule, "refer any claim above a set amount to a senior handler". Learned: a triage model shown many past claims and their outcomes, producing "likelihood this claim needs review".
-**Discovery:** five past claims, each with its outcome, are shown. The group is asked what pattern predicts the outcome. People find a pattern from examples without being given a rule, which is what machine learning does.
+**Told:** the same task done two ways. *Constructed:* rule, "move email from this sender to the invoices folder". Learned: a spam filter shown many emails marked spam or not spam, which decides on new mail without anyone writing the rule.
+**Discovery:** five emails, each marked spam or not spam, are shown. The group is asked what pattern separates them. People find a pattern from examples without being given a rule, which is what machine learning does.
 **Senses:** whether the group grasps that the pattern came from the examples, and not from a stated rule.
 **Screen wording:** "A rule is written by a person and gives the same result every time. Machine learning is shown many examples and works out a pattern. The examples are the training data. The pattern is the model."
 **Trainer explanation:** a rules-based system is predictable and can be read line by line. A learned model can handle cases no one wrote a rule for, and it can be wrong in ways no one can read off a line of code. Spam filtering shows both: rules written by hand, or a model shown sample emails *(IBM, vendor explainer)*.
@@ -41,8 +41,8 @@ Each beat answers the question the previous beat raises.
 ## Beat 3. From a score to a sentence (4 min)
 
 **Concepts:** predictive versus generative AI.
-**Told:** one claim, two tools. *Constructed:* the triage model returns "review: high". A language tool returns a two-line draft reply to the customer.
-**Discovery:** four outputs are shown: a fraud flag, a drafted email, a risk number, a summary of a file. The group marks each as a score or label, or as new content.
+**Told:** one customer email, two tools. *Constructed:* a filter returns "priority: high". A language tool returns a two-line draft reply.
+**Discovery:** four outputs are shown: a spam flag, a drafted email, a risk number, a summary of a meeting. The group marks each as a score or label, or as new content.
 **Senses:** whether the group separates "a result" from "something written".
 **Screen wording:** "Predictive AI returns a label or a number. Generative AI produces new content, such as text, images or audio."
 **Trainer explanation:** many tools already in use around claims return a score. A generative tool returns something that did not exist before, and a person has to read it. That is why the risks differ.
@@ -52,7 +52,7 @@ Each beat answers the question the previous beat raises.
 
 **Concepts:** large language model, next-text prediction, prompt.
 **Told:** a short explanation, then the "predict the next word" moment.
-**Discovery:** the sentence "The claim was filed after the storm, and the roof was ___" is shown. The group votes on the likely endings, then sees an *illustrative* spread of likelihoods across several sensible endings. The point lands: many endings fit, and a language model picks by likelihood, one piece at a time.
+**Discovery:** the sentence "The meeting was moved to Friday because the room was ___" is shown. The group votes on the likely endings, then sees an *illustrative* spread of likelihoods across several sensible endings. The point lands: many endings fit, and a language model picks by likelihood, one piece at a time.
 **Senses:** whether the group sees that several endings are plausible, and that likely is not the same as correct.
 **Screen wording:** "A large language model is trained on a very large amount of text. It predicts what text is likely to come next, adds it, and repeats. The message sent to it is the prompt."
 **Trainer explanation:** chained together, those predictions read like writing. Nothing in the process checks a statement against a source. That is the whole basis for the next beats. The analogy is simplified: real systems use smaller pieces than words and far more context.
@@ -69,7 +69,7 @@ Each beat answers the question the previous beat raises.
 ## Beat 6. Fluent is not supported (15 min)
 
 **Concepts:** plausible text, hallucination, no lookup, connected sources, variation, no knowledge of the company.
-**Told:** existing screens, kept and reordered to carry the chain: plausible text, hallucination, an invented answer, the same problem with a document supplied, then the spot-the-flaw check.
+**Told:** existing screens, kept and reordered to carry the chain: plausible text, hallucination, an invented answer, the same problem with a document supplied, then the spot-the-flaw check. Two example types run through the block. *Constructed:* meeting minutes summarised with an invented action and date, and the policy excerpt with an invented time limit.
 **How the five starting statements are answered here:**
 1. "It browses the web." Only when connected to search, and then the answer is checked.
 2. "It looks facts up like a database." No. It produces likely text.
@@ -82,7 +82,7 @@ Each beat answers the question the previous beat raises.
 ## Beat 7. The tools compared (4 min)
 
 **Concepts:** rules-based software, web search, AI search, assistant.
-**Told:** one question, "what is the excess on this policy?", put to each tool. Four different kinds of answer, four different checks.
+**Told:** one question, "what is the deadline for submitting expenses?", put to each tool. Four different kinds of answer, four different checks.
 **Screen wording:** "Each tool gives a different kind of answer, so each is checked in a different way."
 
 ## Time inside the 42 minutes
@@ -92,6 +92,6 @@ Beats 1 to 5 take 23. Beat 6 takes 15. Beat 7 takes 4 including the hand-off to 
 ## Open decisions
 
 1. **Time.** Move "what assistants can do" to Session 2, or trim two other parts.
-2. **Insurance examples.** Triage and fraud scoring are constructed until a primary source names real uses.
+2. **Insurance examples.** About one example in three is from insurance (the triage score in the opening vote, the policy excerpt in the long block, one deep dive). The rest are everyday work: email, minutes, documents. Triage and fraud scoring stay constructed until a primary source names real uses.
 3. **The word token.** Kept out of this session.
 4. **Opening vote.** Keep it, or open with the failure instead (option B).

@@ -8,3 +8,4 @@ Guidance, not rules. Works alongside `style/learning_principles.md` (repo root) 
 - **Explain on first use:** AI jargon (for example tokens, models, prompts, hallucination). Define each in plain words when it first appears.
 - **Avoid:** hype words such as "revolutionary", "game-changing", "magic".
 - **Examples:** everyday workplace scenes (emails, documents, meetings, small decisions) rather than abstract definitions.
+- **Industry examples:** the industry overlay gives some examples, not most. Keep about one in three from the industry (insurance here). The rest are everyday work scenes anyone in the audience recognises.

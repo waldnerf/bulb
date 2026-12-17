@@ -4,6 +4,7 @@
 - Apply the `humanizer` skill (`.claude/skills/humanizer/SKILL.md`) to every reply in this repository and to all prose written here: chat answers, commit messages, docs and course content. Source: blader/humanizer v5.0.0, MIT licence, read in full before it was added.
 - Write short sentences with everyday words. Lead with the point. Ask one question at a time.
 - In chat, name sessions, topics, needs and gaps by their names, not by IDs such as S4 T6 or HN7. IDs may stay in files.
+- Industry examples (insurance for the current journey) make up about one in three examples, at most. The rest are everyday work scenes: email, meeting minutes, documents.
 - Course screens and the session table follow `journeys/<slug>/style/voice_and_style.md` first. Where the two disagree, the voice file wins. Concretely: no direct address ("you", "we", "our", "let's") in learner-facing content, even though humanizer allows it in personal writing.
 
 ## Working method
