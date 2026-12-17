@@ -4,4 +4,29 @@ audience: 'General employees (non-technical); non-goal: building or fine-tuning 
 industry_overlay: insurance
 kb_optional: true
 active_ratio_constraint: false
-sessions: []
+sessions:
+- session_id: S1
+  title: AI in context
+  session_budget_min: 90
+  suggested_break_min: 10
+  rev: v1
+- session_id: S2
+  title: What assistants can do
+  session_budget_min: 90
+  suggested_break_min: 10
+  rev: v1
+- session_id: S3
+  title: Working with AI
+  session_budget_min: 90
+  suggested_break_min: 10
+  rev: v1
+- session_id: S4
+  title: Trusting and using responsibly
+  session_budget_min: 90
+  suggested_break_min: 10
+  rev: v1
+- session_id: S5
+  title: AI in my work
+  session_budget_min: 90
+  suggested_break_min: 10
+  rev: v1
