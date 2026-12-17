@@ -20,8 +20,8 @@ export default function Trainer() {
 function TrainerView({ slug, deck }: { slug: string; deck: Deck }) {
   const { p, all } = deck;
   const first = all[0]?.id ?? "";
-  const { state, commit } = useLive(slug, first);
-  const connected = usePresence(slug, "trainer");
+  const { state, commit, sessionId } = useLive(slug, first, "trainer");
+  const connected = usePresence(slug, "trainer", sessionId);
   const now = useNow(state.running);
   const [tab, setTab] = useState<(typeof TABS)[number][0]>("script");
   const idx = Math.max(0, all.findIndex((n) => n.id === state.nodeId));

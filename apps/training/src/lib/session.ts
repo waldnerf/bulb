@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useAuth } from "./auth";
+import { hasBackend, supabase } from "./supabase";
 
 /** Live session state shared by the trainer, learner and display windows (one browser, phase 1; Supabase Realtime replaces the transport in phase 2). */
 export type SessionState = {
@@ -18,7 +20,15 @@ export const elapsedMs = (s: SessionState, now = Date.now()) => s.baseMs + (s.ru
 
 const key = (slug: string) => `bulb:live:${slug}`;
 
-export function useLive(slug: string, first: string) {
+export type Role = "trainer" | "learner";
+type Live = { state: SessionState; commit: (f: (s: SessionState) => SessionState) => void; sessionId: string | null };
+
+/** Same state, two transports: one browser without a backend, Supabase (session rows plus Realtime) with one. */
+export function useLive(slug: string, first: string, role: Role = "learner"): Live {
+  return hasBackend ? useRemoteLive(slug, first, role) : useLocalLive(slug, first);
+}
+
+function useLocalLive(slug: string, first: string): Live {
   const [state, setState] = useState<SessionState>(() => {
     try { const raw = localStorage.getItem(key(slug)); if (raw) return JSON.parse(raw) as SessionState; } catch { /* use initial */ }
     return initialState(first);
@@ -46,7 +56,7 @@ export function useLive(slug: string, first: string) {
     bc.current?.postMessage(n);
   }, [slug]);
 
-  return { state, commit };
+  return { state, commit, sessionId: null };
 }
 
 const leave = (s: SessionState): Record<string, number> => ({ ...s.spent, [s.nodeId]: (s.spent[s.nodeId] ?? 0) + elapsedMs(s) });
@@ -63,10 +73,90 @@ export const actions = {
   reveal: (id: string) => (s: SessionState): SessionState => s.revealed.includes(id) ? s : ({ ...s, revealed: [...s.revealed, id] }),
 };
 
+const fromRow = (r: Record<string, unknown>, status: SessionState["status"]): SessionState => ({
+  status, nodeId: String(r.active_node_id), running: !!r.running, baseMs: Number(r.base_ms ?? 0),
+  since: r.since ? Date.parse(String(r.since)) : null, spent: (r.spent as Record<string, number>) ?? {}, revealed: (r.revealed as string[]) ?? [],
+});
+const toRow = (s: SessionState) => ({
+  active_node_id: s.nodeId, running: s.running, base_ms: Math.round(s.baseMs), since: s.since ? new Date(s.since).toISOString() : null,
+  spent: s.spent, revealed: s.revealed, updated_at: new Date().toISOString(),
+});
+
+function useRemoteLive(slug: string, first: string, role: Role): Live {
+  const { userId } = useAuth();
+  const [state, setState] = useState<SessionState>(initialState(first));
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const ref = useRef(state);
+  const sid = useRef<string | null>(null);
+  const apply = (n: SessionState) => { ref.current = n; setState(n); };
+
+  // Find the live session for this pathway (the trainer's own, or the one the learner is assigned to) and keep following it.
+  useEffect(() => {
+    if (!supabase || !userId) return;
+    let stop = false;
+    const find = async () => {
+      let q = supabase!.from("sessions").select("id").eq("pathway_slug", slug).eq("status", "live").order("started_at", { ascending: false }).limit(1);
+      if (role === "trainer") q = q.eq("trainer_id", userId);
+      const { data } = await q.maybeSingle();
+      if (stop) return;
+      if (!data) {
+        if (sid.current) { apply({ ...ref.current, status: "ended", running: false }); sid.current = null; setSessionId(null); }
+        return;
+      }
+      if (data.id !== sid.current) { sid.current = data.id; setSessionId(data.id); }
+      const { data: row } = await supabase!.from("session_state").select("*").eq("session_id", data.id).maybeSingle();
+      if (row && !stop) apply(fromRow(row, "live"));
+    };
+    void find();
+    const poll = setInterval(find, 4000);   // discovery and reconnect safety net
+    return () => { stop = true; clearInterval(poll); };
+  }, [slug, role, userId]);
+
+  useEffect(() => {
+    if (!supabase || !sessionId) return;
+    const ch = supabase.channel(`state:${sessionId}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "session_state", filter: `session_id=eq.${sessionId}` },
+        (p) => { if (p.new && "active_node_id" in p.new) apply(fromRow(p.new as Record<string, unknown>, ref.current.status === "ended" ? "ended" : "live")); })
+      .subscribe();
+    return () => { void supabase!.removeChannel(ch); };
+  }, [sessionId]);
+
+  const commit = useCallback((f: (s: SessionState) => SessionState) => {
+    if (!supabase || !userId) return;
+    const old = ref.current, n = f(old);
+    apply(n);
+    void (async () => {
+      if (old.status !== "live" && n.status === "live") {
+        const { data } = await supabase!.from("sessions").insert({ pathway_slug: slug, trainer_id: userId }).select("id").single();
+        if (!data) return;
+        sid.current = data.id; setSessionId(data.id);
+        await supabase!.from("session_state").insert({ session_id: data.id, ...toRow(n) });
+      } else if (sid.current) {
+        if (old.status === "live" && n.status !== "live") {
+          await supabase!.from("sessions").update({ status: "ended", ended_at: new Date().toISOString() }).eq("id", sid.current);
+        }
+        await supabase!.from("session_state").update(toRow(n)).eq("session_id", sid.current);
+        if (n.status === "idle") { sid.current = null; setSessionId(null); }
+      }
+    })();
+  }, [slug, userId]);
+
+  return { state, commit, sessionId };
+}
+
 /** Learners announce themselves so the trainer sees a connected count. */
-export function usePresence(slug: string, role: "learner" | "trainer"): number {
+export function usePresence(slug: string, role: "learner" | "trainer", sessionId: string | null = null): number {
   const [count, setCount] = useState(0);
   useEffect(() => {
+    if (hasBackend) {
+      if (!supabase || !sessionId) { setCount(0); return; }
+      const ch = supabase.channel(`presence:${sessionId}`, { config: { presence: { key: Math.random().toString(36).slice(2) } } });
+      ch.on("presence", { event: "sync" }, () => {
+        const st = ch.presenceState() as Record<string, { role?: string }[]>;
+        setCount(Object.values(st).filter((m) => m.some((x) => x.role === "learner")).length);
+      }).subscribe(async (s) => { if (s === "SUBSCRIBED") await ch.track({ role }); });
+      return () => { void supabase!.removeChannel(ch); };
+    }
     const ch = new BroadcastChannel(`bulb:presence:${slug}`);
     const me = Math.random().toString(36).slice(2);
     const seen = new Map<string, number>();
@@ -80,7 +170,7 @@ export function usePresence(slug: string, role: "learner" | "trainer"): number {
     beat();
     const a = setInterval(beat, 4000), b = setInterval(tick, 2000);
     return () => { clearInterval(a); clearInterval(b); ch.close(); };
-  }, [slug, role]);
+  }, [slug, role, sessionId]);
   return count;
 }
 

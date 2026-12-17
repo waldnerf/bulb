@@ -13,8 +13,8 @@ export default function Learner() {
 
 function LearnerView({ slug, deck }: { slug: string; deck: Deck }) {
   const { p, all, sessionOf, topicOf } = deck;
-  const { state } = useLive(slug, all[0]?.id ?? "");
-  usePresence(slug, "learner");
+  const { state, sessionId } = useLive(slug, all[0]?.id ?? "", "learner");
+  usePresence(slug, "learner", sessionId);
   const cur = all.find((n) => n.id === state.nodeId) ?? all[0];
   if (state.status === "idle") return <main className="page narrow center"><h1>{p.title}</h1><p>Waiting for the trainer to start the session.</p></main>;
   if (state.status === "ended") return <main className="page narrow center"><h1>Session ended</h1><p>Thank you for taking part.</p></main>;
