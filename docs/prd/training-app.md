@@ -157,8 +157,8 @@ The tracker UI (separate PRD) is unaffected; it reads journeys, not the publishe
 
 **C2 (ruled): LLM feedback comes via a server-side connection, not prioritised for MVP.** MVP uses authored feedback; `live_prompt_chat` is deferred; `before_after_rewrite` uses authored model answer plus self-assess checklist. When built: server-side function only (key never in the browser), rubric supplied by the content, usage budget and rate limit per learner, and a rule on what may be pasted.
 
-Open questions:
-1. What are the "other backend calls" from ADDIE? Does anything flow back to `addie-evaluate`? (Now feasible, since per-person telemetry exists; define the export.)
-2. Supabase free plan fit for real client sessions (pause on inactivity, connection caps): plan a paid tier from the first live run?
-3. Hosting and deployment owner (static host plus Supabase)?
-4. Retention period and who may view per-learner data (trainer of that session only, or any trainer)?
+Resolved:
+- "Other backend calls" from ADDIE / results back to `addie-evaluate`: out of scope for this PRD, covered elsewhere.
+- Supabase free plan is acceptable for now; revisit if limits are hit in live sessions.
+- Hosting: **Vercel** (static/SSR app) plus Supabase. Content changes ship by redeploy.
+- Retention: 12 months after session end, configurable. Per-learner data visible to that learner, the session's trainer, and admins.
