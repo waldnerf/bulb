@@ -4,7 +4,7 @@ step: 5
 step_name: draft-checks
 rev: v1
 status: draft
-method_done: "steps 1-4; step 5 checks run except the simulated audience read (running)"
+method_done: "steps 1-5 (draft, checks, audience read)"
 inputs:
   - addie/02_narrative_s1.md
   - addie/02_concept_map_s1.md
@@ -51,7 +51,27 @@ Reading: part 4 is the overload risk. Candidates to relieve it: move "the tools 
 
 ## Simulated audience read
 
-Pending. The `learner-panel` agent reads only the announced objective of each part, its content and the analysis persona table. Results are logged to `reviews/panel_runs.jsonl` and added here.
+Simulated. The scores are hypotheses to test with the starting poll and the pilot. Each cell is importance / satisfaction. Framing is fits (F), partly (P) or misses (M). Roles: customer-facing (CF), case and document (CD), operations and administration (OA), analyst and specialist (AS), team leads (TL).
+
+| Part | CF | CD | OA | AS | TL | Median | Differs most | Fix |
+|---|---|---|---|---|---|---|---|---|
+| 1. The first moment | 3/3 F | 3/3 F | 4/4 F | 2/3 P | 3/3 F | 3/3 fits | AS | Analysts predict the reply before it appears. |
+| 2. Place it | 3/3 P | 3/3 P | 2/2 P | 4/4 F | 3/3 P | 3/3 partly | OA | Use two or three daily-work tools; state which decision the sorting changes. |
+| 3. How text is produced | 2/2 P | 3/3 P | 2/2 M | 4/4 F | 3/3 P | 3/3 partly | OA | Trim token and small-model detail to one line each. Lead with why it sounds sure and what to do. |
+| 4. What it sees and what follows | 5/4 F | 5/4 F | 4/3 F | 4/3 F | 3/3 P | 4/3 fits | TL | Overloaded: move tiers and the comparison to a handout, lengthen the minutes exercise, add one review line for leads. |
+| 5. The second moment | 3/3 P | 4/4 F | 5/4 F | 3/3 P | 5/4 F | 4/4 fits | CF | Lengthen the sort; add a case from customer-facing and analyst work. |
+| 6. Handoff | 3/3 F | 3/3 F | 4/4 F | 3/3 F | 3/3 F | 3/3 fits | OA | None. |
+
+Where each role family would feel lost, bored or pressured:
+- **Customer-facing:** lost in part 3 (next-piece prediction does not link to a customer reply), bored in part 2, pressured in part 4.
+- **Case and document:** engaged most in part 4 (long inputs are least reliable in the middle). Pressured in part 5 by the accountability line.
+- **Operations and administration:** lost in parts 3 and 4 (token counts, tier names). Pressured in part 5, where the role questions must be plain and honest.
+- **Analyst:** bored in parts 1 and 2. Engaged in parts 3 and 4. May want proof of where the tool fails on hard tasks.
+- **Team leads:** never lost. Pressured in part 4, which gives no review lens. Part 5 works best.
+- **Whole session:** learner doing is about 8 of 84 minutes in the panel's reading, against 18 minutes planned here. Part 1 has no hands-on step. Part 3 is the weakest part and carries most of the goal of making AI familiar.
+- **Not checked:** the panel did not see the five poll statements, so it could not judge whether the handoff answers them.
+
+Logged in `reviews/panel_runs.jsonl`.
 
 ## Shortfalls
 
