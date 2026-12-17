@@ -161,10 +161,21 @@ def validate(journey_dir: Path, max_tier: int = 4) -> dict:
             for heading in ("## Attendee View", "## Displayed Elements", "## Trainer Notes", "## Facilitation Cue"):
                 if heading not in txt:
                     warnings.append(f"{md_path.name} missing section '{heading}'.")
-            sub_needed = ["### Layout", "### Graphics", "### Script"]
+            sub_needed = ["### Layout", "### Graphics", "### Script", "### Trainer screen", "### Engagement KPIs", "### Deep dive"]
+            if not re.search(r"^nav_label:\s*\S", txt, re.MULTILINE):
+                warnings.append(f"{md_path.name} lacks nav_label in frontmatter.")
             mt = re.search(r"^interaction_type:\s*([a-z_]+)", txt, re.MULTILINE)
             if mt and mt.group(1) in INTERACTIVE_PRIMITIVES:
                 sub_needed.append("### Interaction")
+            for gm in re.finditer(r"```graphic\n(.*?)```", txt, re.DOTALL):
+                if not re.search(r"^alt:\s*\S", gm.group(1), re.MULTILINE):
+                    warnings.append(f"{md_path.name} has a graphic block without alt text.")
+            if mt and mt.group(1) in INTERACTIVE_PRIMITIVES:
+                im = re.search(r"```interaction\n(.*?)```", txt, re.DOTALL)
+                if not im:
+                    warnings.append(f"{md_path.name} is interactive but has no fenced interaction block.")
+                elif not re.search(r"^type:\s*" + mt.group(1) + r"\s*$", im.group(1), re.MULTILINE):
+                    warnings.append(f"{md_path.name} interaction block type does not match interaction_type.")
             for sub in sub_needed:
                 if sub not in txt:
                     warnings.append(f"{md_path.name} lacks subsection '{sub}' (word-for-word standard, see addie-develop/templates/screen.md).")
