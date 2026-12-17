@@ -12,6 +12,7 @@ Built 2026-12-17 from web search excerpts. Full documents were not opened; check
 | [s4_judgment_responsible_use.md](s4_judgment_responsible_use.md) | S4 | How AI errors look, automation bias, delegation and the jagged frontier, data and accountability |
 | [s5_own_work_and_confidence.md](s5_own_work_and_confidence.md) | S5 | Transfer, calibrated confidence, fear and comfort, commitments |
 | [course_benchmark.md](course_benchmark.md) | All | What Coursera and Udemy AI-literacy courses teach, patterns, and what it means for Variant B |
+| [relevance_and_gaps.md](relevance_and_gaps.md) | All | Which topics matter most per session and role family, KB gaps analysis, confidence we have the content |
 | [frameworks_and_assessment.md](frameworks_and_assessment.md) | All | Frameworks to be familiar with and how to assess |
 
 Reports to download by hand (registration or paywall): [reports_to_download.md](reports_to_download.md). Save them in `kb/reports/` and ask for an ingest.

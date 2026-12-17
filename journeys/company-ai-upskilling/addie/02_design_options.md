@@ -124,3 +124,11 @@ Source: [kb/course_benchmark.md](../kb/course_benchmark.md). Search excerpts onl
 
 Status: proposed, not yet reacted to by the owner.
 
+## KB readiness check
+Source: [kb/relevance_and_gaps.md](../kb/relevance_and_gaps.md). Topic relevance by session and role family, a gaps analysis, and a content-confidence rating.
+
+- **Confidence:** high on what to teach; medium to high on the core claims being substantiated; low to medium on substantiation for this specific audience; low on sponsor inputs (policy, tool, sample material); teaching material not started.
+- **Decide first:** G1 company AI policy and approved data rules, G2 which assistant learners use, G3 baseline via the S1 needs poll.
+- **Open scope questions:** G5 speech and audio (named in objective O2, absent from the KB), G6 bias and fairness (not covered).
+- **Cut order if time is short:** S2 timed test, S3 model differences, S4 net time saved, S5 term recap.
+
