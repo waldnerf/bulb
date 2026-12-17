@@ -1,164 +1,227 @@
 # PRD: Training App (live delivery of learning pathways)
 
-Status: Draft v3. Primitive and KPI lists received (sections 7 and 9). Conflicts C1 and C2 ruled (section 13).
+Status: Draft v4. Revised after the content package v2, the publisher and the first interactive preview were built. Rulings C1 and C2 stand (section 14). New open decisions are in section 15.
 
 ## 1. Purpose
 
-A web app for delivering live, trainer-led learning sessions. Learners sign in and see the pathways assigned to them; in a live session the trainer drives while attendees follow in sync on their own device. Content is produced independently by the ADDIE workflow and handed over as a content package; the app does not depend on ADDIE internals.
+A web app for delivering live, trainer-led learning sessions. Learners sign in and see the pathways assigned to them. In a live session the trainer drives and attendees follow in sync on their own device. Content is authored in the ADDIE pipeline and handed over as a content package. The app does not depend on ADDIE internals.
 
-**Non-goals (MVP):** self-paced mode, learner self-enrolment, user groups/cohorts, scheduling (sessions are started ad hoc, no calendar), LLM-generated feedback (designed for, built after MVP), multi-language UI, EU-region or client-specific compliance, per-pathway custom code.
+**Content-led, not exercise-led.** Most screens are explanation: text, graphics, worked examples. An interaction is a short consolidation moment, at most one per topic and about 20% of session time. The app must make hands-off screens good to read and present, not treat them as the gaps between exercises.
 
-## 2. Decisions from discovery
+**Non-goals (MVP):** self-paced mode, learner self-enrolment, groups or cohorts, scheduling, LLM-generated feedback, multi-language UI, EU-region or client-specific compliance, per-pathway custom code.
+
+## 2. Decisions
 
 | Topic | Decision |
 |---|---|
-| Access | Trainer/admin **assigns** pathways to individual users. No groups. Kept simple for MVP |
-| Scheduling | None. Sessions are started ad hoc; no strict schedule |
-| Content conversion | A dedicated skill converts ADDIE outputs to the content package and adds it to the app (section 11) |
+| Access | Admin or trainer assigns pathways to individual users. No groups |
+| Scheduling | None. Sessions start ad hoc |
 | Roles | Admin, trainer, learner |
 | Sign-in | Email magic link |
-| Realtime and backend | Supabase (auth, Postgres, Realtime), on the free plan if limits allow (verify current limits before committing) |
+| Backend | Supabase (auth, Postgres, Realtime), free plan if limits allow (verify before committing) |
+| Hosting | Vercel for the app, Supabase for data. Content ships by redeploy |
 | Session mode | Live, trainer-led only |
-| Join | Sign in, see assigned pathways, press **Join** on an active session. Optional short room code as fallback |
-| Scale | Design for up to ~100 attendees per session |
-| Content delivery | **Files in the repo**; app is rebuilt/redeployed to pick up content |
-| Content format | HTML for prose, **JSON for interactive primitives** |
-| Exercise feedback | Authored in the content (answer keys, explanations, model answers) for MVP. LLM feedback is a planned later capability, **not prioritised for MVP** |
-| Learner data kept | **All telemetry per person** (every captured field in section 7), plus progress, scratchpad and commitments. Trainer views show aggregates by default |
-| Scratchpad export | Download Markdown/PDF; also kept in the learner's account |
-| Trainer screens | Separate synced windows, plus a combined cockpit page |
-| UI customization | **Theme tokens only**, per pathway |
-| Language | English only; UI strings centralised for later translation |
-| Privacy | Good practice: collect only the telemetry listed, no third-party tracking, per-learner delete on request, retention period to be set (C1 follow-up) |
+| Join | Sign in, see assigned pathways, press **Join** on a live session. Short room code as fallback |
+| Scale | Up to about 100 attendees per session |
+| Content format | HTML for prose, JSON for interactions and graphics |
+| Graphics | **Interactive components, never SVG** (section 6) |
+| Feedback | Authored in the content for MVP. LLM feedback later (C2) |
+| Learner data | All telemetry per person, plus progress, scratchpad, commitments. Trainer views show aggregates by default (C1) |
+| Trainer content | **Never served to learners** (section 5.3) |
+| Customisation | Theme tokens only, per pathway |
+| Language | English only; UI strings centralised |
 
 ## 3. Users and roles
 
-- **Admin:** creates users, assigns pathways, manages sessions.
-- **Trainer:** starts, runs and ends a live session; sees telemetry and notes.
+- **Admin:** creates users, assigns pathways, manages sessions, deletes learner data on request.
+- **Trainer:** starts, runs and ends a live session; sees notes, answer keys and telemetry for sessions they run.
 - **Learner:** signs in, joins sessions, uses the scratchpad, exports takeaways.
 
-## 4. Architecture
+## 4. Surfaces
 
-1. **Content package (input contract).** Owned by the app. ADDIE export adapts to it, never the reverse. One folder per pathway at `apps/training/content/pathways/<slug>/`:
-   - `manifest.json`: id, title, language, theme file, ordered **nodes** (`node_id`, title, `duration_min`, optional `group`), each referencing its HTML and primitives.
-   - `nodes/<node_id>.html`: learner-facing prose (sanitised on render; scripts stripped).
-   - `nodes/<node_id>.trainer.html`: speaker notes and facilitation cues, trainer windows only.
-   - `primitives/<primitive_id>.json`: typed config for each interactive primitive (see 7), referenced from the node.
-   - `theme.json`: per-pathway design tokens (see 8).
-   Validated by a schema at build time; invalid packages fail the build.
-2. **Realtime state broker (Supabase Realtime).** One channel per live session broadcasts: `active_node_id`, timer state, unlocked/revealed interactions, and trainer messages. Presence tracks who is connected. Late joiners fetch the current state on connect and then follow events.
-3. **Responses.** Every telemetry event listed in section 7 is stored per person (`responses`) and rolled up into aggregate tallies for the trainer view. Row-level security restricts each learner to their own rows and trainers to the sessions they run; admins can delete a learner's data on request.
-4. **Learner screen (one).** Distraction-free full-viewport rendering of the active node plus the personal scratchpad drawer.
-5. **Trainer windows (several), each its own URL, all synced to the same session:**
-   - **Stage mirror:** exactly what attendees see.
-   - **Notes & cues:** time-boxed speaker notes and facilitation cues for the active node.
-   - **Navigator:** filmstrip/graph of nodes; jump non-linearly; mark the next node.
-   - **Telemetry:** live KPIs (section 9).
-   - **Cockpit:** all four panes in one page.
-6. **No screen sharing.** Attendees render content natively from the same state.
+| Surface | Audience | What it shows |
+|---|---|---|
+| **Learner screen** | Attendee, phone or laptop | Active screen only, full viewport, mobile first. Header (pathway, topic, screen n of N, time left), the screen, scratchpad drawer, connection status |
+| **Stage display** | Projector | Same content as the learner screen at presentation size. Read-only, no scratchpad |
+| **Trainer cockpit** | Trainer | Navigation panel, timer, stage preview with Previous / Next / Reveal, script, engagement KPIs, deep dive, facilitation cue |
+| **Trainer windows** | Trainer | The cockpit panes as separate synced URLs: stage mirror, notes and cues, navigator, telemetry |
+| **Preview** | Author, reviewer | Any screen of any package, attendee or trainer view, no session needed (built) |
+| **Admin tables** | Admin | Users, assignments, sessions. Plain tables |
 
-## 5. Functional requirements
+### 4.1 Learner screen anatomy
+1. **Header (generated):** pathway, session, topic, screen n of N, time left in the topic.
+2. **Attendee View (from the screen file):** headline, body, graphics, then the interaction widget if the screen has one.
+3. **Footer (generated):** scratchpad toggle, connection status.
 
-### 5.1 Sign-in and pathways
+After a reveal, the interaction region shows the group result and the authored explanation. Hands-off screens have no interaction region.
+
+### 4.2 Trainer cockpit anatomy
+| Pane | Source | Behaviour |
+|---|---|---|
+| Navigation panel | **Generated** from node order, topic titles, minutes and `nav_label` | Sessions, topics with minutes, screens with duration; interactive screens tagged; current screen marked; click to jump; shows time spent against plan per topic |
+| Timer | Generated | Screen planned vs elapsed; topic planned vs elapsed; start, pause, reset |
+| Stage preview | Learner view | Mirrors the active screen. Buttons: Previous, Next, Reveal results |
+| Script | Trainer Notes, Script | Timestamped cues (`[00:30] ...`); current cue highlighted from the elapsed time |
+| Engagement KPIs | Computed from responses, plus the authored KPI text | Section 9 |
+| Deep dive | Trainer Notes, Deep dive | Answer keys, likely questions, evidence. Trainer only |
+| Facilitation cue | Facilitation Cue | One short block of what to do if the room is quiet or ahead of time |
+
+The navigation panel is never written by hand in a screen file.
+
+## 5. Architecture
+
+### 5.1 Content package v2 (input contract, owned by the app)
+One folder per pathway at `apps/training/content/pathways/<slug>/`. Built and validated by `scripts/publish_journey.py` and `npm run validate:content`.
+
+| File | Content | Audience |
+|---|---|---|
+| `manifest.json` | schemaVersion 2, sessions, topics (id, title, minutes), ordered nodes (id, nav_label, duration, topic, `interactive`, `hasPrimitive`, interaction type) | Both |
+| `nodes/<id>.html` | Attendee View, with `data-graphic` placeholders. No scripts, iframes, objects or SVG | Learner |
+| `nodes/<id>.trainer.html` | Script, trainer screen, engagement KPIs, deep dive, sources, facilitation cue | **Trainer only** |
+| `primitives/<id>.json` | Interaction config: prompt, items, feedback, keys, `senses`, `trainer_use` | Public part learner, keys trainer until reveal |
+| `graphics/<id>.json` | Graphic spec: `diagram`, `mock`, `figure_cards` | Learner |
+| `theme.json` | Design tokens | Both |
+
+Invalid packages fail the build with the screen id and field.
+
+### 5.2 Realtime broker (Supabase Realtime)
+One channel per live session carries `active_node_id`, timer state, `revealed` interaction ids and trainer messages. Presence gives the connected count. A late joiner reads current state, then follows events. Latency target under 1 s.
+
+### 5.3 Answer keys and trainer content stay off the learner's device
+**Problem found in the preview:** the build bundles every file, so keys (`key`, `verdict`, `why`, `model_rewrite`) and trainer HTML reach every browser. The DOM hides them, the network does not.
+
+**Requirement:** a learner session never receives trainer HTML or answer keys before a reveal.
+- The publisher splits each primitive into a **public part** (prompt, items, options) and a **private part** (keys, feedback text, model answers).
+- Trainer HTML and private parts are not in the learner bundle. They load into a Supabase table `content_private(pathway_slug, node_id, kind, body)` at deploy time.
+- Row-level security: trainers and admins read all of it. Learners read a private part only when the session's `revealed` list contains that interaction, through a function that returns the feedback for that item only.
+- For interactions scored per learner (spot the flaw, rank), the learner submits first; the function then returns feedback for that submission.
+
+### 5.4 Responses
+Every telemetry event in section 8 is stored per person in `responses` and rolled up into tallies for the live trainer view. Row-level security: a learner reads their own rows, a trainer reads rows of sessions they run, an admin deletes a learner's data on request.
+
+### 5.5 Rendering
+Learner and trainer surfaces read the same package. HTML is sanitised again on render. Graphics hydrate into `data-graphic` placeholders as React components. Interaction widgets render from the primitive JSON.
+
+## 6. Graphics
+Interactive, built from HTML and CSS, keyboard operable, with alt text from the spec. No SVG.
+
+| Kind | Source in the screen file | Behaviour |
+|---|---|---|
+| `diagram` | mermaid flowchart | Click or focus a node: highlights linked nodes, shows detail or outgoing links; loops and return arrows shown |
+| `mock` | screenshot-mock | Chat or document mock-up with tappable callouts that open a note |
+| `figure_cards` | chart from a markdown table | Tap a card to reveal the measure and source |
+| table | markdown table | Plain HTML table |
+
+Chart sources not yet supported (mermaid `xychart` in Sessions 3 and 4) stop the publisher until a component exists. Reduced motion is respected. On the stage display, graphics render at presentation size without hover dependence.
+
+## 7. Functional requirements
+
+### 7.1 Sign-in and pathways
 1. Magic-link sign-in; no passwords.
-2. Home lists the user's assigned pathways with next/active session.
-3. Admin screen: create/invite users, set role, assign pathways to users or groups, create and schedule sessions. Plain tables are enough for MVP.
+2. Home lists assigned pathways with the active session, if any.
+3. Admin tables to invite users, set roles, assign pathways, start and close sessions.
 
-### 5.2 Live session lifecycle
-1. Trainer creates/starts a session for a pathway; state becomes `live`.
-2. Attendees see **Join** on their pathway; joining subscribes them to the session channel and shows the active node.
-3. Trainer controls: next/previous/jump, start/pause/reset timer, unlock/reveal an interaction, end session.
-4. Reconnecting attendees resume at the current state without losing scratchpad content.
+### 7.2 Live session lifecycle
+1. Trainer starts a session; status becomes `live`.
+2. Attendees press **Join**; the learner screen shows the active node within about 1 s.
+3. Trainer controls: next, previous, jump, timer start, pause, reset, reveal, end.
+4. A reconnecting attendee resumes at the current node with the scratchpad intact.
 5. Ending a session locks interactions and offers scratchpad export.
 
-### 5.3 Scratchpad
-- Per-learner, per-session; autosaves; supports text and captured commitments.
-- Export Markdown/PDF on demand and at session end; saved copy remains in the account.
+### 7.3 Scratchpad
+Per learner and session, autosaves, holds text and commitments. Export as Markdown and PDF at any time and at session end; a copy stays in the account.
 
-### 5.4 Trainer telemetry
-Live KPIs defined per primitive (section 9), plus connected count and overall participation for the active interaction.
+### 7.4 Preview
+Any package screen opens at `/preview/<slug>/<node>` in attendee or trainer view with the generated navigation panel. Authoring and review use it; it needs no session. Access limited to trainers and admins once auth exists.
 
-## 6. Non-functional requirements
-- Interaction latency from trainer action to attendee screen: under ~1 s on normal broadband.
-- Works on current desktop and mobile browsers; learner screen is mobile-first.
-- Stage mirror and display views legible on a projector (large type, high contrast).
-- Accessible: keyboard operable, sufficient contrast, reduced-motion respected.
-- Free-plan awareness: keep per-session messages and connections within limits; degrade gracefully (e.g., throttle telemetry updates) rather than fail.
+## 8. Primitives
+The names are the canonical `interaction_type` values from ADDIE (`style/interactions-primitives.md`). The zod schemas in `packages/content-schema` are the contract.
 
-## 7. Primitives
-Every beat is a typed JSON primitive rendered by a templated React component. Authored feedback ships inside the JSON. LLM feedback is a later capability (C2). The names below are the canonical `interaction_type` values used by ADDIE (`style/interactions-primitives.md`).
-
-### 7.1 Interactive primitives (9)
-| Primitive | What it does | Telemetry captured | Metrics computed |
+### 8.1 Interactive primitives
+| Primitive | Telemetry captured | Metrics for the trainer | Status |
 |---|---|---|---|
-| `diagnostic_poll` | Pre-concept pulse or expectation check before explaining | started, selected_option, submitted | Option distribution %, participation/completion rate |
-| `decision_scenario` | Workplace/story situation; learner picks a path and sees consequences | started, chosen_option, rationale_submitted, completed | Choice distribution %, completion rate, personal-feedback delivered rate |
-| `spot_the_flaw` | Learner flags hidden risks or faulty assumptions in an example or draft | started, flagged_items, reason_note, completed | Flaw-flagging participation %, avg flaws identified, feedback given count |
-| `compare_and_rank` | Learner ranks or picks best fit against a concrete constraint | started, ranking_or_pick, constraint_note, completed | Top-pick share %, completion rate, personal-feedback delivered rate |
-| `before_after_rewrite` | Learner sharpens a rough or risky draft toward a clear goal | started, rewrite_text, submitted_for_feedback, completed | Submission rate, feedback turns per learner, completion rate |
-| `tradeoff_slider_or_toggles` | Learner adjusts parameters/constraints and observes outcome shifts | started, final_settings, completed | Completion rate, final setting distribution %, personal-feedback rate |
-| `copy_prompt_sandbox` | Learner copies a bracketed prompt for their own AI tool and reports back | copied_prompt, outcome_note_submitted, completed | Copy rate, external-run report-back rate, personal-feedback rate |
-| `live_prompt_chat` | Embedded chat where the learner prompts directly and gets prompt feedback | prompt_sent_count, latest_prompt_or_outcome, feedback_received, completed | Active chatters %, avg prompts sent, learners receiving feedback % |
-| `commitment_card` | Practical pledge naming a real-work habit/check and trigger | habit_text, trigger_text, completed | Commitment completion rate, trigger+action completeness % |
+| `diagnostic_poll` (true/false, rating, choice; scored or `key: none`) | started, answers, submitted | Distribution per item, submitted share | Rendered |
+| `decision_scenario` (options, or several items) | started, chosen option, rationale, completed | Choice distribution, completion | Rendered |
+| `spot_the_flaw` (supported/unsupported, optional confidence, omissions) | started, verdicts, confidence, omissions, completed | Share flagging each flaw, average found, confidence against accuracy | Rendered |
+| `compare_and_rank` | started, pick or ranking, completed | Top-pick share, completion | Rendered |
+| `before_after_rewrite` (model rewrite, self-check list) | started, rewrite text, ticked items, completed | Submission rate, checklist ticks per item | Rendered |
+| `commitment_card` | habit, trigger, completed | Completion, completeness | Rendered |
+| `tradeoff_slider_or_toggles` | started, final settings | Completion, setting distribution | Schema only |
+| `copy_prompt_sandbox` | copied, outcome note | Copy rate, report-back rate | Schema only |
+| `live_prompt_chat` | prompts sent, feedback received | Active chatters, prompts per learner | **Deferred** until the LLM connection (C2) |
 
-**MVP scope note:** `live_prompt_chat` is **deferred** until the LLM connection is built (it cannot work without it). `before_after_rewrite` ships in the MVP with authored feedback (a model rewrite plus a checklist the learner self-assesses against); its "feedback turns per learner" metric starts at 0 and becomes meaningful when LLM feedback arrives. Config schemas reserve a `feedback.mode` field (`authored` now, `llm` later) so content does not change when the LLM is added.
+Authored feedback ships with each primitive. `feedback.mode` is `authored` now and reserved for `llm` later.
 
-### 7.2 Deep-dive primitives (8, read-only)
-All capture `viewed`, `completed`; metrics are completion rate and participation across topic screens (`debrief_and_synthesis`: session wrap-up participation).
-`story_beat` (narrative episode grounding a concept) · `anatomy_breakdown` (step-by-step deconstruction of an artifact or workflow) · `mental_model_explainer` (visual + plain-language mechanics and boundaries) · `failure_mode_case` (post-mortem: how an approach fails, root cause, recovery) · `side_by_side_contrast` (closely confused concepts compared) · `guided_walkthrough` (judgment or workflow demonstrated with reasoning) · `faq_or_objection_drill` (answers to realistic pushbacks) · `debrief_and_synthesis` (rule of thumb, pitfalls, next step).
+### 8.2 Deep-dive screens (hands-off)
+Eight types: `story_beat`, `anatomy_breakdown`, `mental_model_explainer`, `failure_mode_case`, `side_by_side_contrast`, `guided_walkthrough`, `faq_or_objection_drill`, `debrief_and_synthesis`. They have no JSON file. The type is a tag in the manifest and a template hint. Telemetry: `viewed`, and time on screen.
 
-### 7.3 Per-primitive definition (required before build)
-JSON config schema, attendee view, trainer view, emitted events, stored fields, authored feedback fields, computed KPIs. Schemas live in `packages/content-schema` and are shared with the conversion skill.
+### 8.3 Interaction widgets replace control descriptions
+The Attendee View of an interactive screen currently also describes the controls ("Button: Submit", the statements as a list). The renderer must show the widget once. **Open decision D1 (section 15).**
 
-## 8. Per-pathway UI customization (theme tokens only)
-`theme.json` in each pathway folder, validated against a fixed token schema. Tokens apply to all surfaces of that pathway, never to behaviour or layout.
-- Colour: primary, accent, background, surface, text, success, warning, danger (contrast checked at build; failing themes rejected).
-- Typography: font family (from an allowed list), base size scale.
-- Shape and density: corner radius, spacing scale.
-- Brand: logo, display name on the pathway's screens.
-- Fallback to the default theme for any missing token.
+## 9. Engagement KPIs
+Each screen file has an Engagement KPIs block in Trainer Notes: what to watch, with a trigger and an action (for example "under 60% submitted at 2:30, say 'one more minute'").
 
-## 9. Participation KPIs
-Defined per primitive in 7.1 and 7.2. Common plumbing for all: connected count, started/completed counts, response timing. Trainer telemetry window shows, for the active node, the primitive's own metrics (distribution bars, completion rate, feedback-delivered rate, etc.) plus session-level continuity (participation across topic screens, wrap-up participation).
+**MVP:** the trainer pane shows the computed metrics from section 8.1 and the authored KPI text beside them. Triggers are text only.
+**Later:** structured `kpis` in the interaction block (metric, threshold, time, message) so the pane highlights a trigger when it fires. Needs a convention change in `md_conventions.md`.
 
-Because all telemetry is stored per person, every metric is computed directly from `responses` and `node_progress`; running aggregates are only a performance optimisation for the live trainer view.
+Common to all screens: connected count, started and completed counts, response timing, and topic-level participation. Every metric is computed from `responses` and `node_progress`; running tallies are only a speed-up for the live view.
 
-## 10. Data model (Supabase, indicative)
-`profiles(user_id, role, display_name)` · `pathways(slug, title, content_version)` · `assignments(user_id, pathway_slug)` · `sessions(id, pathway_slug, trainer_id, status, started_at, ended_at)` · `session_state(session_id, active_node_id, timer, unlocked)` · `node_progress(session_id, user_id, node_id, started, completed)` · `tallies(session_id, node_id, primitive_id, key, count, sum)` · `responses(session_id, user_id, node_id, primitive_id, event, payload, created_at)` *(all telemetry events from section 7)* · `scratchpads(session_id, user_id, body, commitments, updated_at)`.
+## 10. Per-pathway theme
+`theme.json` holds design tokens: colour (primary, accent, background, surface, text, success, warning, danger; contrast checked at build), typography (family from an allowed list, size scale), shape and density (radius, spacing), brand (logo, display name). Tokens never change behaviour or layout. Missing tokens fall back to the default theme. The current package ships an empty theme.
 
-## 11. ADDIE to app: the conversion skill
-ADDIE stays independent of the app. A new repo-wide skill, **`addie-publish`** (`.claude/skills/addie-publish/SKILL.md`), converts a journey's outputs into the app's content package and adds it to the web app.
+## 11. Data model (Supabase, indicative)
+`profiles(user_id, role, display_name)` · `pathways(slug, title, content_version)` · `assignments(user_id, pathway_slug)` · `sessions(id, pathway_slug, trainer_id, status, started_at, ended_at)` · `session_state(session_id, active_node_id, timer, revealed)` · `node_progress(session_id, user_id, node_id, viewed_at, seconds, completed)` · `responses(session_id, user_id, node_id, primitive_id, event, payload, created_at)` · `tallies(session_id, node_id, primitive_id, key, count, sum)` · `scratchpads(session_id, user_id, body, commitments, updated_at)` · `content_private(pathway_slug, node_id, kind, body)`.
 
-1. **Reads:** `journeys/<slug>/` (journey.yaml, blueprint, screen plan, screen files with their `interaction_type`), the shared primitive schemas, and the theme if present.
-2. **Maps:** each screen becomes a node. Prose in Attendee View and the Layout and Graphics subsections of Displayed Elements becomes `nodes/<id>.html`; the Interaction subsection of Displayed Elements becomes the primitive JSON; Trainer Notes and Facilitation Cue become `nodes/<id>.trainer.html`; the screen's `interaction_type` selects a primitive and Claude fills its JSON config from the screen content (options, answer keys, authored feedback).
-3. **Writes:** `apps/training/content/pathways/<slug>/` (manifest, nodes, primitives, theme) into the repo. Content is deployed by rebuilding the app (files-in-repo decision).
-4. **Validates:** manifest and every primitive against the schemas; HTML sanitisation check; contrast check on the theme; every `interaction_type` must be a known primitive. Fails loudly with node and field.
-5. **Gate:** refuses to publish screens that are `draft`, `changes_needed` or `stale_upstream` unless `--include-unapproved`, and reports what was skipped. Records the published rev in the manifest and `versions.jsonl`.
-6. **Idempotent and diffable:** re-running updates only changed nodes; previous published state stays in git history.
-7. **Hand-off to `addie-implement`:** implement calls publish as its delivery step, replacing the current `export_web.py` call.
+## 12. ADDIE to app
+Handled by `addie-publish` and `scripts/publish_journey.py` (built). It reads approved screens, writes the package in 5.1, fails loudly on unknown interaction types, unused graphics, unsafe markup and minute mismatches, and skips draft screens unless `--include-unapproved`. Changes needed by this PRD:
+1. Split primitives into public and private parts (5.3).
+2. Emit the private bundle for upload to `content_private`.
+3. Resolve D1.
+4. Add the chart component for Sessions 3 and 4.
 
-The tracker UI (separate PRD) is unaffected; it reads journeys, not the published package.
+Published today: Session 1 only (30 screens, 5 primitives, 9 graphics). Session 2 is held back by the owner.
 
-## 12. Acceptance criteria (MVP)
-1. A learner signs in by magic link and sees only their assigned pathways.
-2. A trainer starts a session; an attendee joins and sees the active node within ~1 s; jumping nodes updates all attendees.
-3. A poll/quiz shows live participation and an aggregated distribution to the trainer, and a reveal to attendees; each learner's telemetry is stored against them and is visible only to them, the session's trainer and admins.
-3b. Deleting a learner removes their `responses`, `node_progress` and `scratchpads`.
-4. Stage, notes, navigator and telemetry open as separate synced windows and as one cockpit page.
-5. A reconnecting attendee returns to the current node with scratchpad intact.
-6. Scratchpad exports as Markdown and PDF at session end.
-7. Changing `theme.json` for a pathway restyles all its screens without code changes; an invalid or low-contrast theme fails the build.
-8. A malformed content package fails validation with a clear error; scripts in HTML never execute.
-9. A 100-attendee rehearsal stays within the Supabase plan limits.
+## 13. Non-functional requirements
+- Trainer action to attendee screen under about 1 s on normal broadband.
+- Current desktop and mobile browsers; learner screen mobile first.
+- Stage display legible on a projector: large type, high contrast.
+- Keyboard operable, sufficient contrast, reduced motion respected.
+- Stay within Supabase plan limits for 100 attendees; throttle telemetry updates before failing.
+- Privacy: collect only the telemetry listed, no third-party tracking, per-learner delete, retention 12 months after session end (configurable), a learner can see what is stored about them.
 
-## 13. Rulings and open questions
+## 14. Rulings
+**C1: store all telemetry per person.** Retention 12 months after session end. Sign-in states that responses are visible to the trainer.
+**C2: LLM feedback via a server-side connection, not in MVP.** When built: server function only, rubric from the content, per-learner usage cap, a rule on what may be pasted.
+Also ruled: Vercel plus Supabase; Supabase free plan for now.
 
-**C1 (ruled): store all telemetry per person.** Follow-ups: set a retention period (suggest 12 months after session end, configurable), show learners what is stored about them, and state in the sign-in flow that responses are visible to the trainer.
+## 15. Open decisions
+| # | Decision | Recommendation |
+|---|---|---|
+| D1 | Attendee View of interactive screens repeats the widget as prose | Publisher drops the control-description lines (statement lists, "Button: ...", "After submitting: ...") and keeps headline and framing text; the widget supplies the rest |
+| D2 | Where private content lives | Supabase table with row-level security (5.3), not static files |
+| D3 | Structured KPI triggers | After MVP; text only for now |
+| D4 | Realtime sync before Supabase | Build the three surfaces first against a local broadcast channel in one browser, then swap in Supabase Realtime |
 
-**C2 (ruled): LLM feedback comes via a server-side connection, not prioritised for MVP.** MVP uses authored feedback; `live_prompt_chat` is deferred; `before_after_rewrite` uses authored model answer plus self-assess checklist. When built: server-side function only (key never in the browser), rubric supplied by the content, usage budget and rate limit per learner, and a rule on what may be pasted.
+## 16. Build plan (rough, working days for one developer with Claude)
+| Phase | Scope | Days |
+|---|---|---|
+| 0 Done | Package v2, publisher, schemas, interactive graphics, six interaction widgets, preview | n/a |
+| 1 | Learner, stage and trainer cockpit on package v2 with local sync; navigation panel, timer, script cues, reveal; D1 | 4 to 5 |
+| 2 | Supabase: auth, sessions, Realtime channel, join, reconnect | 4 to 5 |
+| 3 | Responses, tallies, KPI pane, private content and keys with reveal, publisher split (5.3) | 4 to 5 |
+| 4 | Scratchpad and export, admin tables, assignments, theme tokens | 3 to 4 |
+| 5 | Remaining primitives, chart component, accessibility pass, 100-attendee rehearsal | 3 to 4 |
 
-Resolved:
-- "Other backend calls" from ADDIE / results back to `addie-evaluate`: out of scope for this PRD, covered elsewhere.
-- Supabase free plan is acceptable for now; revisit if limits are hit in live sessions.
-- Hosting: **Vercel** (static/SSR app) plus Supabase. Content changes ship by redeploy.
-- Retention: 12 months after session end, configurable. Per-learner data visible to that learner, the session's trainer, and admins.
+## 17. Acceptance criteria (MVP)
+1. A learner signs in by magic link and sees only assigned pathways.
+2. A trainer starts a session; an attendee joins and sees the active screen within about 1 s; jumps update everyone.
+3. A poll shows live participation and distribution to the trainer and a result to attendees after reveal. Each learner's data is visible only to them, the session's trainer and admins. Deleting a learner removes their `responses`, `node_progress` and `scratchpads`.
+4. **No trainer HTML and no answer key is present in the learner bundle or network traffic before a reveal.**
+5. The navigation panel is generated from the package; adding a screen to the package adds it to the panel with no other edit.
+6. Stage, notes, navigator and telemetry open as synced windows and as one cockpit page.
+7. A reconnecting attendee returns to the current screen with the scratchpad intact.
+8. Every graphic is operable by keyboard and has alt text; none is SVG.
+9. Scratchpad exports as Markdown and PDF.
+10. A change to `theme.json` restyles all screens of the pathway; a low-contrast theme fails the build.
+11. A malformed package fails validation with the screen id; scripts in HTML never run.
+12. A 100-attendee rehearsal stays within plan limits.
