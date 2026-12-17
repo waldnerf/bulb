@@ -7,10 +7,10 @@ description: Execute Tier 2 (Design) of ADDIE using Backward Design — research
 
 Use this skill to design the course structure (`addie/02_design_options.md` and `addie/02_blueprint.xlsx`) without defining screens. **Objective of this step:** map clear learning objectives, lesson structure, activities and media choices; set the overall course structure (session count, titles, logical order, format as a hands-on / hands-off split from the primitives chosen), session-level learning goals and the assessment plan.
 
-## Working Style (Research First, Then One Decision at a Time)
-- **Research before any question:** run the Design research phase below and write the brief first. Do not ask the user for structural inputs until the brief exists.
-- **Lead with a recommendation:** every question carries a concrete recommendation (first option, "Recommended") grounded in the brief and the approved analysis. Never a blank-page questionnaire.
-- **One focused choice per turn:** one AskUserQuestion decision at a time, then move on. Never dump multi-part lists or full drafts.
+## Working Style (Research First, Then a Full Recommendation)
+- **Research before any recommendation:** run the Design research phase below and write the brief first.
+- **Recommend, then react:** present a complete, concrete structure grounded in the brief and the approved analysis so the user can judge the sessions as a whole. Never a questionnaire for details you can recommend.
+- **Changes one at a time:** apply reactions individually and restate only what changed.
 - **Skip what is settled:** confirm already-settled items in one line instead of re-asking.
 - **Structure stays on the backend:** snapshots, cascades and `versions.jsonl` run quietly through the scripts.
 - **Log feedback in the flow:** pushback, tweaks and late feedback go straight to `reviews/comments.jsonl` (`--add-comment` with `--level`, `--target-id`, `--target-rev`, `--format`, `--late` when revising reviewed/approved work).
@@ -32,21 +32,17 @@ Use WebSearch (load via ToolSearch if deferred). Aim for 4-7 focused searches, t
 3. **Assessment evidence:** how this subject's skills and confidence are assessed (formative checks, performance tasks, self-rating and calibration, delayed transfer measures).
 Brief format: a table `Need -> core topics / themes -> skills & capabilities -> frameworks to know -> so what for structure`, then 5-8 findings each with a so-what for structure, formats, activities or assessment, then caveats and sources (one line each). Synthesise; do not list sources.
 
-## Phase B — Guided Intake (one question at a time, each with a recommendation)
-Each step: state the recommendation and why in one or two lines, ask a single AskUserQuestion, log any pushback, then go to the next. Recommended order:
-1. **Session count and budgets:** number of sessions, `session_budget_min` each, optional `suggested_break_min`.
-2. **Session titles and logical order:** themes grouped from the brief; order by dependency and load.
-3. **Session format (high-level hands-on / hands-off split, derived from primitives):** at this stage format is not lecture / workshop / seminar / lab labels. Choose the primitives per topic from `style/interactions-primitives.md` (interactive = hands-on, deep-dive = hands-off) with minutes, and report the hands-on and hands-off split per session and overall. Propose the split first; the user confirms or tweaks.
-4. **Session-level learning goals:** one observable goal per session tied to the approved objectives.
-5. **Activities, media and framing:** confirm the hands-on type per topic (`diagnostic_poll`, `decision_scenario`, `spot_the_flaw`, `compare_and_rank`, `before_after_rewrite`, `tradeoff_slider_or_toggles`, `copy_prompt_sandbox`, `live_prompt_chat`, `commitment_card`, `none`), media (text, diagram, example, short demo, worksheet), and the through-line or story framing, if any.
-6. **Assessment plan:** per objective, the evidence (formative checks, performance tasks, ratings), when, and who sees the results.
-7. **Skills, outcomes and topics:** new skills, learning outcomes, topics with `topic_duration_min` only.
-8. **Snapshot, write artifacts, log feedback and sync.**
+## Phase B — Recommendation First, Then Reactions
+Do not interrogate the user for structural inputs: they cannot judge a session in the abstract. After Phase A, present **one complete recommended course structure** and let the user react.
+1. **Write `## Recommended Course Structure` in `addie/02_design_options.md` and present the same content in chat**, per session: `session_id` and **title**, **learning goal** (observable), **topics** (name, core content, primitive from `style/interactions-primitives.md`, minutes), **skills developed**, **hands-on / hands-off split** (minutes and %, derived from the primitives: interactive = hands-on, deep-dive = hands-off), `session_budget_min` and optional `suggested_break_min`. Add: session count and logical order with reasons, the overall hands-on / hands-off split, the **assessment plan** (per objective: evidence, when, who sees it; self-ratings; delayed follow-up), and media notes. Where `journey.yaml` has no sessions, recommend the session count and budgets from the research; where the owner already fixed them, use them. Base all of it on the approved analysis and the brief; state which findings drive each choice.
+2. **Then invite reactions in plain text** (what to keep, change, merge, split, add or drop). Use AskUserQuestion only for a genuine fork the user must choose between, never for details the recommendation can settle.
+3. **Apply reactions one change at a time,** logging each as a comment (`--add-comment --level design_option` or `topic`/`session`), and restate only the changed parts.
+4. When the user is satisfied, write the blueprint (see Execution Steps), then ask for review. Skip nothing already settled.
 
 ## Execution Steps
 1. Read `./style/learning_principles.md`, `journey.yaml`, `addie/01_analysis.md` (check its `Status:`; proceed when `in_review` or `approved`, otherwise stop and say so), `style/voice_and_style.md`, optional `kb/`, existing `addie/02_blueprint.xlsx`, and `reviews/comments.jsonl`.
 2. Run **Phase A** and write the brief.
-3. Run **Phase B**, one decision at a time. For creative direction, propose 2-3 distinct options in `02_design_options.md` when the user wants options (trade-offs and pacing).
+3. Run **Phase B**: present the recommended structure first; offer 2-3 distinct options in `02_design_options.md` only when the user asks for options.
 4. **Version snapshot before changes:** snapshot an existing `02_blueprint.xlsx` into `history/blueprint/` and record it in `versions.jsonl`; likewise `journey.yaml` when sessions change.
 5. **Write/update `addie/02_blueprint.xlsx`** with columns: `session_id`, `session_title`, `session_format`, `session_goal`, `session_budget_min`, `suggested_break_min`, `session_rev`, `new_skills`, `learning_outcomes`, `assessment_plan`, `topic_id`, `topic_name`, `core_content`, `hands_on_type`, `media`, `topic_duration_min`, `topic_rev`, `status`, `reviewer_notes`, plus a Summary/Check block with `sum(topic_duration_min)` vs. `session_budget_min` and the reported active ratio (informational). Write confirmed sessions to `journey.yaml`.
 6. **Cascade upstream changes:** `python3 scripts/sync_addie.py --journey ./journeys/<slug> --cascade-from design`.

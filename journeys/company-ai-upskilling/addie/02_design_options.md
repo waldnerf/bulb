@@ -27,5 +27,53 @@ Sources are search excerpts (full documents not opened); caveats are stated per 
 | F7 | Structured generative-AI training was linked to higher AI literacy and lower anxiety in a 12-week microlearning study with 119 teacher trainees ([summary](https://www.devdiscourse.com/article/technology/4016996-learning-to-work-with-ai-could-ease-future-teachers-fear-of-being-replaced)) | Students, small sample, news summary; no employee workshop trial found | Treat fear reduction as a hypothesis; measure fear and comfort at the start and end of each session |
 | F8 | Frameworks pre-date generative AI or target schools (Long and Magerko 2020; [EC/OECD AILit](https://education.ec.europa.eu/es/whats-new/news/new-ai-literacy-framework-helps-schools-prepare-learners-for-the-age-of-artificial-intelligence)) | Competency lists not fully retrieved | Use as a coverage check, not to set the structure |
 
-### Structure hypothesis (to confirm one input at a time)
-Spaced, mostly hands-on sessions that follow the analysis clusters in dependency order, with short framing, role-specific practice, own-answer-first checking, self-ratings every session and a delayed follow-up pulse. Open inputs, in order: session count and budgets; titles and order; formats; session goals; activities and media; assessment plan; topics.
+## Recommended Course Structure
+Status: draft, for reaction. Five sessions of 90 minutes (decided), optional 10-minute break each. Hands-on = interactive primitives; hands-off = deep-dive primitives. Overall about 131 minutes hands-off (29%) and 319 hands-on (71%).
+
+| Session | Title | Learning goal (observable) | Hands-off / on |
+|---|---|---|---|
+| S1 | AI in context | Explain in plain words what AI is and is not, tell it apart from other tools, use the first key terms, and complete a first successful task on own work | 35 / 55 |
+| S2 | What assistants can do | Describe what an assistant can do with text, documents, images and speech, say where models and limits differ, and predict whether a task will work before testing it | 25 / 65 |
+| S3 | Working with AI | Decide whether to delegate, share or keep a task, write and refine a prompt that meets a brief, and estimate net time saved | 23 / 67 |
+| S4 | Trusting and using responsibly | Find errors and gaps in AI output and name the check, make correct share, redact or withhold calls; leads state what they would ask when reviewing | 28 / 62 |
+| S5 | AI in my work | Use an AI assistant with confidence on own day-to-day tasks, commit to a task and trigger, and explain the key terms in own words | 20 / 70 |
+
+### Topics, primitives and skills
+| Session | Topic (core content) | Primitives (min) | Skills developed |
+|---|---|---|---|
+| S1 | What AI is and how it differs (demystify: plain-terms how it works, where it fails, versus search, automation, office tools) 30 | mental_model_explainer 12, side_by_side_contrast 8, diagnostic_poll 10 | Recognise AI versus other tools; describe how it works and fails |
+| S1 | First hands-on (an easy, in-strength task on own work) 35 | copy_prompt_sandbox 35 | Run a first prompt; judge the result |
+| S1 | First terms in use (model, prompt, hallucination) 15 | guided_walkthrough 5, compare_and_rank 10 | Use terms correctly |
+| S1 | Wrap-up and self-ratings 10 | debrief_and_synthesis 10 | Reflect; rate confidence, comfort, fear |
+| S2 | Capabilities (text, documents, images and scans, speech) 35 | anatomy_breakdown 10, copy_prompt_sandbox 25 | Use an assistant on documents, images and speech |
+| S2 | Models and limits (models, tokens, context window) 30 | mental_model_explainer 10, compare_and_rank 20 | Read limits; compare models |
+| S2 | Inside versus outside the frontier (predict, then test) 20 | decision_scenario 20 | Predict where a task will fail |
+| S2 | Wrap-up 5 | debrief_and_synthesis 5 | Reflect |
+| S3 | Delegation (value, risk, data, cost of checking) 30 | side_by_side_contrast 8, compare_and_rank 22 | Delegate, share or keep with reasons |
+| S3 | Prompting and refinement (task, context, format, constraints) 40 | guided_walkthrough 10, before_after_rewrite 30 | Write and refine prompts |
+| S3 | Net value (time with and without AI) 15 | tradeoff_slider_or_toggles 15 | Estimate net time saved |
+| S3 | Wrap-up 5 | debrief_and_synthesis 5 | Reflect |
+| S4 | Verification routines (facts, numbers, conditions, reasoning, sources, by role) 40 | failure_mode_case 10, spot_the_flaw 30 | Check output; calibrate trust |
+| S4 | Data decisions and accountability 30 | faq_or_objection_drill 8, decision_scenario 22 | Share, redact or withhold; stay accountable |
+| S4 | Lead review task (review lens and coaching questions) 10 | compare_and_rank 10 | Review and coach AI-assisted work |
+| S4 | Wrap-up 10 | debrief_and_synthesis 10 | Reflect |
+| S5 | Personal use cases (own tasks, full loop) 45 | guided_walkthrough 5, copy_prompt_sandbox 40 | Apply the loop to own work |
+| S5 | Commitment (task, trigger, first step) 20 | commitment_card 20 | Commit to a real-work habit |
+| S5 | Consolidation (terms and habits; retake of the S1 poll) 20 | diagnostic_poll 10, debrief_and_synthesis 10 | Explain terms; see own progress |
+| S5 | Close 5 | debrief_and_synthesis 5 | Final self-ratings |
+
+### Order, rationale and evidence
+Order follows dependency: mental model, then capabilities and limits, then the working loop, then trust and data, then own work. Research drivers: active learning beats lecture (F1); spaced sessions beat one long event (F2); role-specific practice and a lead task inside shared sessions (F3); checking output through planted errors (F4); self-ratings every session and a delayed pulse (F5, F6, F7). Demystifying is front-loaded in S1; hands-on grows from S2.
+
+### Assessment plan
+| Objective | Evidence | When | Who sees it |
+|---|---|---|---|
+| O1 literacy | diagnostic_poll items in S1, retaken in S5; terms explained in own words | S1, S5 | Learner own result; trainer aggregate |
+| O2 capabilities and limits | Predict-then-test accuracy on mixed tasks | S2 | Learner; trainer aggregate |
+| O3 delegation, O4 prompting | Task sort with reasons; refined prompt meets a brief (rubric); net-time estimate | S3 | Learner; trainer aggregate |
+| O5 checking, leads review | Planted-error detection rate; leads' review questions | S4 | Learner; trainer aggregate |
+| O6 data decisions | Share, redact or withhold call accuracy | S4 | Learner; trainer aggregate |
+| O7 confident use | Committed task and trigger; confidence versus accuracy | S5 | Learner; trainer aggregate |
+| Comfort and fear | Self-ratings of confidence, comfort and fear at start and end of every session | Every session | Learner; trainer aggregate |
+| Transfer | Short pulse on use 30 and 60 days after S5 | Follow-up | Sponsor aggregate |
+Self-rating wording is adapted from published AI-literacy scales but is not a validated score. Fear reduction is a hypothesis to test, not a promise.
