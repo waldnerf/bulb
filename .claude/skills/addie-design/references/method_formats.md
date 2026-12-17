@@ -47,6 +47,7 @@ Sections: Questions asked · Courses table · Patterns · So what for the design
 File: `kb/evidence_<s>.md`
 Sections: Evidence table · Missing · Decisions · Open points
 - **Evidence table:** Idea | Claim in plain words | Source link | Date | Type | Page opened | Quote-ready | Confidence (strong, indicative, assumed) | Caveat
+- **Opening pages:** fetch with `python3 -I scripts/fetch_pages.py <empty dir outside the repo> <urls.txt>`. A page counts as opened only if it returned text. Script-only pages and 403s are not opened. The fetch tool inside subagents can fail on DNS even when the shell works, so fetch from the shell.
 - **Missing:** each idea with no source, and what search will close it. Ideas that are the course's own framing are labelled "course reading".
 
 ### 4. Sequencing and angle
