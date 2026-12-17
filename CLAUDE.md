@@ -6,7 +6,7 @@
 - In chat, name sessions, topics, needs and gaps by their names, not by IDs such as S4 T6 or HN7. IDs may stay in files.
 - Industry examples (insurance for the current journey) make up about one in three examples, at most. The rest are everyday work scenes: email, meeting minutes, documents.
 - Frame needs, goals and course content positively: familiarity, comfort, literacy, confidence, skill. Never as fear or anxiety. Worry belongs in the evidence, not in the need.
-- Read `style/examples/` (templates of what good looks like) before drafting screens. The output is HTML pages for self-paced learning that look like plain slides, with no animation and full sentences.
+- Read `style/examples/` (templates of what good looks like) before drafting screens. The output is a trainer-led HTML interface: audience screens that look like plain slides with interactions, no animation and full sentences, plus separate trainer screens (notes, engagement figures, navigation).
 - Course screens and the session table follow `journeys/<slug>/style/voice_and_style.md` first. Where the two disagree, the voice file wins. Concretely: no direct address ("you", "we", "our", "let's") in learner-facing content, even though humanizer allows it in personal writing.
 
 ## Working method
