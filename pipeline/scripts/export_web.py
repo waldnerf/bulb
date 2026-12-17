@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Export ADDIE journeys to the web-app contract: content/journeys/<slug>.json.
 
-Usage: python3 scripts/export_web.py [--journeys ./journeys] [--out ../content/journeys]
+Usage: python3 scripts/export_web.py [--journey ./journeys/<slug>]   (one journey -> its dist/web/)
+       python3 scripts/export_web.py [--journeys ./journeys] [--out ../content/journeys]   (all -> shared app)
 Contract is defined in packages/content-schema (JourneySchema).
 """
 import argparse, json, re
@@ -62,9 +63,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--journeys", default="./journeys")
     ap.add_argument("--out", default="../content/journeys")
+    ap.add_argument("--journey", help="Export one journey dir to <journey>/dist/web/ (feeds its own ui/)")
     a = ap.parse_args()
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    for j in sorted(p for p in Path(a.journeys).iterdir() if (p / "journey.yaml").exists()):
+    if a.journey:
+        jdirs, out = [Path(a.journey)], Path(a.journey) / "dist" / "web"
+    else:
+        jdirs = sorted(p for p in Path(a.journeys).iterdir() if (p / "journey.yaml").exists())
+        out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for j in jdirs:
         data = export(j)
         (out / f"{data['slug']}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"exported {data['slug']}: {sum(len(s['screens']) for s in data['sessions'])} screens")

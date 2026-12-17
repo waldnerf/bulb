@@ -6,7 +6,15 @@ Self-contained Claude workspace. **Open Claude Code in this folder** so the skil
 Flow: `init-addie-journey` → `addie-analyze` → `addie-design` → `addie-develop` →
 `addie-implement` → `addie-evaluate`. Original kit notes: `KIT_README.md`.
 
-## Hand-off to the web app
+## Journey UI
+
+`init-addie-journey` runs `scripts/init_ui.py`, which copies the web app into `journeys/<slug>/ui/`
+(self-contained, reads `journeys/<slug>/dist/web/`). `addie-implement` refreshes that export:
+
+    python3 scripts/export_web.py --journey ./journeys/<slug>
+    cd journeys/<slug>/ui && npm install && npm run dev
+
+## Hand-off to the shared web app
 
     python3 scripts/export_web.py      # or `npm run export:content` from repo root
 
