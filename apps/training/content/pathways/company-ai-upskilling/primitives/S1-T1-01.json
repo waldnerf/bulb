@@ -1,0 +1,54 @@
+{
+  "screenId": "S1-T1-01",
+  "type": "diagnostic_poll",
+  "prompt": "Rate each item from 1 (low) to 5 (high).",
+  "anonymous": true,
+  "reveal": "trainer_reveals",
+  "feedback": {
+    "mode": "authored"
+  },
+  "items": [
+    {
+      "id": "r1",
+      "text": "Confidence using an AI assistant at work",
+      "kind": "rating",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "key": "none"
+    },
+    {
+      "id": "r2",
+      "text": "Comfort using it",
+      "kind": "rating",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "key": "none"
+    },
+    {
+      "id": "r3",
+      "text": "Worry about it",
+      "kind": "rating",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "key": "none"
+    }
+  ],
+  "after_submit_text": "Thanks. These ratings come back in the last session.",
+  "senses": "baseline distribution of confidence, comfort and worry; kept unchanged for the retake in the last session",
+  "trainer_use": "read out the anonymity line; do not comment on results"
+}

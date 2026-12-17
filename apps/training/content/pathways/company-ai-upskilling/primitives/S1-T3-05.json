@@ -1,0 +1,31 @@
+{
+  "screenId": "S1-T3-05",
+  "type": "compare_and_rank",
+  "prompt": "Pick the check that fits each risk.",
+  "feedback": {
+    "mode": "authored"
+  },
+  "constraint": "one check per risk",
+  "items": [
+    {
+      "id": "r1",
+      "text": "The same question gives two different answers.",
+      "key": "Ask again",
+      "why": "Asking twice shows the answer varies."
+    },
+    {
+      "id": "r2",
+      "text": "The answer cites section 6.2 of a policy and nobody can find it.",
+      "key": "Ask for the source",
+      "why": "A source that cannot be found means the support is invented."
+    },
+    {
+      "id": "r3",
+      "text": "A summary states an amount that may be wrong.",
+      "key": "Compare with a trusted document",
+      "why": "Wrong content is caught by comparing with a document already trusted."
+    }
+  ],
+  "senses": "share matching each risk correctly; the weakest pairing",
+  "trainer_use": "re-read the check for the weakest pairing"
+}

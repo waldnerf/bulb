@@ -1,0 +1,39 @@
+{
+  "screenId": "S1-T4-07",
+  "type": "before_after_rewrite",
+  "prompt": "Rewrite the weak request for the sample email, using the five parts.",
+  "feedback": {
+    "mode": "authored"
+  },
+  "rough_draft": "Make this better.",
+  "model_rewrite": "Task: Rewrite the email below for a customer who is upset about a delayed claim.\nContext: I am a claims assistant at an insurer; the customer has waited 12 days.\nFormat: under 120 words, three short paragraphs.\nConstraints: apologise once; make no promise about timing; plain language.\nExample of tone: \"Thank you for your patience. Here is where your claim stands.\"\nEmail: [paste]\n",
+  "checklist": [
+    {
+      "id": "task",
+      "text": "Task",
+      "why": "Fixes the goal: rewrite for an upset customer."
+    },
+    {
+      "id": "context",
+      "text": "Context",
+      "why": "Names the reader and the delay, so the tone fits."
+    },
+    {
+      "id": "format",
+      "text": "Format",
+      "why": "Sets length and structure: under 120 words, three paragraphs."
+    },
+    {
+      "id": "constraints",
+      "text": "Constraints",
+      "why": "Removes the timing promise; says what to do, not what to avoid."
+    },
+    {
+      "id": "example",
+      "text": "Example",
+      "why": "Sets the tone with one short sample."
+    }
+  ],
+  "senses": "which of the five parts each learner included (counted per part); share who add both a constraint and a format",
+  "trainer_use": "teach to the part least often included; read out that part from the model answer"
+}

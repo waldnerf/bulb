@@ -1,0 +1,17 @@
+{
+  "kind": "mock",
+  "tag": "Constructed preview",
+  "rows": [
+    {
+      "label": "Question (excerpt attached)",
+      "text": "Is water damage from a burst pipe covered?"
+    },
+    {
+      "label": "Answer",
+      "text": "Yes. The excerpt says: \"Water damage from a burst pipe is covered."
+    }
+  ],
+  "callouts": [],
+  "id": "doc-preview",
+  "alt": "A document question and the assistant's answer. The question asks whether water damage from a burst pipe is covered, with an excerpt attached. The answer says yes, and quotes the first sentence of the excerpt."
+}

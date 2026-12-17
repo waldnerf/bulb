@@ -37,3 +37,109 @@ export const JourneySchema = z.object({
 export type Screen = z.infer<typeof ScreenSchema>;
 export type Session = z.infer<typeof SessionSchema>;
 export type Journey = z.infer<typeof JourneySchema>;
+
+// ---------------------------------------------------------------------------
+// Content package v2 (produced by scripts/publish_journey.py)
+// apps/training/content/pathways/<slug>/{manifest.json,nodes,primitives,graphics}
+// ---------------------------------------------------------------------------
+
+const Id = z.string().min(1);
+
+/** Interactive graphics. Rendered by the app as live components, never as SVG. */
+export const GraphicSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("diagram"),
+    id: Id,
+    alt: z.string().min(1),
+    direction: z.enum(["LR", "TB"]),
+    groups: z.array(z.object({ id: Id, label: z.string() })),
+    nodes: z.array(z.object({ id: Id, label: z.string(), detail: z.string().nullable(), group: z.string().nullable() })).min(1),
+    edges: z.array(z.object({ from: Id, to: Id, label: z.string().nullable() })),
+  }),
+  z.object({
+    kind: z.literal("mock"),
+    id: Id,
+    alt: z.string().min(1),
+    tag: z.string().nullable(),
+    rows: z.array(z.object({ label: z.string(), text: z.string() })).min(1),
+    callouts: z.array(z.object({ target: z.string(), note: z.string() })),
+  }),
+  z.object({
+    kind: z.literal("figure_cards"),
+    id: Id,
+    alt: z.string().min(1),
+    columns: z.array(z.string()).min(2),
+    cards: z.array(z.record(z.string())).min(1),
+  }),
+]);
+
+const Feedback = z.object({ mode: z.literal("authored") }).passthrough();
+const base = { screenId: Id, prompt: z.string().optional(), senses: z.string(), trainer_use: z.string(), feedback: Feedback.optional() };
+
+const PrimitiveUnion = z.discriminatedUnion("type", [
+  z.object({
+    ...base, type: z.literal("diagnostic_poll"),
+    items: z.array(z.object({ id: Id, text: z.string(), kind: z.enum(["rating", "true_false", "choice"]), options: z.array(z.union([z.string(), z.number()])).optional(), key: z.unknown(), why: z.string().optional() })).min(1),
+    reveal: z.string(), anonymous: z.boolean(), after_submit_text: z.string().optional(),
+  }).passthrough(),
+  z.object({
+    ...base, type: z.literal("decision_scenario"),
+    situation: z.string(), rationale_prompt: z.string().optional(),
+    options: z.array(z.object({ id: Id, text: z.string(), consequence: z.string() })).optional(),
+    items: z.array(z.object({ id: Id, text: z.string(), choices: z.array(z.string()).min(2), key: z.unknown(), consequence: z.string() })).optional(),
+  }).passthrough(),
+  z.object({
+    ...base, type: z.literal("spot_the_flaw"),
+    artifact: z.string(),
+    statements: z.array(z.object({ id: Id, text: z.string(), verdict: z.enum(["supported", "unsupported"]), why: z.string() })).min(1),
+    confidence: z.object({ scale: z.tuple([z.number(), z.number()]) }).optional(),
+    omissions: z.array(z.object({ id: Id, prompt: z.string(), key: z.string() })).optional(),
+  }).passthrough(),
+  z.object({
+    ...base, type: z.literal("compare_and_rank"),
+    constraint: z.string(),
+    items: z.array(z.object({ id: Id, text: z.string(), key: z.unknown(), why: z.string() })).min(2),
+  }).passthrough(),
+  z.object({
+    ...base, type: z.literal("before_after_rewrite"),
+    rough_draft: z.string(), model_rewrite: z.string(),
+    checklist: z.array(z.object({ id: Id, text: z.string(), why: z.string() })).min(1),
+  }).passthrough(),
+  z.object({
+    ...base, type: z.literal("commitment_card"),
+    habit_prompt: z.string(), trigger_prompt: z.string(), example: z.string(), after_submit_text: z.string().optional(),
+  }).passthrough(),
+  z.object({
+    ...base, type: z.literal("tradeoff_slider_or_toggles"),
+    controls: z.array(z.object({ id: Id, label: z.string(), values: z.array(z.string()).min(2) })).min(1),
+    outcomes: z.array(z.unknown()).min(1),
+  }).passthrough(),
+  z.object({
+    ...base, type: z.literal("copy_prompt_sandbox"),
+    prompt: z.string(), report_back: z.string(),
+  }).passthrough(),
+]);
+
+export const PrimitiveSchema = PrimitiveUnion.refine(
+  (p) => p.type !== "decision_scenario" || !!p.options?.length || !!p.items?.length,
+  "decision_scenario needs options or items",
+);
+
+export const NodeSchema = z.object({
+  id: Id, topicId: Id, navLabel: z.string().max(40), interactionType: z.string(), interactive: z.boolean(),
+  durationMin: z.number().positive(), rev: z.string(), status: z.string(), layout: z.string(),
+  graphics: z.array(Id), hasPrimitive: z.boolean(),
+});
+
+export const ManifestSchema = z.object({
+  schemaVersion: z.literal(2), slug: Id, title: z.string(), audience: z.string(),
+  sessions: z.array(z.object({
+    id: Id, title: z.string(), budgetMin: z.number(),
+    topics: z.array(z.object({ id: Id, title: z.string(), minutes: z.number() })),
+    nodes: z.array(NodeSchema).min(1),
+  })).min(1),
+});
+
+export type Graphic = z.infer<typeof GraphicSchema>;
+export type Primitive = z.infer<typeof PrimitiveSchema>;
+export type Manifest = z.infer<typeof ManifestSchema>;

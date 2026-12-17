@@ -15,9 +15,21 @@ Use this skill to publish a journey to the training app (`apps/training`). It is
 ## Rules
 - Every screen `interaction_type` must be a known primitive from `./style/interactions-primitives.md` (interactive: `diagnostic_poll`, `decision_scenario`, `spot_the_flaw`, `compare_and_rank`, `before_after_rewrite`, `tradeoff_slider_or_toggles`, `copy_prompt_sandbox`, `live_prompt_chat` (deferred until LLM feedback exists), `commitment_card`; deep-dive: `story_beat`, `anatomy_breakdown`, `mental_model_explainer`, `failure_mode_case`, `side_by_side_contrast`, `guided_walkthrough`, `faq_or_objection_drill`, `debrief_and_synthesis`). Unknown types stop publication with the screen id.
 - Only publish screens whose status is `approved` or `in_review`. Skip `draft`, `changes_needed`, `stale_upstream`, `rework_late` unless the user asks to include them, and report them.
-- HTML is plain prose HTML (headings, paragraphs, lists, tables, images). No scripts, inline event handlers or iframes.
+- HTML is plain prose HTML (headings, paragraphs, lists, tables). No scripts, inline event handlers, iframes or SVG; graphics are placeholders (`data-graphic`) hydrated from `graphics/<id>.json`.
 - Interactions are JSON primitives, never HTML. Authored feedback (answer keys, explanations, consequences) goes inside the primitive JSON.
 - Trainer-only content (Trainer Notes, Facilitation Cue) goes to `nodes/<id>.trainer.html`, never into learner HTML.
+
+## Converter
+`python3 scripts/publish_journey.py --journey ./journeys/<slug> [--session S1] [--include-unapproved]` does steps 3 to 4 below and fails loudly with the screen id. Graphics are never SVG: each `graphic` block becomes either inline HTML (`table`) or a JSON spec in `graphics/<id>.json` that the app renders as a live component:
+
+| Source kind | Spec | Interaction |
+|---|---|---|
+| `diagram` (mermaid flowchart, with optional subgraphs) | `diagram` | select a node to see its role and its links |
+| `screenshot-mock` (`Label: text` lines, optional `Callouts:`) | `mock` | tap a highlighted phrase to see its note |
+| `chart` (markdown table of figures) | `figure_cards` | tap a card to see what it measures and its source |
+| `table` | inline HTML table | none |
+
+Other chart sources (for example mermaid `xychart`) stop publication until a spec exists for them. Frontmatter and block values may hold plain prose with colons; the converter quotes them, but a flow list such as `labels: [...]` must quote items that contain commas.
 
 ## Execution Steps
 1. Read `./style/learning_principles.md`, `./style/interactions-primitives.md`, `journey.yaml`, `addie/02_blueprint.xlsx`, `addie/03_screen_plan.xlsx`, `modules/**/screens/*.md`, optional `theme.json`, and `reviews/comments.jsonl`.

@@ -3,6 +3,7 @@ import { journeys } from "./lib/journeys";
 import Trainer from "./surfaces/Trainer";
 import Learner from "./surfaces/Learner";
 import Display from "./surfaces/Display";
+import NodePreview from "./surfaces/NodePreview";
 
 function Home() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
       <Route path="/trainer/:slug" element={<Trainer />} />
       <Route path="/learner/:slug" element={<Learner />} />
       <Route path="/display/:slug" element={<Display />} />
+      <Route path="/preview/:slug/:node?" element={<NodePreview />} />
     </Routes>
   );
 }

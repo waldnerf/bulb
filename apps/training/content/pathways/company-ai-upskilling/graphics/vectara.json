@@ -1,0 +1,22 @@
+{
+  "kind": "figure_cards",
+  "columns": [
+    "Figure",
+    "What it measures",
+    "Source"
+  ],
+  "cards": [
+    {
+      "Figure": "Low single digits to about 20%",
+      "What it measures": "Models adding unsupported content when summarising a document",
+      "Source": "Vectara leaderboard"
+    },
+    {
+      "Figure": "About 50%",
+      "What it measures": "Accuracy of detecting such errors",
+      "Source": "FaithBench"
+    }
+  ],
+  "id": "vectara",
+  "alt": "Two figure cards. Left: models add unsupported content when summarising a document from low single digits up to about 20 percent, per a public leaderboard from Vectara. Right: detecting such errors is only about 50 percent accurate on one benchmark, FaithBench."
+}

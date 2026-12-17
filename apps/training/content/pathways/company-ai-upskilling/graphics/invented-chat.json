@@ -1,0 +1,26 @@
+{
+  "kind": "mock",
+  "tag": "Constructed",
+  "rows": [
+    {
+      "label": "Prompt",
+      "text": "What is the claims reporting deadline in the Example Mutual home policy?"
+    },
+    {
+      "label": "Answer",
+      "text": "Claims must be reported within 14 days of the event under section 6.2."
+    }
+  ],
+  "callouts": [
+    {
+      "target": "14 days",
+      "note": "no source"
+    },
+    {
+      "target": "section 6.2",
+      "note": "no source"
+    }
+  ],
+  "id": "invented-chat",
+  "alt": "A chat. The prompt asks for the claims reporting deadline in the Example Mutual home policy. The answer says claims must be reported within 14 days under section 6.2. Two callouts mark 14 days and section 6.2 as having no source."
+}

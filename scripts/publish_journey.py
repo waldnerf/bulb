@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""Publish a developed ADDIE journey to the training app's content package.
+
+Usage:
+  python3 scripts/publish_journey.py --journey ./journeys/<slug> [--session S1 ...] [--include-unapproved]
+
+Reads  journeys/<slug>/ (journey.yaml, 02_blueprint.xlsx, modules/<S>/screens/*.md).
+Writes apps/training/content/pathways/<slug>/:
+  manifest.json                 sessions, topics, node list (the navigation panel is built from this)
+  nodes/<id>.html               attendee view (prose HTML, no scripts)
+  nodes/<id>.trainer.html       trainer notes and facilitation cue (never shown to attendees)
+  primitives/<id>.json          the interaction block (authored keys and feedback live here)
+  graphics/<id>.json            interactive graphic specs (rendered by the app, never SVG)
+Contract: docs/prd/training-app.md section 11, packages/content-schema.
+Never edits the journey. Fails loudly, naming the screen and field.
+"""
+import argparse, json, re, shutil, sys
+from pathlib import Path
+import yaml, markdown, openpyxl
+
+SECTIONS = ("Attendee View", "Displayed Elements", "Trainer Notes", "Facilitation Cue")
+INTERACTIVE = {"diagnostic_poll", "decision_scenario", "spot_the_flaw", "compare_and_rank", "before_after_rewrite",
+               "tradeoff_slider_or_toggles", "copy_prompt_sandbox", "live_prompt_chat", "commitment_card"}
+DEEP_DIVE = {"story_beat", "anatomy_breakdown", "mental_model_explainer", "failure_mode_case",
+             "side_by_side_contrast", "guided_walkthrough", "faq_or_objection_drill", "debrief_and_synthesis"}
+PUBLISHABLE = {"approved", "in_review"}
+UNSAFE = re.compile(r"<\s*(script|iframe|object|embed|svg)\b|\son\w+\s*=|javascript:", re.I)
+
+
+class PublishError(Exception):
+    pass
+
+
+def load_yaml(text: str, where: str):
+    """Strict YAML first; then quote plain values that hold ': ' or ' #' (authors write prose, not YAML)."""
+    try:
+        return yaml.safe_load(text)
+    except yaml.YAMLError:
+        pass
+    def q(m):
+        v = m.group(3)
+        if not v or v[0] in "\"'|>[{&*!" or (": " not in v and " #" not in v):
+            return m.group(0)
+        return f'{m.group(1)}{m.group(2)}: "' + v.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    fixed = re.sub(r"^(\s*(?:- )?)([\w-]+):[ ]+(.*)$", q, text, flags=re.M)
+    try:
+        return yaml.safe_load(fixed)
+    except yaml.YAMLError as e:
+        raise PublishError(f"{where}: block is not valid YAML ({str(e).splitlines()[0]})")
+
+
+def md(text: str) -> str:
+    return markdown.markdown(text.strip(), extensions=["tables", "sane_lists"])
+
+
+def parse_screen(path: Path) -> dict:
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        raise PublishError(f"{path.name}: no frontmatter")
+    meta, body = load_yaml(m.group(1), path.name) or {}, m.group(2)
+    secs = {h.strip(): c for h, c in re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", body, re.S | re.M)}
+    for s in SECTIONS:
+        if s not in secs:
+            raise PublishError(f"{path.name}: missing section '{s}'")
+    return {"meta": meta, "sec": secs, "file": path.name}
+
+
+def subsections(text: str) -> dict:
+    return {h.strip(): c.strip() for h, c in re.findall(r"^### (.+?)\n(.*?)(?=^### |\Z)", text, re.S | re.M)}
+
+
+# ---------- graphics ----------
+def parse_table(src: str):
+    rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in src.strip().splitlines() if l.strip().startswith("|")]
+    if len(rows) < 2:
+        raise PublishError("table source has no rows")
+    return rows[0], [r for r in rows[2:]]
+
+
+def parse_mermaid_flow(src: str, gid: str) -> dict:
+    nodes, edges, group, groups, order = {}, [], None, [], []
+    node_re = r'([A-Za-z_]\w*)\["([^"]*)"\]'
+    def add(i, label):
+        parts = [p.strip() for p in re.split(r"<br\s*/?>", label)]
+        n = nodes.setdefault(i, {"id": i, "label": parts[0], "detail": " ".join(parts[1:]) or None, "group": group})
+        if i not in order:
+            order.append(i)
+        return n
+    direction = "LR"
+    for raw in src.strip().splitlines():
+        l = raw.strip()
+        if not l:
+            continue
+        m = re.match(r"flowchart\s+(LR|TB|TD|RL|BT)", l)
+        if m:
+            direction = "TB" if m.group(1) in ("TB", "TD") else "LR"
+            continue
+        m = re.match(r'subgraph\s+(\w+)\["([^"]*)"\]', l)
+        if m:
+            group = m.group(1); groups.append({"id": group, "label": m.group(2)}); continue
+        if l == "end":
+            group = None; continue
+        ids = [(mm.group(1), mm.group(2)) for mm in re.finditer(node_re, l)]
+        for i, lab in ids:
+            add(i, lab)
+        if "-->" in l:
+            pat = re.compile(r'([A-Za-z_]\w*)(?:\["[^"]*"\])?|--\s*"([^"]*)"\s*-->|-->')
+            prev, pending = None, None
+            for mm in pat.finditer(l):
+                if mm.group(1):
+                    if prev and pending is not None:
+                        if mm.group(1) not in nodes or prev not in nodes:
+                            raise PublishError(f"graphic {gid}: edge uses undefined node in line: {l}")
+                        edges.append({"from": prev, "to": mm.group(1), "label": pending or None}); pending = None
+                    prev = mm.group(1)
+                elif mm.group(2) is not None:
+                    pending = mm.group(2)
+                else:
+                    pending = ""
+    if not nodes:
+        raise PublishError(f"graphic {gid}: no nodes parsed from mermaid source")
+    return {"kind": "diagram", "direction": direction, "groups": groups, "nodes": [nodes[i] for i in order], "edges": edges}
+
+
+def parse_mock(src: str, labels: list) -> dict:
+    rows, callouts = [], []
+    for l in src.strip().splitlines():
+        if l.startswith("Callouts:"):
+            callouts = [{"target": t, "note": n.strip().rstrip(";").strip()} for t, n in re.findall(r"\[([^\]]+)\]\s*([^\[]*)", l[len("Callouts:"):])]
+        else:
+            k, _, v = l.partition(":")
+            rows.append({"label": k.strip(), "text": v.strip().strip('"')})
+    tag = next((x for x in labels if x.lower().startswith("constructed")), None)
+    return {"kind": "mock", "tag": tag, "rows": rows, "callouts": callouts}
+
+
+def build_graphic(g: dict, screen: str) -> tuple:
+    """Return (spec_or_None, inline_html_or_None)."""
+    for k in ("id", "kind", "alt", "source"):
+        if not g.get(k):
+            raise PublishError(f"{screen}: graphic missing '{k}'")
+    gid, kind, alt, src = g["id"], g["kind"], g["alt"].strip(), str(g["source"])
+    if kind == "table":
+        return None, f'<figure class="graphic table" aria-label="{alt}">{md(src)}</figure>'
+    if kind == "diagram":
+        if "flowchart" not in src:
+            raise PublishError(f"{screen}: diagram {gid}: only mermaid flowchart sources are supported")
+        spec = parse_mermaid_flow(src, gid)
+    elif kind == "screenshot-mock":
+        spec = parse_mock(src, g.get("labels") or [])
+    elif kind == "chart":
+        if src.lstrip().startswith("|"):
+            head, rows = parse_table(src)
+            spec = {"kind": "figure_cards", "columns": head, "cards": [dict(zip(head, r)) for r in rows]}
+        else:
+            raise PublishError(f"{screen}: chart {gid}: unsupported source (use a markdown table for figure cards)")
+    else:
+        raise PublishError(f"{screen}: graphic {gid}: unsupported kind '{kind}'")
+    spec.update({"id": gid, "alt": alt})
+    return spec, f'<div class="graphic" data-graphic="{gid}" role="img" aria-label="{alt}"></div>'
+
+
+# ---------- one screen ----------
+def publish_screen(sc: dict, out: Path) -> dict:
+    meta, sec, f = sc["meta"], sc["sec"], sc["file"]
+    sid = str(meta["screen_id"])
+    ity = str(meta.get("interaction_type", ""))
+    if ity not in INTERACTIVE | DEEP_DIVE:
+        raise PublishError(f"{sid}: unknown interaction_type '{ity}'")
+    de = subsections(sec["Displayed Elements"])
+    graphics, inline = {}, {}
+    gtext = de.get("Graphics", "")
+    for blk in re.findall(r"```graphic\n(.*?)```", gtext, re.S):
+        g = load_yaml(blk, sid + " graphic")
+        spec, html = build_graphic(g, sid)
+        inline[g["id"]] = html
+        if spec:
+            graphics[g["id"]] = spec
+    av = sec["Attendee View"].strip()
+    refs = re.findall(r"\{\{fig:([\w-]+)\}\}", av)
+    for r in refs:
+        if r not in inline:
+            raise PublishError(f"{sid}: {{{{fig:{r}}}}} has no graphic block")
+    for g in inline:
+        if g not in refs:
+            raise PublishError(f"{sid}: graphic '{g}' is never referenced in the Attendee View")
+    html = md(re.sub(r"\{\{fig:([\w-]+)\}\}", lambda m: f"\n\nFIGMARK{m.group(1)}\n\n", av))
+    for gid, frag in inline.items():
+        html = re.sub(rf"<p>FIGMARK{re.escape(gid)}</p>", lambda _: frag, html)
+    if "FIGMARK" in html:
+        raise PublishError(f"{sid}: figure marker not resolved")
+    # interaction
+    inter = de.get("Interaction", "")
+    prim = None
+    blk = re.search(r"```interaction\n(.*?)```", inter, re.S)
+    if ity in INTERACTIVE:
+        if not blk:
+            raise PublishError(f"{sid}: interactive screen has no interaction block")
+        prim = load_yaml(blk.group(1), sid + " interaction")
+        if prim.get("type") != ity:
+            raise PublishError(f"{sid}: interaction type '{prim.get('type')}' != interaction_type '{ity}'")
+    elif blk:
+        raise PublishError(f"{sid}: hands-off screen carries an interaction block")
+    trainer = md("## Trainer notes\n\n" + re.sub(r"^### ", "### ", sec["Trainer Notes"].strip(), flags=re.M)
+                 + "\n\n## Facilitation cue\n\n" + sec["Facilitation Cue"].strip())
+    for label, h in (("attendee html", html), ("trainer html", trainer)):
+        if UNSAFE.search(h):
+            raise PublishError(f"{sid}: unsafe markup in {label}")
+    (out / "nodes").mkdir(parents=True, exist_ok=True)
+    (out / "nodes" / f"{sid}.html").write_text(html + "\n", encoding="utf-8")
+    (out / "nodes" / f"{sid}.trainer.html").write_text(trainer + "\n", encoding="utf-8")
+    if prim is not None:
+        (out / "primitives").mkdir(exist_ok=True)
+        prim = {"screenId": sid, **prim}
+        (out / "primitives" / f"{sid}.json").write_text(json.dumps(prim, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for gid, spec in graphics.items():
+        (out / "graphics").mkdir(exist_ok=True)
+        (out / "graphics" / f"{gid}.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    layout = de.get("Layout", "").strip()
+    return {"id": sid, "topicId": str(meta["topic_id"]), "navLabel": str(meta["nav_label"]),
+            "interactionType": ity, "interactive": ity in INTERACTIVE, "durationMin": float(meta["screen_duration_min"]),
+            "rev": str(meta.get("content_rev", "v1")), "status": str(meta.get("status", "draft")),
+            "layout": layout, "graphics": list(inline), "hasPrimitive": prim is not None}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--journey", required=True)
+    ap.add_argument("--session", action="append", help="session id to publish; repeat; default all")
+    ap.add_argument("--include-unapproved", action="store_true")
+    ap.add_argument("--out", default="./apps/training/content/pathways")
+    a = ap.parse_args()
+    J = Path(a.journey)
+    jy = yaml.safe_load((J / "journey.yaml").read_text(encoding="utf-8"))
+    slug = str(jy["slug"])
+    out = Path(a.out) / slug
+    ws = openpyxl.load_workbook(J / "addie" / "02_blueprint.xlsx")["Blueprint"]
+    h = [c.value for c in ws[1]]
+    topics = {}
+    for r in ws.iter_rows(min_row=2, values_only=True):
+        d = dict(zip(h, r))
+        if d.get("row_type") in (None, "", "topic") and d.get("topic_id") and d.get("topic_duration_min") is not None and d.get("topic_name"):
+            topics[str(d["topic_id"])] = {"title": str(d["topic_name"]), "minutes": float(d["topic_duration_min"]), "sessionId": str(d["session_id"])}
+    if out.exists():
+        for sub in ("nodes", "primitives", "graphics"):
+            shutil.rmtree(out / sub, ignore_errors=True)
+    out.mkdir(parents=True, exist_ok=True)
+    sessions, skipped, errors = [], [], []
+    for s in jy["sessions"]:
+        sid = str(s["session_id"])
+        if a.session and sid not in a.session:
+            continue
+        nodes = []
+        for p in sorted((J / "modules" / sid / "screens").glob("*.md")):
+            try:
+                sc = parse_screen(p)
+                st = str(sc["meta"].get("status", "draft"))
+                if st not in PUBLISHABLE and not a.include_unapproved:
+                    skipped.append((p.stem, st)); continue
+                nodes.append(publish_screen(sc, out))
+            except PublishError as e:
+                errors.append(str(e))
+        tids = []
+        for n in nodes:
+            if n["topicId"] not in tids:
+                tids.append(n["topicId"])
+        tl = []
+        for t in tids:
+            mins = sum(n["durationMin"] for n in nodes if n["topicId"] == t)
+            if t not in topics:
+                errors.append(f"topic {t}: not in blueprint")
+            elif abs(topics[t]["minutes"] - mins) > 0.01:
+                errors.append(f"topic {t}: screens sum to {mins} min, blueprint says {topics[t]['minutes']}")
+            tl.append({"id": t, "title": topics.get(t, {}).get("title", t), "minutes": mins})
+        sessions.append({"id": sid, "title": str(s["title"]), "budgetMin": float(s["session_budget_min"]),
+                         "topics": tl, "nodes": nodes})
+    if errors:
+        print("PUBLISH FAILED:"); [print(" -", e) for e in errors]; sys.exit(1)
+    man = {"schemaVersion": 2, "slug": slug, "title": str(jy["title"]), "audience": str(jy.get("audience", "")),
+           "sessions": sessions}
+    (out / "manifest.json").write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    th = J / "theme.json"
+    (out / "theme.json").write_text(th.read_text(encoding="utf-8") if th.exists() else "{}\n", encoding="utf-8")
+    n = sum(len(s["nodes"]) for s in sessions)
+    print(f"published {slug}: {n} nodes, {len(list((out/'primitives').glob('*.json'))) if (out/'primitives').exists() else 0} primitives, "
+          f"{len(list((out/'graphics').glob('*.json'))) if (out/'graphics').exists() else 0} graphics; skipped {len(skipped)}")
+    for sid, st in skipped[:5]:
+        print(f"  skipped {sid} ({st})")
+
+
+if __name__ == "__main__":
+    main()

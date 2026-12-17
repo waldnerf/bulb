@@ -1,0 +1,22 @@
+{
+  "kind": "figure_cards",
+  "columns": [
+    "Figure",
+    "Test",
+    "Source"
+  ],
+  "cards": [
+    {
+      "Figure": "About half",
+      "Test": "Generated statements fully supported by their citations, four search engines",
+      "Source": "Stanford HAI audit, 2023"
+    },
+    {
+      "Figure": "More than 60%",
+      "Test": "News-citation queries answered wrongly by eight AI search tools",
+      "Source": "Columbia Tow Center, March 2025"
+    }
+  ],
+  "id": "audits",
+  "alt": "Two figure cards. Left: in a 2023 Stanford HAI audit of four generative search engines, only about half of generated statements were fully supported by their citations. Right: in a March 2025 Columbia Tow Center test of eight AI search tools on news-citation queries, the tools were collectively wrong on more than 60 percent of queries and rarely signalled doubt."
+}

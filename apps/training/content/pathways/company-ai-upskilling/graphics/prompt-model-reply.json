@@ -1,0 +1,39 @@
+{
+  "kind": "diagram",
+  "direction": "LR",
+  "groups": [],
+  "nodes": [
+    {
+      "id": "P",
+      "label": "Prompt",
+      "detail": "message typed by a person",
+      "group": null
+    },
+    {
+      "id": "M",
+      "label": "Model",
+      "detail": "produces text from patterns",
+      "group": null
+    },
+    {
+      "id": "R",
+      "label": "Reply",
+      "detail": "text written back",
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "P",
+      "to": "M",
+      "label": null
+    },
+    {
+      "from": "M",
+      "to": "R",
+      "label": null
+    }
+  ],
+  "id": "prompt-model-reply",
+  "alt": "Three boxes in a row joined by arrows. The first, Prompt, holds a message typed by a person. The second, Model, is the system that produces text. The third, Reply, is the text written back."
+}
