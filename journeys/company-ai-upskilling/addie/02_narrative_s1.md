@@ -86,14 +86,15 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 - **Ideas:** token; large language model; small language model; next-text prediction; plausible, not checked; variation between runs; score versus words (return).
 - **How it is told:**
   1. The suggestion bar on a phone or an email draft as the bridge. A language model does the same job with far more context and far longer text [angle B, used here as an explanation; the author's argument that it is "more than autocomplete" is acknowledged].
-  2. A token is a piece of text: a character, part of a word or a whole word. In English about three quarters of a word [OpenAI help page].
+  2. A token is a small chunk of text, often a word or part of a word. No conversion figure is given on screen. Short words are often one chunk, long or rare words are cut into several, and different tools cut text differently [OpenAI help page; Microsoft Learn].
   3. A worked sentence: "The meeting was moved to Friday because the room was ___". Several likely continuations appear. The model picks one, adds it, and repeats. The continuations shown are an illustration, not measured values [labelled on screen].
   4. A large language model is a generative model trained on a very large amount of text. A small language model is smaller and more specialised, cheaper to run and weaker on general knowledge. "Small" is relative [IBM; the survey gives no threshold].
   5. Two consequences: the output is plausible by construction, so a confident tone says nothing about support; and the same question can give different answers because the pick is not fixed.
+- **Visual (to build at step 7):** an interactive token view. A sentence from the working day (for example "The claims adjuster rescheduled the unbelievable backlog review") is cut into coloured chunks that the learner can hover over. Short common words stay whole, long words split ("un" + "believ" + "able"). The learner can type their own sentence and see it cut. A label states that the cuts are an illustration, since each tool cuts text its own way. The same view returns in part 4 as the window filling up, so the idea of tokens carries into the context window.
 - **Interaction (2 min, `diagnostic_poll`, one choice item):** after step 3 the group picks the most likely ending to "The meeting was moved to Friday because the room was ___" from four options ("booked", "too small", "cold", "painted"). The reveal shows that two or three endings fit and that a model chooses among them. Placed after the sentence is explained, so the vote checks the idea instead of introducing it.
 - **What it senses:** whether "it picks a likely next piece" lands, and whether "sounds sure" now looks like a property of the method.
 - **Wording (key lines):**
-  - "A token is a piece of text, about three quarters of a word in English."
+  - "A token is a small chunk of text, often a word or part of a word."
   - "The model picks a likely next token, adds it, and repeats."
   - "Fluent text is what the method produces. Whether it is supported is a separate question."
 - **Trainer note:** an interval of questions fits here. Pause for two minutes before part 4. Answers statements 2 and 4 from the poll.
@@ -155,6 +156,7 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 |---|---|---|
 | 2026-12-17 | Interaction pass: which moments get a primitive | Seven, listed in the table under Minutes. None in part 1. No closing quiz. Total 21 of 90 min (23%), slightly above the 20% target in the method. Owner kept all seven (2026-12-17). |
 | 2026-12-17 | Common questions about the role (replacement, errors, safety, skill) | Moved to Session 5, "AI in my work", by the owner. Part 5 uses the freed minutes for oversight of agents. |
+| 2026-12-17 | Plain wording for "token" | "A small chunk of text, often a word or part of a word." No three-quarters figure on screen. Shown through an interactive token view (step 7). |
 | 2026-12-17 | Baseline rating name | "Familiarity" replaces "worry" in the starting poll, per the positive-framing rule. |
 
 ## Open points for the owner
