@@ -2,9 +2,9 @@
 session: S1
 step: 5
 step_name: draft-checks
-rev: v1
+rev: v2
 status: draft
-method_done: "steps 1-5 (draft, checks, audience read)"
+method_done: "steps 1-5 (draft, checks, audience read); interaction pass added in v2, audience read not rerun"
 inputs:
   - addie/02_narrative_s1.md
   - addie/02_concept_map_s1.md
@@ -42,7 +42,10 @@ Reading: part 4 is the overload risk. Candidates to relieve it: move "the tools 
 
 ## Interaction share
 
-- Poll 6 min, vote 4 min, supported-or-not check 5 min, reactive-or-acting sort 3 min: 18 of 90 minutes, 20%. This is informational. It sits at the ceiling set in the method.
+- v2 pass: part 0 poll 6 min, part 2 vote 3, part 3 predict poll 2, part 4 spot-the-flaw 6, part 5 sort 3, part 6 closing ratings 1. Total 21 of 90 minutes, 23%. Informational. The method target is about 20%.
+- Consolidation moments (parts 2 to 5): 14 min, 16%. Measurement moments (parts 0 and 6): 7 min, 8%.
+- Placement rules: at most one per part (met), none used to introduce an idea (the part 3 predict poll follows the worked sentence), part 1 has none.
+- If the owner wants 20%: drop the part 3 predict poll (19 min, 21%).
 
 ## Fluff
 

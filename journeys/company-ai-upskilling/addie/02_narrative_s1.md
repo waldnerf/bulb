@@ -2,9 +2,9 @@
 session: S1
 step: 5
 step_name: draft
-rev: v1
+rev: v2
 status: draft
-method_done: "steps 1-4; step 5 draft written, checks and audience read pending"
+method_done: "steps 1-5; v2 adds the interaction pass (primitives named, minutes set); owner opinion pending"
 inputs:
   - addie/02_concept_map_s1.md
   - addie/02_sequencing_s1.md
@@ -21,6 +21,19 @@ Angle A, enriched: two moments. Order C, with part 2 split. Wording follows the 
 **The arc.** Before late 2022, most people met AI as scores, filters and suggestions. Then a tool started to write. Understanding how it writes explains why it sounds sure and why it needs a person. Now the tool starts to act, which raises what the person still decides.
 
 **Minutes.** 6 + 6 + 18 + 16 + 18 + 18 + 8 = 90.
+
+**Interactions (v2 pass).** Seven moments, one per part at most, none in part 1. Each names its primitive, what it senses and why it earns its minutes. Parts 0 and 6 measure (start and end). Parts 2 to 5 consolidate teaching already given. Total 21 of 90 minutes (23%). Minutes sit inside each part's total, so teaching time in that part shrinks by the same amount.
+
+| Part | Primitive | Min | What it senses | Why it is there |
+|---|---|---|---|---|
+| 0 | `diagnostic_poll` | 6 | Starting ratings and five true-or-false statements | Baseline for the closing comparison |
+| 2 | `diagnostic_poll` (vote, reveal after) | 3 | How loosely the room uses "AI" | The split is the lesson; the reveal makes the three kinds concrete |
+| 3 | `diagnostic_poll` (predict, reveal after) | 2 | Whether several continuations look plausible before the reveal | Turns "picks a likely next piece" from a claim into something seen |
+| 4 | `spot_the_flaw` | 6 | Whether "reads well" is separated from "is supported" | The one skill the part exists to build; needs time to hunt |
+| 5 | `compare_and_rank` | 3 | Whether "acts" is read as a change in who decides | Five cases placed on the scale; the decision point is the output |
+| 6 | `diagnostic_poll` (three ratings) | 1 | Change in confidence, comfort and familiarity | The only measure of movement in Session 1 |
+
+Considered and left out: a retrieval quiz at the end (re-asking the five statements would spoil the baseline, so they are answered in the reveal instead); an interaction in part 1 (the discussion question is enough and a primitive would slow the hook); a commitment card (the habit to commit to starts in Session 2).
 
 ## Part 0. Starting point (6 min, objective: baseline)
 
@@ -53,7 +66,7 @@ Angle A, enriched: two moments. Order C, with part 2 split. Wording follows the 
 
 - **Ideas:** rule-based software; artificial intelligence; machine learning; training data and model; predictive analytics; generative AI; chatbot; score versus words; AI already in the working day. Deep learning stays a deep dive.
 - **How it is told:**
-  1. A vote on six tools: a spam filter, a web search, a spreadsheet formula, a claims triage score, a phone suggestion bar, a chat assistant. The question: which are AI? The room splits.
+  1. A vote (3 min, `diagnostic_poll`, choice per tool: AI or not AI, answers shown after the reveal) on six tools: a spam filter, a web search, a spreadsheet formula, a claims triage score, a phone suggestion bar, a chat assistant. The question: which are AI? The room splits.
   2. The answer is that the word has no single agreed definition. A widely used one describes a system that infers from its input how to produce outputs such as predictions, content, recommendations or decisions [OECD].
   3. A short ladder in three kinds: rules a person wrote; patterns learned from examples (a spam filter learns from sample emails, where a rules-based one needs criteria written by hand [IBM, machine learning]); new content (text, images) [AWS, IBM].
   4. Predictive analytics gives a score or a forecast. Generative AI gives new content [AWS, IBM]. "A score predicts. An assistant writes." [course reading, the bridge]
@@ -77,7 +90,7 @@ Angle A, enriched: two moments. Order C, with part 2 split. Wording follows the 
   3. A worked sentence: "The meeting was moved to Friday because the room was ___". Several likely continuations appear. The model picks one, adds it, and repeats. The continuations shown are an illustration, not measured values [labelled on screen].
   4. A large language model is a generative model trained on a very large amount of text. A small language model is smaller and more specialised, cheaper to run and weaker on general knowledge. "Small" is relative [IBM; the survey gives no threshold].
   5. Two consequences: the output is plausible by construction, so a confident tone says nothing about support; and the same question can give different answers because the pick is not fixed.
-- **Discovery moment:** the group predicts the next piece of text before it is revealed, then sees that several answers fit.
+- **Interaction (2 min, `diagnostic_poll`, one choice item):** after step 3 the group picks the most likely ending to "The meeting was moved to Friday because the room was ___" from four options ("booked", "too small", "cold", "painted"). The reveal shows that two or three endings fit and that a model chooses among them. Placed after the sentence is explained, so the vote checks the idea instead of introducing it.
 - **What it senses:** whether "it picks a likely next piece" lands, and whether "sounds sure" now looks like a property of the method.
 - **Wording (key lines):**
   - "A token is a piece of text, about three quarters of a word in English."
@@ -98,7 +111,7 @@ Angle A, enriched: two moments. Order C, with part 2 split. Wording follows the 
   6. Does it think? Not the way people do. The words "knows" and "thinks" make these systems look more human than they are [Shanahan]. Some models show step-by-step reasoning. The shown steps do not always match what produced the answer [IBM]. Whether this counts as thinking is debated [course wording].
   7. Different engines: three providers sort current models into tiers by purpose, strongest reasoning, balanced everyday use, fast and low cost. Names and versions change within weeks, so they are shown as dated examples [Anthropic, OpenAI and Google pages].
   8. The tools compared in one view: rules-based software, web search, AI search, office tools and an assistant, and how each is checked.
-- **Interaction (5 min): which statements does the source support?** A short meeting-minutes source and an assistant's summary of it. The summary contains one action nobody agreed. The group marks each statement as supported or not supported. Most miss it, which shows that tone does not signal support.
+- **Interaction (6 min, `spot_the_flaw`): which statements does the source support?** A short meeting-minutes source (four lines) and an assistant's summary of it (five statements). One statement is an action nobody agreed. Each learner marks every statement supported or not supported and rates confidence. The reveal shows the unsupported action and the lines that support the others. A second prompt asks what the summary left out. Most miss the invented action, which shows that tone does not signal support. Provider tiers and the tools compared in one view move to a handout so these 6 minutes are not cut.
 - **What it senses:** whether the room can separate "reads well" from "is supported".
 - **Wording (key lines):**
   - "The model sees the instructions, the request and the files in its window, and nothing else."
@@ -117,7 +130,7 @@ Angle A, enriched: two moments. Order C, with part 2 split. Wording follows the 
   4. What does not change. A person decides what to hand over, and answers for the result. A dated case: a company held answerable for what its chatbot told a customer [Moffatt v Air Canada, 2024; search summary only, open the decision before use].
   5. Common questions about the role, answered plainly: replacement, errors, safety, skill [sources to find; scope to confirm].
   6. Why it matters in a working day: where the learner will meet these tools and what they now decide [role evidence to add].
-- **Interaction (3 min): reactive or acting?** Three short cases. An assistant answers a question. An assistant drafts a reply and waits for approval. An assistant sends emails by itself. The group places each on the scale and says where the person decides.
+- **Interaction (3 min, `compare_and_rank`): reactive or acting?** Five short cases, each placed on a three-step scale (answers, drafts and waits for approval, acts alone). The cases: an assistant answers a question; an assistant drafts a reply and waits for approval; an assistant sends emails by itself; an assistant updates a customer record after a call (customer-facing); an assistant pulls figures from three reports into a table (analyst). The key marks where the person decides in each. Insurance appears in none of the five, so the case mix stays everyday.
 - **What it senses:** whether "acts" is understood as a change in who decides, not as a threat.
 - **Wording (key lines):**
   - "Generative AI answers when asked. An agent works toward a goal across several steps."
@@ -128,8 +141,9 @@ Angle A, enriched: two moments. Order C, with part 2 split. Wording follows the 
 ## Part 6. Handoff (8 min, all objectives)
 
 - **Ideas:** the suggestion the person accepts; recap.
-- **How it is told:** back to the suggestion bar. A person has always accepted or rejected each suggestion. An agent's suggestion is a whole step. The five poll statements return with their answers. Session 2 gives a repeatable way to make the accept call.
-- **What it senses:** a last confidence rating, to compare with the start.
+- **How it is told:** back to the suggestion bar. A person has always accepted or rejected each suggestion. An agent's suggestion is a whole step. The five poll statements return with their answers (read aloud with the part that answered each; no new vote). Session 2 gives a repeatable way to make the accept call.
+- **Interaction (1 min, `diagnostic_poll`, three ratings):** the same confidence, comfort and familiarity ratings as the start, shown next to the starting spread.
+- **What it senses:** the change in the three ratings.
 - **Wording (key lines):**
   - "Every suggestion, from a phone keyboard to an agent's step, is accepted or rejected by a person."
   - "The next session answers one question: how to make that call reliably on the person's own work."
@@ -139,10 +153,12 @@ Angle A, enriched: two moments. Order C, with part 2 split. Wording follows the 
 
 | Date | Question | Choice |
 |---|---|---|
+| 2026-12-17 | Interaction pass: which moments get a primitive | Seven, listed in the table under Minutes. None in part 1. No closing quiz. Total 21 of 90 min (23%), slightly above the 20% target in the method. Trim option: drop the part 3 predict poll to reach 19 min (21%). |
 | 2026-12-17 | Baseline rating name | "Familiarity" replaces "worry" in the starting poll, per the positive-framing rule. |
 
 ## Open points for the owner
 
 1. The common questions about the role stay in part 5, as set out. Confirm scope.
 2. Dates and figures marked "to source" need a page read: the late-2022 marker, the Pew figure, the Moffatt decision, and the evidence for moment two.
-3. The baseline rating "familiarity" is new. Check that it matches how the design table measures the starting point.
+3. The interaction share is 23%, above the 20% target. Keep all seven, or drop the predict poll in part 3 (21%)?
+4. The baseline rating "familiarity" is new. Check that it matches how the design table measures the starting point.
