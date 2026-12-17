@@ -10,7 +10,8 @@ import argparse
 import json
 import re
 from pathlib import Path
-from sync_addie import load_rows_from_sheet, read_jsonl, INTERACTIVE_TYPES, HANDS_ON_TYPES
+from sync_addie import (load_rows_from_sheet, read_jsonl, INTERACTIVE_TYPES, HANDS_ON_TYPES,
+                        INTERACTIVE_PRIMITIVES, DEEP_DIVE_PRIMITIVES)
 
 
 def validate(journey_dir: Path, max_tier: int = 4) -> dict:
@@ -30,7 +31,32 @@ def validate(journey_dir: Path, max_tier: int = 4) -> dict:
     if max_tier >= 2 and not bp_rows:
         warnings.append("Tier 2 blueprint has no topic rows yet.")
     if max_tier >= 2:
+        prim_sum, topic_dur, parents = {}, {}, set()
         for r in bp_rows:
+            tid = str(r.get("topic_id", "")).strip()
+            if str(r.get("row_type", "")).strip() == "primitive":
+                p = str(r.get("primitive", "")).strip()
+                par = str(r.get("parent_topic_id", "")).strip()
+                mode = str(r.get("primitive_mode", "")).strip()
+                if p not in INTERACTIVE_PRIMITIVES | DEEP_DIVE_PRIMITIVES:
+                    issues.append(f"Primitive row {tid} uses unknown primitive '{p}' (see style/interactions-primitives.md).")
+                elif mode != ("hands_on" if p in INTERACTIVE_PRIMITIVES else "hands_off"):
+                    warnings.append(f"Primitive row {tid}: mode '{mode}' does not match primitive '{p}'.")
+                parents.add(par)
+                try: prim_sum[par] = prim_sum.get(par, 0) + float(r.get("primitive_duration_min") or 0)
+                except ValueError: pass
+                continue
+            if tid:
+                try: topic_dur[tid] = float(r.get("topic_duration_min") or 0)
+                except ValueError: pass
+        for par in parents:
+            if par not in topic_dur:
+                issues.append(f"Primitive rows reference unknown parent topic '{par}'.")
+            elif abs(prim_sum.get(par, 0) - topic_dur[par]) > 0.01:
+                warnings.append(f"Topic {par}: primitive minutes ({prim_sum.get(par, 0):g}) differ from topic_duration_min ({topic_dur[par]:g}).")
+        for r in bp_rows:
+            if str(r.get("row_type", "")).strip() == "primitive":
+                continue
             h = str(r.get("hands_on_type", "")).strip()
             if str(r.get("topic_id", "")).strip() and not h:
                 warnings.append(f"Topic {r.get('topic_id')} has no hands_on_type (use 'none' if intentional).")

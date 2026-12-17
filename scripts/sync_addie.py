@@ -42,6 +42,17 @@ HANDS_ON_TYPES = {
 }
 
 
+# Primitives from style/interactions-primitives.md. Interactive ones are "hands on", deep-dive ones "hands off".
+INTERACTIVE_PRIMITIVES = {
+    "diagnostic_poll", "decision_scenario", "spot_the_flaw", "compare_and_rank", "before_after_rewrite",
+    "tradeoff_slider_or_toggles", "copy_prompt_sandbox", "live_prompt_chat", "commitment_card",
+}
+DEEP_DIVE_PRIMITIVES = {
+    "story_beat", "anatomy_breakdown", "mental_model_explainer", "failure_mode_case",
+    "side_by_side_contrast", "guided_walkthrough", "faq_or_objection_drill", "debrief_and_synthesis",
+}
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -118,7 +129,8 @@ def ensure_workbooks(journey_dir: Path) -> None:
         "session_id", "session_title", "session_format", "session_goal", "session_budget_min",
         "suggested_break_min", "session_rev", "new_skills", "learning_outcomes", "assessment_plan",
         "topic_id", "topic_name", "core_content", "hands_on_type", "media", "topic_duration_min",
-        "topic_rev", "status", "reviewer_notes"
+        "topic_rev", "status", "reviewer_notes",
+        "row_type", "parent_topic_id", "primitive", "primitive_mode", "primitive_duration_min", "primitive_purpose"
     ]
     sp_headers = [
         "screen_id", "session_id", "topic_id", "screen_title", "interaction_type",
@@ -247,6 +259,12 @@ def cascade_from(journey_dir: Path, source_level: str, target_ids: list[str] | N
     stale_sessions = set()
     stale_screens = set()
 
+    def _with_children():
+        # Primitive rows follow their parent topic: if the parent is stale, so are they.
+        for r in bp_rows:
+            if str(r.get("parent_topic_id", "")).strip() in stale_topics and r.get("topic_id"):
+                stale_topics.add(str(r["topic_id"]))
+
     targets = set(target_ids or [])
 
     if source_level in ("analysis", "journey"):
@@ -280,6 +298,7 @@ def cascade_from(journey_dir: Path, source_level: str, target_ids: list[str] | N
             if hit and scid:
                 stale_screens.add(scid)
 
+    _with_children()
     for r in sp_rows:
         tid = str(r.get("topic_id", ""))
         sid = str(r.get("session_id", ""))

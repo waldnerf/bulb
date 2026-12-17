@@ -11,20 +11,20 @@ sessions:
   suggested_break_min: 10
   rev: v1
 - session_id: S2
-  title: What assistants can do
+  title: Writing and communicating
   session_budget_min: 90
   suggested_break_min: 10
-  rev: v1
+  rev: v2
 - session_id: S3
-  title: Working with AI
+  title: Reading and making sense of documents
   session_budget_min: 90
   suggested_break_min: 10
-  rev: v1
+  rev: v2
 - session_id: S4
-  title: Trusting and using responsibly
+  title: Judging and deciding responsibly
   session_budget_min: 90
   suggested_break_min: 10
-  rev: v1
+  rev: v2
 - session_id: S5
   title: AI in my work
   session_budget_min: 90

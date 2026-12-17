@@ -106,6 +106,7 @@ Purpose: show whether the knowledge base supports each session's content, and wh
 - Read-only on the KB; feedback goes through the universal comments drawer.
 
 ### 7.2 Tree navigator
+- Topics show their primitive rows (primitive, minutes, hands-on or hands-off, purpose) from the blueprint's `row_type = primitive` rows.
 - Left tree mirrors the hierarchy: analysis → sessions → topics → screens, each with a status chip.
 - Selecting a node shows its artifact (rendered Markdown, or table for Excel tiers) plus parent contract and children summary.
 - Filters: stale only, changes needed, has open comments, by tier.

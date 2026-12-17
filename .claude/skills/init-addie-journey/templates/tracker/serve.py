@@ -59,13 +59,21 @@ def build_state(j: Path) -> dict:
                   "rev": fm.get("content_rev", ""), "has_file": True})
         if fm.get("upstream_state"):
             s["upstream_state"] = fm["upstream_state"]
-    topics = {}
+    topics, prims = {}, []
     for r in bp:
         tid = str(r.get("topic_id", "")).strip()
+        if str(r.get("row_type", "")).strip() == "primitive" and tid:
+            prims.append({"id": tid, "parent": str(r.get("parent_topic_id", "")), "primitive": str(r.get("primitive", "")),
+                          "mode": str(r.get("primitive_mode", "")), "duration": r.get("primitive_duration_min") or 0,
+                          "purpose": str(r.get("primitive_purpose", ""))})
+            continue
         if tid:
             topics[tid] = {"topic_id": tid, "session_id": str(r.get("session_id", "")), "name": str(r.get("topic_name", "")),
                            "duration": r.get("topic_duration_min") or 0, "hands_on_type": str(r.get("hands_on_type", "")),
                            "status": str(r.get("status", "draft"))}
+    for p in prims:
+        if p["parent"] in topics:
+            topics[p["parent"]].setdefault("primitives", []).append(p)
     for s in screens.values():
         if s.get("topic_id"):
             topics.setdefault(s["topic_id"], {"topic_id": s["topic_id"], "session_id": s.get("session_id", ""), "name": "", "duration": 0, "status": ""})
