@@ -72,3 +72,27 @@ Agentic AI (appears in the IBM benchmark), bias and fairness, privacy and data r
 1. **Scope.** The knowledge base advised only three terms in Session 1: model, prompt, hallucination. This map adds the foundation layers C1 to C7, as asked. Confirm that artificial intelligence, machine learning and generative AI are in scope as enabling concepts, and that deep learning stays a deep dive.
 2. **The word token.** Keep it out and say "piece of text", or introduce it now?
 3. **Insurance relevance (C6).** Keep as a bridge from machine learning to the assistant, or drop?
+
+## Re-check against the employee's-seat storyline (draft 3)
+
+Method: step 1 re-checked. Steps 2 to 7 pending for this storyline.
+
+The storyline is organised around six questions an employee asks. The map was built before that framing, so each concept is placed against a question below. The map itself (concepts, dependencies, layers) is unchanged.
+
+| Question | Concepts that answer it | Note |
+|---|---|---|
+| 1. Is this a threat to me? | C25 (what stays with the person) | The map has no concept for the worries themselves: replacement, errors in front of a customer, safety, skill. See gap A. |
+| 2. What would it do for my work? | C23 (what it does with text in hand), C12 (assistant), C11 (prompt) | C23 sits at layer 10 in the map. The storyline shows it first, before C8 to C10 are taught. See decision B. |
+| 3. Why does it sometimes get things wrong? | C1 to C4, C7 to C10, C13 to C15, C17 | The foundation climb (C1 to C4) now serves this question, not an opening definition. C5 and C6 stay deep dives. |
+| 4. How do I stay in charge? | C20, C21, C24 | Matches the map. |
+| 5. How do I ask so it works? | C22 | Matches the map. |
+| 6. What does this change for me? | C25, plus the worries (gap A) | The first Monday step has no concept yet. See gap A. |
+
+Not placed in any question: C16 (connected sources), C18 (no company knowledge unless supplied), C19 (the tools compared). The storyline drops them. Either they move to Session 2, or C18 returns inside question 4 as a check. Decision C.
+
+### Gap and decisions for the owner
+
+- **Gap A: the worries.** The storyline promises straight answers to four worries, but the map has no concept for them. Needed: a concept for what AI changes in a role (replacement, skill), and one for who is responsible when a sent reply is wrong. The analysis hypotheses (needs on confidence and worry) are the source to check; step 3 must find evidence.
+- **Decision B: see before explain.** Showing the assistant at work (C23) before teaching how it works (C8 to C10) reverses the map's dependency order. It works if the demo needs only "a chat tool you give a task to" and the first doubt is left open on purpose. Step 4 (sequencing) must decide this.
+- **Decision C: where C16, C18 and C19 go.** Keep out of Session 1, or fold C18 into the checks.
+- The three open points above (scope, the word token, insurance relevance) are still open.
