@@ -1,7 +1,7 @@
 # 01 Analysis — My AI journey
 
-Status: draft (hypothesis for review). Revision: v4.
-Change from v3: needs are now organised by role, not industry; findings are synthesized into insights with explicit design and content consequences.
+Status: draft (hypothesis for review). Revision: v5.
+Change from v4: analysis is now a hypothesis register (needs, topics and skills, bundling), each with evidence, so-what and a test.
 
 ## Target Audience & Context
 - **Who:** general, non-technical employees of an insurance organisation, in five role families (below). Exact roles to be confirmed.
@@ -10,8 +10,8 @@ Change from v3: needs are now organised by role, not industry; findings are synt
 - **Format:** five sessions of 90 minutes (450 minutes).
 - **Non-goal:** building, training or fine-tuning models ("use" fluency, not "build" fluency).
 
-## Target Audience by Role & Needs
-Role families are hypotheses to confirm. Evidence strength: strong (controlled or large independent study), indicative (vendor survey, small study, practitioner view), assumed (no role evidence found).
+## Target Learner Persona (Review Lens)
+The whole audience, by role. Role families are hypotheses to confirm; no role is excluded by the content. Evidence strength: strong (controlled or large independent study), indicative (vendor survey, small study, practitioner view), assumed (no role evidence found).
 
 | Role family | Core tasks (use cases) | Where AI likely helps | Where AI is risky | Main need or worry | Evidence | So what |
 |---|---|---|---|---|---|---|
@@ -24,62 +24,63 @@ Role families are hypotheses to confirm. Evidence strength: strong (controlled o
 **Shared across roles:** written and document-based daily work; wish to avoid errors reaching customers or files; uncertainty about when AI is worth using; worry about data and about roles.
 **Largest differences:** how consequential an error is, how much customer data is handled, whether the person reviews others' work.
 
-## Synthesis: Insights & So-Whats
-| # | Insight (pattern across roles) | So what for design | So what for content | How we will know |
-|---|---|---|---|---|
-| I1 | **AI's usefulness is jagged and the boundary is invisible.** Strong gains on some tasks (about 12% more tasks, 25% faster in a field experiment), worse results on others (19% less likely to be correct), and gains vary by task even within admin work. | Practice must include tasks inside and outside the frontier, with learners predicting the result before testing it. Never teach "AI is good at X" as a fixed list. | Teach a way to test a task (try, compare with own result, note the cost of checking), plus a role-based task bank. Leave out tool feature tours and generic "top 10 uses". | Learners classify unseen tasks and say how they would test them |
-| I2 | **Trust in AI lowers checking; self-confidence raises it.** Confidence in AI correlated with less critical thinking; confidence in one's own skill with more. Service staff already worry about accuracy. | "Build confidence" means calibrated confidence: confident in own judgment, sceptical of output. Alternate "my answer first, then AI's" with comparison. Quick wins early, error-finding next. | Role-specific verification routines (facts, numbers, conditions, sources). Leave out generic warnings about hallucination without practice. | Share of planted errors found; confidence rated alongside accuracy |
-| I3 | **The visible gain hides the cost of prompting and checking.** Lab gains were reduced in practice by fact-checking and prompt-writing time; staff report clean-up work. | Measure net time (prompt + check + fix) in a timed with-and-without exercise. | A simple net-value habit and prompt structure (task, context, format, constraints) that reduces clean-up. Leave out prompt tricks and long frameworks. | Learners estimate net time saved and report it honestly |
-| I4 | **Job worry is real and role-specific.** Highest for admin and frontline staff; regular users worry more than non-users. | Address it openly in S1 without false reassurance. Position the learner as the person who directs, judges and is accountable. | Show what stays human (judgment, discretion, relationships, sensitive information). Leave out predictions about jobs. | Self-reported concern at start and end; participation in S1 discussion |
-| I5 | **Data risk is a behaviour, not a knowledge gap.** Roughly half of workers use unapproved tools and many share sensitive data; many do not know how to use AI safely. | Decision practice in the moment ("share, redact or do not share") with role-realistic data. No policy reading in plenary. | Three or four plain data categories, what to do instead (approved tool, redact), who to ask. Depends on the company policy (open question). Leave out legal detail. | Correct share / redact / do-not-share calls |
-| I6 | **Learning sticks when it happens on the learner's own tasks.** Practitioner evidence (weak) favours hands-on practice in real work context, with peer exposure and low stakes. | Every session uses non-sensitive real tasks from the learner's role; peer comparison; short input, long practice. | Role-based task bank prepared in advance; vocabulary only at the moment it changes a decision (see I8). | Learners bring and use their own tasks; transfer commitment in S5 |
-| I7 | **Managers are the bottleneck, and their job is different.** They need to review and coach, not just use. | Give leads a review lens within the same sessions rather than a separate track. | A short checklist for reviewing AI-assisted work and a coaching question set. Leave out management theory. | Leads can name what they would ask for when reviewing AI-assisted work |
-| I8 | **Vocabulary earns its place by changing a decision.** (Sponsor requirement: key terms, what AI is, how it differs from other tools, models, tokens.) No role-specific research was found; this is a design stance to test. | Introduce each term when a task makes it matter, then revisit in S5. | Model (why results differ), prompt, token and context window (why long documents are cut off or forgotten), hallucination (why check), multimodal (reading images and scans). A one-page glossary as take-away. Leave out technical internals. | Learners use terms correctly in their own explanations |
+## Hypothesis Register
+Framing: a learning plan on **AI fluency and confidence** for **general, non-technical employees in five role families**. Hypotheses come from a literature scan (sources in the appendix); each is falsifiable, has a so-what, and has a test inside the journey. Confidence: strong, indicative, assumed.
 
-**Design principles that follow**
-1. Every session runs predict, try, compare, judge on role-relevant tasks.
-2. Calibrated confidence: learners confident in their own judgment, sceptical of output.
-3. Practice material is role-specific and prepared in advance; no generic examples.
-4. Terms appear when they change a decision, then are consolidated.
-5. Address job worry and data behaviour directly, in practice, not in slides.
+### Needs (HN)
+| ID | Hypothesis | Evidence & confidence | So what: design | So what: content | How we test it |
+|---|---|---|---|---|---|
+| HN1 | Most learners cannot yet tell which of their tasks AI helps and which it harms. | Jagged frontier: gains inside, worse results outside; gains vary by task even in admin work. Strong | Practise on role tasks inside and outside AI's strengths, with predict-then-test | Teach a method to test a task; leave out fixed "good at X" lists and feature tours | Needs poll: learners sort sample tasks; compare after S2 |
+| HN2 | The risk is over-trust, not only fear: trust in AI reduces checking, confidence in own skill increases it. | MS/CMU survey of 319 knowledge workers (correlational); service staff worry about accuracy. Strong to indicative | "Confidence" is calibrated confidence: own judgment first, then AI, then compare | Role-specific verification routines; no generic hallucination warnings | Planted-error detection rate; confidence versus accuracy ratings |
+| HN3 | The visible time gain hides prompting, checking and clean-up cost. | Writing gains shrink once fact-checking and prompting are counted; call-centre staff report clean-up. Indicative | Timed with-and-without exercise to estimate net time | Net-value habit; short prompt structure; no prompt tricks | Learners' net-time estimates; reported clean-up |
+| HN4 | Job worry is real, and highest for admin and frontline roles. | Regular users worry more than non-users; admin jobs shrinking. Indicative | Address openly in S1 without false reassurance; position the learner as the one who directs and is accountable | What stays human: judgment, discretion, relationships, sensitive information; no job predictions | Concern self-rating at start and end |
+| HN5 | Data risk is behaviour at the moment of use, not a lack of policy knowledge. | About half use unapproved tools and many share sensitive data; many do not know how to use AI safely. Indicative | Decision practice (share, redact, do not share) with role-realistic data; no policy reading in plenary | Three or four data categories and what to do instead; legal detail left out | Correct-call rate; depends on the company policy |
+| HN6 | Team leads lack confidence and a review method for AI-assisted work. | Gallup (strong): few staff say their manager supports AI use; CMI and a Monday.com survey (indicative). Strong to indicative | Give leads a review lens inside the same sessions, not a separate track | Review checklist and coaching questions | Leads name what they would ask of AI-assisted work |
+| HN7 | Learners lack a basic mental model and vocabulary, which blocks confidence. | Sponsor requirement; frameworks agree fluency needs understanding; no role-specific study. Assumed | Needs poll to set depth; introduce terms when a task makes them matter | See HT1 | Poll before S1; term use in learners' own explanations |
 
-**Content in / out**
-| In | Out |
-|---|---|
-| What AI is and how it differs from search, automation and other tools, kept to what changes decisions | Technical internals, history of AI, model architecture |
-| What assistants can do, including documents, images and scans, speech | Tool-specific feature tours |
-| Models, tokens and context windows as practical limits | Model rankings and benchmarks |
-| Delegation test, prompt structure, net-value habit | Prompt tricks and long frameworks |
-| Verification routines by role; share / redact / do-not-share decisions | Legal analysis and regulatory detail beyond the company policy |
-| Review lens for leads; personal use cases and commitment | Separate tracks per role |
+### Key topics & skills (HT)
+| ID | Hypothesis | Evidence & confidence | So what: design | So what: content | How we test it |
+|---|---|---|---|---|---|
+| HT1 | A short, decision-relevant mental model beats a glossary: what AI is, how it differs from search, automation and office tools; model, prompt, token, context window, hallucination, multimodal. | Fluency frameworks (Anthropic, McKinsey, DOL) include understanding; "earns its place by changing a decision" is a design stance. Assumed | Introduce each term inside a task where it explains a result, then revisit in S5 | Include: what AI is, differences, terms above. Leave out: internals, history, model architecture, benchmarks | Terms used correctly in own explanations |
+| HT2 | Capability literacy (text, documents, images and scans, speech) and limits is a core skill. | Sponsor requirement; case-processing roles depend on documents and scans; context limits explain missed details. Indicative | Try capabilities on role documents; show limits through what the assistant misses | Include: capabilities, models and tokens as practical limits. Leave out: tool-specific tours | Learners predict then test a limit |
+| HT3 | Delegation judgment (what to hand over, share or keep) is the central working skill. | Anthropic framework (delegation), McKinsey definition, HN1 evidence. Strong to indicative | Task-sorting practice on real tasks, with reasons | Simple delegation test (value, risk, data, cost of checking) | Sorting with reasons; later commitments |
+| HT4 | Description (clear prompts with task, context, format, constraints) plus iteration is a learnable, short skill. | Anthropic framework; clean-up evidence (HN3); little evidence on teaching prompting in isolation. Indicative | Practise in the learner's work context, with before/after comparison | Short structure; no long frameworks or tricks | Refined output meets a brief |
+| HT5 | Discernment (checking facts, numbers, reasoning, completeness, bias) is the main judgment skill. | HN2, HN6; Anthropic framework (discernment). Strong to indicative | Spot-the-flaw practice on role-realistic outputs; own answer first | Verification routines by role; review lens for leads | Planted-error detection rate |
+| HT6 | Diligence (data handling, accountability, transparency) is practised as decisions. | HN5; Anthropic framework (diligence); EU literacy rule expects staff literacy without a set level. Indicative | Decision scenarios; accountability stated explicitly | Data categories, "who to ask", accountability; regulation only as the company policy requires | Correct calls; explanation of accountability |
+| HT7 | Confidence is a skill outcome built by repeated low-stakes success plus calibration, not a mood to induce. | HN2; training that is hands-on in work context performs better (practitioner evidence, weak). Indicative | Quick wins early, calibration through the journey, a personal application in S5 | Personal use cases and commitment | Calibrated self-ratings; committed task and trigger |
+
+### Bundling (HB)
+| ID | Hypothesis | Evidence & confidence | So what: design | So what: content | How we test it |
+|---|---|---|---|---|---|
+| HB1 | Start with orientation and a first win, then capabilities and limits, then the working loop, then trust, then own work. | Dependencies among HT1-HT7; quick wins before caution lower worry (HN4); learning principles (working memory, chunking). Assumed | Five sessions in this order; each ends with a short applied task | See session grouping | Post-session ratings; where learners stall |
+| HB2 | Every session should follow predict, try, compare, judge on role tasks. | HN1, HN2, HN3; learning principles (prompt active sense-making). Indicative | One repeatable session rhythm; short input, long practice | Task bank per role prepared in advance | Share of time spent practising (informational) |
+| HB3 | Terms are distributed across sessions, not front-loaded. | HT1 stance; working memory ceiling. Assumed | Introduce at point of use; consolidate in S5 | One-page glossary as take-away | Term use in S5 explanations |
+| HB4 | Leads and other roles share sessions; leads get a review task in S4 and S5. | HN6; avoids five tracks inside 450 minutes. Assumed | One lead-oriented task, not a separate track | Review checklist | Leads' exit check |
+| HB5 | Checking (discernment) and data decisions belong together as the "trust" session, after learners have felt AI's value. | HN2, HN5; confidence in own skill first. Assumed | S4 follows S3 | Verification plus data decisions in one session | Detection and call rates |
 
 ## Objectives & How We Reach Them
 Overall aim: **AI fluency and calibrated confidence**: colleagues who understand what AI is, choose and use it deliberately, check what it produces, and use it responsibly in their own work.
 
-| # | Objective (observable) | Insights | How we reach it | Evidence it worked |
+| # | Objective (observable) | Rests on | How we reach it | Evidence it worked |
 |---|---|---|---|---|
-| O1 | Explain what generative AI is and how it differs from search, automation and ordinary office tools; use the key terms correctly | I4, I8 | S1: context, honest framing, first hands-on win, terms at the point of use | Classifies example tools and tasks; explains terms in own words |
-| O2 | Describe what assistants can and cannot do (text, documents, images, voice) and why models and limits matter | I1, I8 | S2: capability tour on role tasks inside and outside the frontier; models, tokens and context window through limits | Predicts then tests tasks; explains a limit with an example |
-| O3 | Decide which tasks to delegate, share or keep, using a simple test | I1, I3 | S3: delegation sorting on real tasks | Sorts a task list with reasons naming risk, value and data |
-| O4 | Write clear prompts and refine results; judge net time saved | I3, I6 | S3: guided prompt practice, before/after, timed with-and-without | Prompt and refined result meet a brief; net time estimate |
-| O5 | Check AI output for errors, gaps and weak reasoning; leads review and coach AI-assisted work | I2, I7 | S4: spot-the-flaw on role-realistic outputs; review exercise for leads | Planted flaws found; verification steps named |
-| O6 | Make correct share / redact / do-not-share calls and stay accountable for AI-assisted work | I5 | S4: decision scenarios with role-realistic data | Correct calls; explains accountability |
-| O7 | Feel confident enough, in a calibrated way, to use AI on a real task and keep learning | I2, I4, I6 | S5: personal use cases and commitment; confidence and accuracy self-ratings across the journey | Calibrated confidence; a committed task and trigger |
+| O1 | Explain what generative AI is and how it differs from search, automation and ordinary tools; use key terms correctly | HN4, HN7, HT1 | S1: context, honest framing, first hands-on win, terms in use | Classifies tools and tasks; explains terms in own words |
+| O2 | Describe what assistants can and cannot do (text, documents, images, voice) and why models and limits matter | HN1, HT2 | S2: capability tour on role tasks inside and outside the frontier | Predicts then tests tasks; explains a limit with an example |
+| O3 | Decide which tasks to delegate, share or keep | HN1, HT3 | S3: delegation sorting on real tasks | Sorts a task list with reasons |
+| O4 | Write clear prompts, refine results, judge net time saved | HN3, HT4 | S3: guided prompting; timed with-and-without | Refined output meets a brief; net time estimate |
+| O5 | Check AI output for errors, gaps and weak reasoning; leads review and coach | HN2, HN6, HT5 | S4: spot-the-flaw; lead review task | Planted flaws found; verification steps named |
+| O6 | Make correct share, redact or do-not-share calls and stay accountable | HN5, HT6 | S4: decision scenarios | Correct calls; explains accountability |
+| O7 | Use AI with calibrated confidence on a real task and keep learning | HN2, HN4, HT7 | S5: personal use cases and commitment; self-ratings throughout | Calibrated ratings; committed task and trigger |
 
-Needs poll before or at the start of S1 validates the role families and the "assumed" needs.
+## Session Grouping (proposal for `addie-design`)
+From HB1-HB5. Types: F foundation, A applied, J judgment. Minutes are rough shares of 90.
 
-## Core Topics & Grouping into Sessions
-Types: F foundation, A applied, J judgment. A proposal for `addie-design` to refine into topics with `topic_duration_min`.
-
-| Session | Why this grouping | Topics | Objective | Approx. minutes (of 90) |
+| Session | Rationale | Topics | Objective | Minutes |
 |---|---|---|---|---|
-| S1 AI in context | A shared mental model, honest framing of worry, and a first win before any caution | What AI is and how it differs (F); first hands-on on an easy, in-frontier task (A); core terms introduced in use: model, prompt, hallucination (F) | O1 | Context and framing 30, first hands-on 35, terms 15, wrap 10 |
-| S2 What assistants can do | Capabilities and limits become concrete when tried on role tasks, including the edge | Capabilities incl. documents, images, scans, speech (F); models, tokens and context window as limits (F); inside versus outside the frontier (J) | O2 | Capabilities 35, limits and models 30, frontier test 20, wrap 5 |
-| S3 Working with AI | Delegation and prompting form one working loop; net time keeps expectations honest | Delegation test (A); prompt structure and refinement (A); net-value estimate (A) | O3, O4 | Delegation 30, prompting 40, net time 15, wrap 5 |
-| S4 Trusting and using responsibly | The two risk habits: checking output and protecting data; leads add the review lens | Verification routines by role (J); data decisions and accountability (J); review lens for leads (J) | O5, O6 | Verification 40, data 30, lead review 10, wrap 10 |
-| S5 AI in my work | Consolidates and turns learning into calibrated confidence on the learner's own tasks | Personal use cases (A); commitment and next steps (A); consolidation of terms and habits (F) | O7 | Own use cases 45, commitment 20, consolidation 20, close 5 |
-
-Confidence is built across all sessions: self-rating of confidence and of predicted accuracy at the start and end of each session.
+| S1 AI in context | Shared mental model, honest framing of worry, a first win | What AI is and differs (F); first hands-on on an easy task (A); first terms in use (F) | O1 | Context and framing 30, first hands-on 35, terms 15, wrap 10 |
+| S2 What assistants can do | Capabilities and limits become concrete when tried on role tasks, including the edge | Capabilities incl. documents, images, speech (F); models, tokens, context window (F); inside versus outside the frontier (J) | O2 | Capabilities 35, limits and models 30, frontier test 20, wrap 5 |
+| S3 Working with AI | Delegation and prompting form one loop; net time keeps expectations honest | Delegation test (A); prompt structure and refinement (A); net-value estimate (A) | O3, O4 | Delegation 30, prompting 40, net time 15, wrap 5 |
+| S4 Trusting and using responsibly | Checking output and protecting data; leads add the review lens | Verification routines (J); data decisions and accountability (J); lead review task (J) | O5, O6 | Verification 40, data 30, lead review 10, wrap 10 |
+| S5 AI in my work | Consolidate and build calibrated confidence on own tasks | Personal use cases (A); commitment (A); consolidation of terms and habits (F) | O7 | Own use cases 45, commitment 20, consolidation 20, close 5 |
 
 ## Evidence & Sources (appendix)
 Found through web search; full documents not opened, so details come from search excerpts and need checking before being quoted to learners.
@@ -101,12 +102,3 @@ Found through web search; full documents not opened, so details come from search
 - [EC AI literacy Q&A](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers) and [EIOPA opinion](https://www.eiopa.europa.eu/eiopa-publishes-opinion-ai-governance-and-risk-management-2025-08-06_en): regulatory context; no level of literacy mandated, EIOPA addresses supervisors.
 
 **Evidence gaps:** no role-specific studies for case and document processing or operations roles beyond the items above; the vocabulary stance (I8) and role families are assumptions; learning-effectiveness evidence is mostly practitioner opinion; sources differ on enforcement of the EU literacy rule.
-
-## Open Questions & Decisions Needed
-1. Do these five role families match who will attend? Which are largest?
-2. Can a short needs poll run before or at the start of S1 to validate the assumed needs?
-3. Which AI assistant and models will learners have at work, and what data may they use in practice?
-4. Is there a company AI and data policy that S4 must follow?
-5. Delivery: live with a trainer for all five sessions, group sizes, and can learners bring their own non-sensitive tasks?
-6. Is regulatory content in scope beyond the company policy?
-7. What does the sponsor count as success?
