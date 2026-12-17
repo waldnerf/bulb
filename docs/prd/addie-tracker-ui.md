@@ -118,6 +118,7 @@ Per-artifact timeline of revs (who, when, reason), diff between any two revs, an
 Side-by-side view of the four sections for a screen, with the three-question persona check (credibility, clarity & load, action & feedback) logged as `persona_check` comments.
 
 ### 7.7 Behaviour constraints
+- **Implementation:** a single static `index.html` (vanilla JS, no build step) plus a stdlib Python server (`serve.py`, bound to 127.0.0.1, host-header checked). The template lives in `.claude/skills/init-addie-journey/templates/tracker/` and is copied into each journey at init; the copy is git-ignored.
 - **One tracker per journey:** each `journeys/<slug>/ui/` carries its own local server and reads/writes only its own journey folder. No shared multi-journey server. Local file system only; no database, no cloud.
 - UI writes are limited to: comments, reviewer edit proposals, owner-only status changes, submit/approve, apply/reject edits, restore, cascade application. Content is authored through the skills; every UI write snapshots first.
 - Every write goes through the same scripts as the CLI so UI and CLI never disagree.

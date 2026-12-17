@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADDIE Tracker</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--amber:#b45309;--amberbg:#fef3c7;--ok:#166534;--okbg:#dcfce7;--bad:#991b1b;--badbg:#fee2e2;--blue:#1d4ed8}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;z-index:5}
+h1{font-size:16px;margin:0 0 8px}.strip{display:flex;flex-wrap:wrap;gap:8px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}.kpi b{display:block;font-size:15px}.kpi span{color:var(--mut);font-size:12px}
+main{display:grid;grid-template-columns:1fr 340px;gap:16px;padding:16px;max-width:1200px;margin:auto}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:var(--line);color:var(--ink)}
+.stale{background:var(--amberbg);color:var(--amber)}.approved{background:var(--okbg);color:var(--ok)}.changes_needed,.rework_late{background:var(--badbg);color:var(--bad)}
+.row{display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.row .t{flex:1}.row small{color:var(--mut)}.topic{font-weight:600;margin-top:8px}
+.over{color:var(--bad)}button{font:inherit;padding:5px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+textarea,select,input{font:inherit;width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;margin:3px 0}
+.cmt{border-top:1px solid var(--line);padding:6px 0}.badge{font-size:11px;background:#e0e7ff;color:#3730a3;border-radius:4px;padding:0 5px}
+.link{color:var(--blue);cursor:pointer;text-decoration:underline;border:0;background:none;padding:0}
+</style></head><body>
+<header><h1 id="title">ADDIE Tracker</h1><div class="strip" id="strip"></div><div id="banner"></div></header>
+<main><section id="tree"></section>
+<aside><div class="card"><b>Add comment</b>
+<select id="level"><option>screen</option><option>topic</option><option>session</option><option>screen_plan</option><option>design_option</option><option>analysis</option><option>journey</option><option>implement</option><option>evaluate</option></select>
+<input id="target" placeholder="Target ID (e.g. S1-02, T1, S1, analysis)">
+<select id="format"><option>quick_note</option><option>persona_check</option><option>transcript_paste</option><option>eval_flag</option><option>excel_cell</option><option>freeform</option></select>
+<textarea id="body" rows="3" placeholder="Feedback…"></textarea>
+<label><input type="checkbox" id="late" style="width:auto"> Late feedback (item already approved/taught)</label>
+<button class="primary" id="add">Add comment</button></div>
+<div class="card"><b>Apply feedback</b><p style="color:var(--mut);margin:4px 0">Flags dependents <i>stale_upstream</i>; never overwrites content.</p>
+<select id="from"><option value="topic">From topic / session</option><option value="design">From design</option><option value="analysis">From analysis</option><option value="screen_plan">From screen plan</option></select>
+<input id="targets" placeholder="Target IDs, comma separated (optional)"><button id="cascade">Apply</button><div id="cres" style="color:var(--mut);margin-top:6px"></div></div>
+<div class="card"><b>Comments</b> <label style="float:right"><input type="checkbox" id="onlyopen" checked style="width:auto"> open only</label><div id="comments"></div></div></aside></main>
+<script>
+const $=id=>document.getElementById(id);let S=null,filter=null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chip=s=>s?`<span class="pill ${esc(s)}">${esc(s)}</span>`:"";
+async function api(p,b){const r=await fetch(p,b?{method:"POST",body:JSON.stringify(b)}:{});return r.json()}
+async function load(){S=await api("/api/state");render()}
+function render(){
+ $("title").textContent=S.title+" · ADDIE Tracker";const st=S.stats;
+ const open=S.comments.filter(c=>(c.status||"open")=="open");
+ const byTier={};open.forEach(c=>byTier[c.level]=(byTier[c.level]||0)+1);
+ const gates=[["T1",S.has_analysis],["T2",S.sessions.some(s=>s.topics.length)],["T3",S.sessions.some(s=>s.screens.length)],["T4",S.sessions.some(s=>s.screens.some(x=>x.has_file))]];
+ $("strip").innerHTML=
+  `<div class="kpi"><b>${gates.map(g=>g[0]+(g[1]?"✓":"·")).join(" ")}</b><span>Tiers with content</span></div>`+
+  S.sessions.map(s=>{const m=st.screen_planned_min_by_session[s.session_id]??s.screens.reduce((a,x)=>a+Number(x.duration||0),0);const over=s.budget&&m>s.budget;
+   return `<div class="kpi"><b class="${over?"over":""}">${m}/${s.budget}m</b><span>${esc(s.session_id)} budget</span></div>`}).join("")+
+  `<div class="kpi"><b>${S.stale.length}</b><span>Stale queue</span></div>`+
+  `<div class="kpi"><b>${open.length}</b><span>Open comments ${Object.entries(byTier).map(([k,v])=>k+":"+v).join(" ")}</span></div>`+
+  `<div class="kpi"><b>${st.reported_active_ratio_pct}%</b><span>Active ratio (info)</span></div>`+
+  `<div class="kpi"><b>${S.versions}</b><span>Versions logged</span></div>`;
+ $("banner").innerHTML=S.stale.length?`<div class="pill stale" style="margin-top:8px">${S.stale.length} screen(s) stale · <button class="link" onclick="filter=filter?null:'stale';render()">${filter?"show all":"show only these"}</button></div>`:"";
+ $("tree").innerHTML=S.sessions.map(s=>{
+  const topics=[...s.topics];const orphan=s.screens.filter(x=>!topics.find(t=>t.topic_id==x.topic_id));
+  const scr=x=>(filter&&!S.stale.includes(x.screen_id))?"":`<div class="row"><span class="t"><b>${esc(x.screen_id)}</b> ${esc(x.title)} <small>${esc(x.interaction_type)} · ${esc(x.duration)}m${x.rev?" · "+esc(x.rev):""}</small></span>${chip(x.status)}${x.upstream_state=="stale_upstream"?chip("stale"):""}<button class="link" onclick="pick('screen','${esc(x.screen_id)}')">comment</button></div>`;
+  return `<div class="card"><h3 style="margin:0">${esc(s.session_id)} · ${esc(s.title)} <small style="font-weight:400;color:var(--mut)">${s.break?"suggested break "+esc(s.break)+"m":""}</small></h3>`+
+   topics.map(t=>`<div class="topic">${esc(t.topic_id)} ${esc(t.name)} <small>${t.duration?esc(t.duration)+"m":""} ${esc(t.hands_on_type||"")}</small> ${chip(t.status)} <button class="link" onclick="pick('topic','${esc(t.topic_id)}')">comment</button></div>`+
+    s.screens.filter(x=>x.topic_id==t.topic_id).map(scr).join("")).join("")+orphan.map(scr).join("")+`</div>`}).join("")||"<div class='card'>No sessions in journey.yaml yet.</div>";
+ const cs=S.comments.filter(c=>!$("onlyopen").checked||(c.status||"open")=="open").slice().reverse();
+ $("comments").innerHTML=cs.map(c=>`<div class="cmt"><span class="badge">${esc(c.level)}</span> <b>${esc(c.target_id)}</b> ${c.timing=="late_feedback"?chip("late"):""} ${chip(c.status)}<br>${esc(c.body)}<br><small style="color:var(--mut)">${esc(c.format)} · ${esc(c.author)}</small></div>`).join("")||"<p style='color:var(--mut)'>None.</p>";
+}
+function pick(l,t){$("level").value=l;$("target").value=t;$("body").focus()}
+$("onlyopen").onchange=render;
+$("add").onclick=async()=>{const r=await api("/api/comment",{level:$("level").value,target_id:$("target").value,format:$("format").value,body:$("body").value,late:$("late").checked,author:"reviewer"});
+ if(r.error)return alert(r.error);$("body").value="";load()};
+$("cascade").onclick=async()=>{const t=$("targets").value.split(",").map(x=>x.trim()).filter(Boolean);
+ const r=await api("/api/cascade",{from:$("from").value,targets:t});$("cres").textContent=r.error||JSON.stringify(r);load()};
+load();
+</script></body></html>

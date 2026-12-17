@@ -257,6 +257,9 @@ def cascade_from(journey_dir: Path, source_level: str, target_ids: list[str] | N
             if r.get("session_id"):
                 stale_sessions.add(str(r["session_id"]))
     elif source_level in ("design", "session", "topic"):
+        # Explicit targets cascade even if the blueprint has no row for them (e.g. S2.T1 or S2 named directly).
+        stale_topics.update(targets)
+        stale_sessions.update(targets)
         for r in bp_rows:
             tid = str(r.get("topic_id", ""))
             sid = str(r.get("session_id", ""))

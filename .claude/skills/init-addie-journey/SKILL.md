@@ -35,10 +35,10 @@ Use this skill to initialize a new learning journey workspace on disk (`./journe
    - `reviews/`
    - `history/`
    - `dist/`
-   - `ui/` (created in step 7 by `scripts/init_ui.py`)
+   - `tracker/` (created in step 7 from this skill's `templates/tracker/`)
 3. Write `journey.yaml` with `slug`, `title`, `audience`, `industry_overlay`, `kb_optional: true`, `active_ratio_constraint: false`, and `sessions` (each having `session_id`, `title`, `session_budget_min`, `suggested_break_min`, `rev: "v1"`).
 4. Confirm the shared `./style/learning_principles.md` exists in the workspace (do not copy it per journey; every ADDIE skill reads it from there). Then write the journey's `style/voice_and_style.md` with clear, non-restrictive guidance on tone, clarity, and optional banned terms.
 5. Write `addie/01_analysis.md` (starter template, including an empty `## Target Learner Persona (Review Lens)` section with the bullets Who they are / What matters most to them / Likely friction & blind spots), `addie/02_design_options.md` (starter template), and initialize `reviews/comments.jsonl` and `versions.jsonl` (empty JSONL files).
 6. Run `python3 scripts/sync_addie.py --journey ./journeys/<journey_slug> --init-sheets` if the script is available so `02_blueprint.xlsx` and `03_screen_plan.xlsx` exist cleanly.
-7. **Scaffold the journey UI:** run `python3 scripts/init_ui.py --journey ./journeys/<journey_slug>`. This copies the web app template (`./apps/training`) and content schema into `journeys/<slug>/ui/`, wired to read this journey's own export from `dist/web/`. Do not overwrite an existing `ui/` (the script skips it unless `--force`). Then run `python3 scripts/export_web.py --journey ./journeys/<journey_slug>` so the UI has content from the start.
+7. **Scaffold the tracker:** copy `.claude/skills/init-addie-journey/templates/tracker/` (`index.html`, `serve.py`) into `journeys/<journey_slug>/tracker/`. Do not overwrite an existing `tracker/` unless the user asks. The tracker is a single HTML page served locally by a stdlib Python server (127.0.0.1 only) that reads and writes this journey folder through `scripts/sync_addie.py`. Tell the user to run `python3 journeys/<journey_slug>/tracker/serve.py`. The per-journey copy is generated and git-ignored; edit the template in this skill, not the copy.
 8. Summarize what was created and prompt the user to run `addie-analyze`.

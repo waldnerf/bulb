@@ -9,7 +9,7 @@ Multi-surface learning system: trainers run upskilling sessions for different le
 | `.claude/skills/` | ADDIE skills, repo-wide (run Claude Code from the repo root) |
 | `scripts/` | `sync_addie.py`, `validate_journey.py`, `export_web.py`, `init_ui.py` |
 | `style/` | Shared learning principles and interaction primitives |
-| `journeys/<slug>/` | One folder per pathway: analysis, blueprint, screens, reviews, history, and its own tracker `ui/` |
+| `journeys/<slug>/` | One authoring workspace per pathway: analysis, blueprint, screens, reviews, history, and a generated local `tracker/` |
 | `content/journeys/` | Exported journey JSON consumed by the training app |
 | `apps/training/` | Training web app (trainer, learner, display surfaces) |
 | `packages/content-schema/` | Zod `JourneySchema`: contract between the skills and the apps |
@@ -18,7 +18,7 @@ Multi-surface learning system: trainers run upskilling sessions for different le
 ## ADDIE flow
 
 `init-addie-journey` → `addie-analyze` → `addie-design` → `addie-develop` → `addie-implement` → `addie-evaluate`.
-Each journey is self-contained under `journeys/<slug>/`; `init-addie-journey` also scaffolds its tracker UI in `journeys/<slug>/ui/`.
+Each journey is self-contained under `journeys/<slug>/`. `init-addie-journey` copies its tracker template (a single HTML page plus a tiny local server) into `journeys/<slug>/tracker/`; run `python3 journeys/<slug>/tracker/serve.py`.
 Original kit notes: `docs/addie-kit-readme.md`.
 
 ## Training app surfaces

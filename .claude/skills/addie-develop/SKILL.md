@@ -45,5 +45,5 @@ Use this skill to turn approved/designed topics (`addie/02_blueprint.xlsx`) into
      - `## Facilitation Cue`
 4. Run the Lightweight Persona Sanity Check on new or changed screens against the persona in `01_analysis.md`; log issues as `persona_check` comments (use `--add-comment --format persona_check`).
 5. Run `python3 scripts/sync_addie.py --journey ./journeys/<slug> --sync` and `python3 scripts/validate_journey.py --journey ./journeys/<slug>`.
-6. Optionally refresh the UI preview: `python3 scripts/export_web.py --journey ./journeys/<slug>`.
+6. The review tracker (`journeys/<slug>/tracker/serve.py`) reflects these changes automatically on reload.
 7. Report per-session screen minutes vs. `session_budget_min`, reported active ratio, version bumps, and items ready for review.
