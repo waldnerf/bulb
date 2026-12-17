@@ -31,3 +31,5 @@
 {"timestamp": "2026-12-17T10:40:50.594790+00:00", "entity_id": "design_options", "rev": "v8", "sha256": "ee042ab7f3db", "snapshot_path": "history/design_options/design_options_v8.md", "reason": "plan v3 (before foundation-first reorder)"}
 {"timestamp": "2026-12-17T10:43:49.681153+00:00", "entity_id": "blueprint", "rev": "v9", "sha256": "e33ce5926398", "snapshot_path": "history/blueprint/blueprint_v9.xlsx", "reason": "plan v3 (before foundation-first reorder)"}
 {"timestamp": "2026-12-17T10:43:49.681820+00:00", "entity_id": "design_options", "rev": "v9", "sha256": "6b22ca2207ab", "snapshot_path": "history/design_options/design_options_v9.md", "reason": "plan v3 (before foundation-first reorder)"}
+{"timestamp": "2026-12-17T11:24:21.805478+00:00", "entity_id": "blueprint", "rev": "v10", "sha256": "2e89c6db9464", "snapshot_path": "history/blueprint/blueprint_v10.xlsx", "reason": "plan v3 (before foundation-first reorder)"}
+{"timestamp": "2026-12-17T11:24:21.806351+00:00", "entity_id": "design_options", "rev": "v10", "sha256": "e0aa35ea1131", "snapshot_path": "history/design_options/design_options_v10.md", "reason": "plan v3 (before foundation-first reorder)"}
