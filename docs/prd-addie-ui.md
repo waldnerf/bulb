@@ -1,6 +1,6 @@
 # PRD: ADDIE Tracker UI
 
-Status: Draft v2 (decisions: filesystem persistence, always-iterable versioning, review-gated progression) · Owner: trainer/instructional designer · Scope: the localhost UI that sits on top of the ADDIE pipeline (`pipeline/`)
+Status: Draft v3 (decisions: filesystem persistence, always-iterable versioning, review-gated progression, one tracker per journey, reviewer live edits, owner approves) · Owner: trainer/instructional designer · Scope: the localhost UI that sits on top of the ADDIE pipeline (`pipeline/`)
 
 ## 1. Problem & goal
 
@@ -10,10 +10,10 @@ Creating a learning journey with Claude skills produces many linked artifacts (a
 
 **Non-goals:** authoring content in the UI (skills write; UI reviews, comments, applies cascades); learner delivery surfaces (covered by the trainer/learner/display views); hard enforcement of breaks or active ratio.
 
-## 2. Users
+## 2. Users & roles
 
-- **Journey author/trainer (primary):** reviews proposals, approves gates, leaves feedback.
-- **Reviewer (secondary):** leaves comments only (UI, Excel cells, pasted transcripts).
+- **Process owner (the person who runs the process):** runs the skills, submits tiers for review, resolves reviewer edits, and is the **only role that can approve**. Named in `journey.yaml` (`owner`).
+- **Reviewer:** can comment and edit in the UI (see 5c). Cannot approve or change gate state. Identifies by name on first use (no authentication; this is a local, trust-based tool).
 
 ## 3. The 4-tier model
 
@@ -63,6 +63,17 @@ Rules: cascades never overwrite content; a prior version is snapshotted (`histor
 | `changes_needed` | Reviewer asked for changes | No, until back in review |
 | `stale_upstream` | Parent changed after this was built | N/a (flagged for rework) |
 
+## 5c. Reviewer live edits (decided)
+
+Reviewers can edit in the UI. Edits are **committed live to a review document** and applied later, so reviewing never races with the skills.
+
+- Each edit is saved immediately (no save button) to `reviews/edits.jsonl` as a proposed change: node ID, `target_rev`, field/section, before, after, author, timestamp, `status: open`.
+- The same edits are mirrored to a human-readable `reviews/review_log.md`, grouped by tier and node, so the owner can read or annotate it outside the UI.
+- The underlying artifact is **not** changed by a reviewer edit. It shows the proposal inline ("1 pending edit") with before/after.
+- The owner later **applies** (accept as-is, accept modified, or reject with a note) through the UI or by asking the skill to apply open edits. Applying creates a new rev (snapshot first), triggers the cascade, and marks the edit `applied` or `rejected` with a `resolution_note`.
+- Edits on an old rev are shown as "against v2, now v4" so they are never silently misapplied.
+- Edits count as comments in the status strip (open comments by tier).
+
 ## 6. Data contracts (strict where it matters)
 
 **T2 `02_blueprint.xlsx`** (required): `session_id · title · session_budget_min · suggested_break_min (optional) · new_skills · learning_outcomes · topic_id · topic_name · core_content · topic_duration_min · status · feedback`. Check: `sum(topic_duration_min)` vs `session_budget_min` per session.
@@ -96,7 +107,7 @@ When a parent change invalidates children, the session row shows an amber pill (
 - *Apply Feedback* runs the cascade (equivalent to `sync_addie.py --cascade-from …`) and refreshes badges.
 
 ### 7.5 Gates & progression
-- Each tier has a **Submit for review** action (`draft` → `in_review`), which is what unlocks the next phase, and a separate **Approve** sign-off (records who/when/rev).
+- Each tier has a **Submit for review** action (`draft` → `in_review`), which is what unlocks the next phase, and a separate **Approve** sign-off (records who/when/rev). Submit and Approve are owner-only; reviewer sessions see them disabled with the reason.
 - Next-phase actions are disabled with the reason shown ("S2 blueprint is still draft") when the parent is `draft` or `changes_needed`.
 - Editing an approved or in-review tier is always allowed: it creates a new rev, shows "approved at v2, now v3", and raises the cascade banner on children.
 
@@ -107,8 +118,8 @@ Per-artifact timeline of revs (who, when, reason), diff between any two revs, an
 Side-by-side view of the four sections for a screen, with the three-question persona check (credibility, clarity & load, action & feedback) logged as `persona_check` comments.
 
 ### 7.7 Behaviour constraints
-- Runs on localhost, reading and writing the journey folder directly (local file system only); no database, no cloud.
-- UI writes are limited to: comments, status changes, submit/approve actions, restore, cascade application. Content is authored through the skills; every UI write snapshots first.
+- **One tracker per journey:** each `journeys/<slug>/ui/` carries its own local server and reads/writes only its own journey folder. No shared multi-journey server. Local file system only; no database, no cloud.
+- UI writes are limited to: comments, reviewer edit proposals, owner-only status changes, submit/approve, apply/reject edits, restore, cascade application. Content is authored through the skills; every UI write snapshots first.
 - Every write goes through the same scripts as the CLI so UI and CLI never disagree.
 
 ## 8. Backend / pipeline requirements
@@ -131,7 +142,10 @@ Side-by-side view of the four sections for a screen, with the three-question per
 7. No UI action deletes history; every status change and restore is snapshotted as a new rev.
 8. Revising a tier whose gate was approved succeeds, creates a new rev, and flags exactly the dependent descendants stale.
 9. `addie-develop` refuses to start while the blueprint is `draft`, and starts normally once it is `in_review`.
-10. Restoring v1 of a screen yields v(N+1) with v1's content; v2..vN remain in history.
+10. A reviewer edit is persisted to `reviews/edits.jsonl` and `reviews/review_log.md` immediately, leaves the artifact unchanged, and appears inline as pending.
+11. Applying an edit creates a new rev, fires the cascade, and records a `resolution_note`; rejecting it leaves the artifact unchanged.
+12. A reviewer cannot submit or approve; the owner can.
+13. Restoring v1 of a screen yields v(N+1) with v1's content; v2..vN remain in history.
 
 ## 10. Gaps vs. the current implementation
 
@@ -142,7 +156,9 @@ Side-by-side view of the four sections for a screen, with the three-question per
 | Status set `draft/in_review/changes_needed/stale_upstream/approved` | Scripts also use `rework_late`, `needs_review` absent | Map `rework_late` → `changes_needed` + late flag? |
 | `parent_hash` in T4 frontmatter | Not written | Add to develop skill and validator |
 | T3 `title` | `screen_title` | Rename |
-| Tracker UI is read/write on localhost | Current app is read-only, static | Needs a small local server for write actions |
+| Tracker UI is read/write on localhost, one per journey | Per-journey `ui/` is a read-only static app | Add a small local server inside each `ui/` for write actions |
+| Owner/reviewer roles | None | Add `owner` to `journey.yaml`; name-based role switch |
+| Reviewer live edits log | None | Add `reviews/edits.jsonl` + `review_log.md` |
 | `sync_cascade.py` | Cascade lives in `sync_addie.py --cascade-from` | Keep one script; alias if wanted |
 | Gates & progression rule | Not modelled | Add `gates.json` and skill preflight check |
 | Revs on all artifacts | Snapshots exist for some; `rev` columns in sheets, none in analysis/options | Version every artifact uniformly |
@@ -151,9 +167,8 @@ Side-by-side view of the four sections for a screen, with the three-question per
 
 ## 11. Decisions & remaining questions
 
-Resolved: persistence is the local file system; every artifact is versioned and iterable after validation; the next phase requires the parent to be under review.
+Resolved: local file system persistence; every artifact versioned and iterable after validation; next phase needs the parent under review; one tracker (and server) per journey; reviewers edit in the UI with edits committed live to a review doc for later application; the process owner alone approves.
 
 Remaining:
-1. Reviewers without Claude: comment via the local UI only, or also via Excel/JSONL import?
-2. Local server: one shared tracker serving all journeys, or each journey's `ui/` carrying its own?
-3. Should Approve be restricted to the owner, or can any reviewer approve?
+1. Should the owner be able to hand approval to a named delegate for a single tier?
+2. Should reviewer edits to Excel tiers (blueprint, screen plan) be cell-level, row-level, or free-text per row?
