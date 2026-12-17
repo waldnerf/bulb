@@ -32,7 +32,7 @@ Every visual is interactive in the app, never an SVG on its own. The app already
 
 ## What must be built
 
-1. **`token_view`**: text input, a cut into chunks from one named tokeniser, chunk count, hover detail. Needs a decision on which tokeniser to name.
+1. **`token_view`**: text input, a cut into chunks from one named tokeniser, chunk count, hover detail. Tokeniser: OpenAI's public tokeniser, named on screen (owner, 2026-12-17). The exact cut for each sample sentence is taken from that tokeniser and checked before use.
 2. **`context_window`**: boxes, fill and remaining-room bars, a button to add a file. A static `mock` works if time is short.
 3. **Poll results view**: confirm the app can show the starting and closing ratings side by side.
 
@@ -48,8 +48,8 @@ Every visual is interactive in the app, never an SVG on its own. The app already
 | Date | Question | Choice |
 |---|---|---|
 | 2026-12-17 | Token visual | Interactive, insurance terms in the sample sentence (owner). |
+| 2026-12-17 | Which tokeniser | OpenAI's public tokeniser, named on screen (owner). |
 
 ## Open points for the owner
 
-1. Which tokeniser does the token view use? Recommended: one public, named tokeniser from a provider already in the draft, with the name shown on screen.
-2. Build the context window as a new component, or ship the static version first and build the component after the pilot?
+1. Build the context window as a new component, or ship the static version first and build the component after the pilot?
