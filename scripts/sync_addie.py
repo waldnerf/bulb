@@ -201,9 +201,16 @@ def load_rows_from_sheet(xlsx_path: Path, csv_fallback: Path, sheet_name: str) -
 
 def save_rows_to_sheet(xlsx_path: Path, csv_fallback: Path, sheet_name: str, headers: list[str], records: list[dict]) -> None:
     if HAS_OPENPYXL:
-        wb = openpyxl.Workbook()
-        ws = wb.active
-        ws.title = sheet_name
+        # Keep the other sheets (for example Session_Budgets); replace only the named one.
+        if xlsx_path.exists():
+            wb = openpyxl.load_workbook(xlsx_path)
+            if sheet_name in wb.sheetnames:
+                del wb[sheet_name]
+            ws = wb.create_sheet(sheet_name, 0)
+        else:
+            wb = openpyxl.Workbook()
+            ws = wb.active
+            ws.title = sheet_name
         style_sheet(ws, headers)
         for rec in records:
             ws.append([rec.get(h, "") for h in headers])
