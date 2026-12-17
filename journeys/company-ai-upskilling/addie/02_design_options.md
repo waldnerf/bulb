@@ -28,9 +28,9 @@ Sources are search excerpts (full documents not opened); caveats are stated per 
 | F8 | Frameworks pre-date generative AI or target schools (Long and Magerko 2020; [EC/OECD AILit](https://education.ec.europa.eu/es/whats-new/news/new-ai-literacy-framework-helps-schools-prepare-learners-for-the-age-of-artificial-intelligence)) | Competency lists not fully retrieved | Use as a coverage check, not to set the structure |
 
 ## Course Structure Variants
-Status: draft, for reaction. Five sessions of 90 minutes (decided), optional 10-minute break. Same objectives and content in every variant; they differ in how the topics are bundled and ordered. Primitives, hands-on / hands-off split, minutes and the assessment plan come after one variant is chosen.
+Status: draft, Variant B chosen by the owner. Five sessions of 90 minutes (decided), optional 10-minute break. Same objectives and content in every variant; they differ in how the topics are bundled and ordered. Primitives, hands-on / hands-off split, minutes and the assessment plan come after one variant is chosen.
 
-### Variant A: Skill ladder
+### Variant A: Skill ladder — not chosen: clearest dependencies, but practice on real role tasks arrives late and S2 and S3 feel like content before value
 Order by dependency: mental model, capabilities, working loop, trust, own work.
 | Session | Title | Learning goal | Topics taught | Skills developed |
 |---|---|---|---|---|
@@ -41,7 +41,7 @@ Order by dependency: mental model, capabilities, working loop, trust, own work.
 | S5 | AI in my work | Use an AI assistant with confidence on own day-to-day tasks; commit to a task and trigger | Mapping own tasks; applying the full loop; a personal prompt kit; habits and triggers; recap of key terms; continuing to learn | Apply to own work; commit; consolidate |
 Strength: clearest dependencies and terms. Risk: practice on role tasks arrives late; S2 and S3 feel like content before value.
 
-### Variant B: By work task (recommended)
+### Variant B: By work task — CHOSEN by the owner: matches the role-based needs (writing for customer-facing and operations roles, documents for case processing), delivers a useful task by S2, and introduces terms when a task needs them
 Concepts appear when a work task needs them. Each task session runs on role-realistic material.
 | Session | Title | Learning goal | Topics taught | Skills developed |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ Concepts appear when a work task needs them. Each task session runs on role-real
 | S5 | AI in my work | Use an AI assistant with confidence on own day-to-day tasks; commit to a task and trigger | Mapping own tasks; applying the full loop; a personal prompt kit; habits and triggers; recap of key terms; continuing to learn | Apply to own work; commit; consolidate |
 Strength: value from S2, terms met at the point of use, fits role tasks (writing, document work). Risk: delegation and trust arrive in S4, so S2 and S3 need short verification habits built in.
 
-### Variant C: Confidence and safety first
+### Variant C: Confidence and safety first — not chosen: tackles fear and risk first, but learners practise caution before they feel the value and S2 is light on skills
 Demystify and safe use before wider use, so fear falls before skills are stretched.
 | Session | Title | Learning goal | Topics taught | Skills developed |
 |---|---|---|---|---|
@@ -65,3 +65,33 @@ Strength: addresses fear and risk first. Risk: learners practise caution before 
 
 ### Why Variant B is recommended
 It matches the role-based needs from the analysis (writing for customer-facing and operations roles, documents for case processing), puts terms where they change a decision, and delivers a useful task by S2. Evidence cannot separate the variants (no head-to-head studies); the choice rests on the analysis hypotheses (HB3 terms at point of use, HN1, HN2) and the active-practice evidence (F1, F3, F4).
+
+## Chosen Variant B: Refinement 1 — Primitives and Hands-On / Hands-Off Split
+Status: draft, for reaction. Hands-on = interactive primitives, hands-off = deep-dive primitives (`style/interactions-primitives.md`). Minutes of 90 per session. Overall 137 min hands-off (30%) and 313 hands-on (70%). Topic minutes become `topic_duration_min` later.
+
+| Session | Hands-off / on | Topic (min) | Primitives (min) |
+|---|---|---|---|
+| S1 AI in context | 35 / 55 | What AI is, how it works and fails, versus other tools (30) | mental_model_explainer 12, side_by_side_contrast 8, diagnostic_poll 10 |
+| | | First hands-on: a first prompt on own work (35) | copy_prompt_sandbox 35 |
+| | | First terms: model, prompt, hallucination (15) | guided_walkthrough 5, compare_and_rank 10 |
+| | | Wrap-up and self-ratings (10) | debrief_and_synthesis 10 |
+| S2 Writing and communicating | 28 / 62 | Drafting, rewriting for tone, summarising, translating (30) | guided_walkthrough 8, copy_prompt_sandbox 22 |
+| | | Prompt anatomy and refining (30) | anatomy_breakdown 8, before_after_rewrite 22 |
+| | | Checking facts and names; personal data in emails (25) | failure_mode_case 7, spot_the_flaw 18 |
+| | | Wrap-up (5) | debrief_and_synthesis 5 |
+| S3 Reading and making sense of documents | 23 / 67 | Long files, extraction, comparison; images and scans; tidying data (35) | anatomy_breakdown 8, copy_prompt_sandbox 27 |
+| | | Tokens, context windows, why models differ (25) | mental_model_explainer 10, compare_and_rank 15 |
+| | | Verifying against the source (25) | spot_the_flaw 25 |
+| | | Wrap-up (5) | debrief_and_synthesis 5 |
+| S4 Judging and deciding responsibly | 31 / 59 | Jagged frontier and the delegation test (25) | side_by_side_contrast 7, decision_scenario 18 |
+| | | How AI errors look; calibrated trust (20) | failure_mode_case 8, spot_the_flaw 12 |
+| | | Data decisions and accountability (20) | faq_or_objection_drill 6, decision_scenario 14 |
+| | | Net time saved (8) | tradeoff_slider_or_toggles 8 |
+| | | Lead review task (7) | compare_and_rank 7 |
+| | | Wrap-up (10) | debrief_and_synthesis 10 |
+| S5 AI in my work | 20 / 70 | Personal use cases, full loop on own tasks (45) | guided_walkthrough 5, copy_prompt_sandbox 40 |
+| | | Commitment: task, trigger, first step (20) | commitment_card 20 |
+| | | Consolidation: terms, habits, retake of the S1 poll (20) | diagnostic_poll 10, debrief_and_synthesis 10 |
+| | | Close and final self-ratings (5) | debrief_and_synthesis 5 |
+
+Rationale: S1 carries the most explanation to demystify AI; S2 to S4 keep explanation short and in front of practice; S4 is the most hands-off after S1 because errors, trust and data decisions need worked examples before learners judge; S5 is almost all practice.
