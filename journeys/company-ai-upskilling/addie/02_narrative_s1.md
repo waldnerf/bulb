@@ -53,14 +53,14 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 
 - **Ideas:** what generative AI changed; AI already in the working day (first mention).
 - **How it is told:** one scene on screen. A rough note to a colleague is pasted into a chat tool with the request "Rewrite this so it is shorter and polite." A full reply comes back in seconds. The trainer asks which part of the reply nobody typed.
-- **Discovery moment:** the group names what changed. Most answers will be "all of it". The trainer then adds the contrast: until late 2022 [to source], most software met at work sorted, scored, searched or suggested. The chat tool wrote.
+- **Discovery moment:** the group names what changed. Most answers will be "all of it". The trainer then adds the contrast: until 30 November 2022 [OpenAI, "Introducing ChatGPT", page opened 2026-12-17], most software met at work sorted, scored, searched or suggested. The chat tool wrote.
 - **Wording (key lines):**
   - "Until late 2022, most software at work followed rules, sorted mail, ranked search results or scored a case."
-  - "In late 2022, a chat tool began to answer a plain request with full sentences."
+  - "On 30 November 2022, a chat tool began to answer a plain request with full sentences."
   - "That change, from a score to words, is what the rest of the session explains."
-- **Trainer note:** the moment is a change in kind, not a race. No usage figure goes on screen. A line may say that most workers use such tools rarely or never [Pew, search summary only; confirm and confirm the country]. The point is to normalise a first meeting with the tool.
+- **Trainer note:** the moment is a change in kind, not a race. No usage figure goes on screen. The point is to normalise a first meeting with the tool. A usage line (Pew) was dropped by the owner.
 - **Deep dive (on a question):** how fast the tool spread. A dated estimate exists [UBS via Reuters, search summary only]. It stays with the trainer.
-- **Sources:** course reading ("what generative AI changed"); dates to source.
+- **Sources:** course reading ("what generative AI changed"); OpenAI launch post for the date.
 
 ## Part 2. Place it: which tools are AI, and which kind (18 min, objective 1)
 
@@ -159,8 +159,9 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 | 2026-12-17 | Plain wording for "token" | "A small chunk of text, often a word or part of a word." No three-quarters figure on screen. Shown through an interactive token view (step 7). |
 | 2026-12-17 | "Does it think?" | Dropped by the owner. No thinking or cognition teaching in Session 1. Reasoning models stay as one recognise-only line. |
 | 2026-12-17 | Token example words | Insurance terms in the token visual, by the owner. One insurance example in this part. |
+| 2026-12-17 | Pew figure and the Workday evidence for moment two | Dropped by the owner. The late-2022 marker is sourced to OpenAI's launch post (30 November 2022). |
 | 2026-12-17 | Baseline rating name | "Literacy" (how well the person can explain what generative AI is) replaces "worry" in the starting poll, chosen by the owner. The design table row still says "worry" and is rewritten at step 8. |
 
 ## Open points for the owner
 
-1. Dates and figures marked "to source" need a page read: the late-2022 marker, the Pew figure, the Moffatt decision, and the evidence for moment two.
+1. Still unsourced: the Moffatt v. Air Canada decision (the site hosting it is not on the network allowlist) and the UBS deep-dive estimate (search summary only). Both can be dropped or sourced.

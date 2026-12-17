@@ -48,6 +48,7 @@ Each claim below was read on the page on 2026-12-17 unless the column says other
 | Provider and model family: OpenAI | Four featured models: a flagship for the hardest projects and complex reasoning and coding; a go-to model for everyday work balancing intelligence and cost; a fast, efficient model for visual reasoning, computer use and natural writing; and the most efficient model for focused, high-volume tasks. The catalogue also lists many earlier versions and deprecated models. | [OpenAI, Models](https://developers.openai.com/api/docs/models) (read as markdown) | Vendor documentation | Yes | Yes (dated example) | Strong for this provider | Read 2026-12-17. The long list of earlier versions shows how fast names change. |
 | Provider and model family: Google | Gemini 4 in three tiers: the strongest reasoning model for complex software engineering, multimodal knowledge work and science; frontier-level intelligence with fast task completion; and cutting-edge intelligence for everyone, with speed and efficiency for everyday work. All list a 1M-token context window and text, image, audio, video and document input. One model was deprecated on 2026-12-15 and routes to a newer one. | [Google, Gemini API models](https://ai.google.dev/gemini-api/docs/models) (read as markdown) | Vendor documentation | Yes | Yes (dated example) | Strong for this provider | Read 2026-12-17. The page shows a deprecation two days earlier. |
 | Provider and model family: what lasts | All three providers sort current models into tiers by purpose: strongest reasoning, balanced everyday work, fast and low cost. Names and versions change within weeks. | Built from the three rows above | Course reading | Yes | No (course's own comparison) | Indicative | A teaching rule, not a quoted claim. Matches the knowledge base's advice to teach the choice rule. |
+| ChatGPT launch date | ChatGPT was introduced on 30 November 2022 as a model that interacts in a conversational way and can answer follow-up questions and admit mistakes. | [OpenAI, Introducing ChatGPT](https://openai.com/index/chatgpt/) | Primary (provider) | Yes, 2026-12-17 | Yes | High | A launch post, not a measure of adoption. |
 
 ## Benchmark pages opened (supports step 2)
 
@@ -67,7 +68,7 @@ Each claim below was read on the page on 2026-12-17 unless the column says other
 | What agentic AI adds | Same. | Same. |
 | Why it matters in a working day | Needs role evidence. | Use the analysis role table; add a source on task exposure if wanted. |
 | What stays with the person | Not found in Session 1 notes. | Search the oversight and accountability guidance; open Elements or the insurer statements in the other notes. |
-| Common questions about the role | Analysis only (indicative). | Open the BCG and survey sources cited in the analysis. |
+| Common questions about the role | Moved to Session 5 by the owner (2026-12-17); not needed here. | Source it in the Session 5 evidence step. |
 | System prompt (plain meaning) | No learner-level definition. | Search for a plain explainer, or define it as the course's wording and cite the developer page. |
 | Autonomy levels | Full paper not opened. | Open the PDF on arxiv.org. |
 | Elements of AI "no agreed definition" | Page needs scripts. | Try a text mirror, or drop the claim. |
