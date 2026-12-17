@@ -88,7 +88,7 @@ All three share one frame. The heading is a sentence, not a label.
 ① Breadcrumb: session and topic, read-only. Never a link, since the trainer moves everyone.
 ② Visual region: one graphic or one interaction per page. A second visual means a second page.
 ③ "My notes" opens the learner's own notes panel over the page. It does not change the page.
-④ Choices are labelled radio buttons. The whole label is tappable. Keyboard: arrow keys move, space selects.
+④ Choices are labelled radio buttons. The whole label is tappable and at least 44 px high, with 8 px between choices. Keyboard: arrow keys move, space selects. Any ranking or sorting page also needs up and down buttons as an alternative to dragging.
 ⑤ "Send my answer" is disabled until a choice is made. After sending, it is replaced by the confirmation text and the answer cannot be changed.
 ⑥ The confirmation says what happens next. Results stay hidden until the trainer reveals them.
 
@@ -113,7 +113,7 @@ Same page, one column, nothing moved off screen. The footer keeps notes within t
 │ ( ) cold                 │
 │ ( ) painted              │
 │                          │
-│ [   Send my answer   ]   │ ← full width, 48 px high
+│ [   Send my answer   ]   │ ← full width, at least 48 px high
 ├──────────────────────────┤
 │ 15 of 52 · Connected     │
 │ [My notes]               │
@@ -145,13 +145,13 @@ One primary button. A status strip that never moves. The rare controls sit behin
 └───────────────┴─────────────────────────────────────────────┴─────────────────────────────┘
 ```
 
-① Status strip: state, connected count, page time against the page budget, topic time against the topic budget, session time against the session budget. Turns amber when a budget is passed. Never hides.
+① Status strip: state, connected count, page time against the page budget, topic time against the topic budget, session time against the session budget. Turns amber when a budget is passed and then also says so in words ("Page over by 0:40"), since colour alone is not enough. Never hides. The strip is one status region: a change is read out as one complete phrase ("23 connected"), not as a bare number.
 ② A one-line statement of what learners see now, so the trainer knows whether the room and the learners differ ("the poll is open", "results are shown", "waiting").
 ③ "Next" is the only filled button. It names the next page and its minutes. "Previous" is quiet. Keyboard: right and left arrows.
-④ "Reveal results" appears only on interaction pages. Disabled until the first answer arrives. After use it reads "Update shown results".
+④ "Reveal results" appears only on interaction pages. Disabled until the first answer arrives. After use, a short message confirms it ("Results are now shown to the room") and the button reads "Update shown results".
 ⑤ "Session" menu holds Pause, Reset timer, End session, Start over. "End session" and "Start over" open a confirmation that names what is lost ("23 learners will see the end screen"). "Start over" clears results and asks twice.
 ⑥ Script cues tick off as the page timer passes them. The current cue is highlighted. A tap marks a cue done.
-⑦ The Engagement tab opens by itself when an interaction page becomes active. It returns to Script when the trainer moves on. Results are a count and a bar per option. Names are never shown.
+⑦ The Engagement tab opens by itself when an interaction page becomes active. It returns to Script when the trainer moves on. Results are a count and a bar per option, with the number written beside each bar. Names are never shown. The answered count is read out as one phrase ("17 of 23 answered") when it changes, no more than once every few seconds.
 
 ## 4. States
 
@@ -175,6 +175,25 @@ One primary button. A status strip that never moves. The rare controls sit behin
 **Page failed to load (any screen):** "This page could not be loaded. [Try again]". This is a different message from "nothing here yet".
 
 **Ended (learner):** "The session has ended. Thank you for taking part." Below it: "My notes" and "Download my notes", with the sentence "Notes can be downloaded until this page is closed."
+
+## Checked against UI UX Pro Max
+
+Run on 2026-12-17 with the `ux` domain and the quick-reference rules for accessibility and touch. Changes made to the wireframes above are marked in the annotations. Rules that did not apply (animation, carousels, gestures) are left out because the pages have no motion.
+
+| Rule | Status | What changed or what to build |
+|---|---|---|
+| `color-contrast` 4.5:1, darker text on light | To check at build | Body text and the greyed breadcrumb need a contrast check in the Geist theme. |
+| `color-not-only` | Changed | Budget overrun now has words, and result bars have numbers. |
+| `keyboard-nav`, `focus-states` | Annotated | Tab order follows reading order: navigation, stage, controls, notes. Visible focus ring on every control. |
+| `skip-links`, `heading-hierarchy` | To build | A "Skip to the page" link at the top of the cockpit. One `h1` per page: the sentence heading. |
+| `touch-target-size`, `touch-spacing` | Changed | Choices and buttons at least 44 px, 8 px apart. |
+| `dragging-alternative` | Added | Sorting pages offer up and down buttons. |
+| `contextual-live-badge-updates` | Changed | One status region, complete phrases, throttled. |
+| `focus-not-obscured` | Added | The "My notes" panel must not cover the control that has focus. It opens as its own panel and returns focus on close. |
+| `escape-routes`, confirmation dialogs | Annotated | The "End session" and "Start over" dialogs focus "Cancel" first. |
+| Success feedback | Changed | "Results are now shown to the room", "Answer received". |
+| `reduced-motion` | Met | No animation anywhere in the pages. |
+| Body 16 px, line height 1.5 to 1.75 | To build | Set in the page template. |
 
 ## Responsive behaviour
 
