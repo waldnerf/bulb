@@ -4,7 +4,7 @@ step: 5
 step_name: draft
 rev: v2
 status: draft
-method_done: "steps 1-5; v2 adds the interaction pass (primitives named, minutes set); owner opinion pending"
+method_done: "steps 1-5; v2 interaction pass kept in full by the owner; step 6 (owner opinion) in progress"
 inputs:
   - addie/02_concept_map_s1.md
   - addie/02_sequencing_s1.md
@@ -153,12 +153,11 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 
 | Date | Question | Choice |
 |---|---|---|
-| 2026-12-17 | Interaction pass: which moments get a primitive | Seven, listed in the table under Minutes. None in part 1. No closing quiz. Total 21 of 90 min (23%), slightly above the 20% target in the method. Trim option: drop the part 3 predict poll to reach 19 min (21%). |
+| 2026-12-17 | Interaction pass: which moments get a primitive | Seven, listed in the table under Minutes. None in part 1. No closing quiz. Total 21 of 90 min (23%), slightly above the 20% target in the method. Owner kept all seven (2026-12-17). |
 | 2026-12-17 | Baseline rating name | "Familiarity" replaces "worry" in the starting poll, per the positive-framing rule. |
 
 ## Open points for the owner
 
 1. The common questions about the role stay in part 5, as set out. Confirm scope.
 2. Dates and figures marked "to source" need a page read: the late-2022 marker, the Pew figure, the Moffatt decision, and the evidence for moment two.
-3. The interaction share is 23%, above the 20% target. Keep all seven, or drop the predict poll in part 3 (21%)?
-4. The baseline rating "familiarity" is new. Check that it matches how the design table measures the starting point.
+3. The baseline rating "familiarity" is new. Check that it matches how the design table measures the starting point.
