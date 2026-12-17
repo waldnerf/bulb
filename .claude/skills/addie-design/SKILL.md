@@ -46,7 +46,7 @@ Do not interrogate the user for structural inputs: they cannot judge a session i
 
 ## Phase C — Session Content Method (required for every session, in order)
 Run these seven steps for each session. Stop after each step, show the result in chat and wait for the owner's go. Never draft or reorder a session's content before steps 1 to 3 exist as files.
-1. **Concept map** (`addie/02_concept_map_<session>.md`): the concepts the audience needs and what each depends on. Dependencies only, no teaching order.
+1. **Objectives, terms, skills, then the concept map** (`addie/02_concept_map_<session>.md`). First read the knowledge base and its frameworks (for example `kb/frameworks_and_assessment.md`). Write the arc in one line. Then list the session objectives, and for each the terms to define and use, the terms to recognise only, the observable skills, and the framework element it serves. Then map the ideas and what each depends on, tagging each to an objective. An idea with no objective is cut or becomes a deep dive. The map sets dependencies only, never the teaching order.
 2. **Benchmark** (`kb/`): how comparable courses teach the same ideas, with sources.
 3. **Evidence** (`kb/`): trace each fact to a source; list what is missing and search for it.
 4. **Sequencing and angle** (`addie/02_sequencing_<session>.md`, `addie/02_angle_<session>.md`): two or three orders with a recommendation, and the story that carries them. Run the `storyteller` agent to research hooks and propose three angles with a hook and a link for each topic. The owner picks the order and the angle.
