@@ -61,3 +61,43 @@ Built 2026-12-17 from web search excerpts of Coursera and Udemy listings (third-
 - Coursera: Generative AI for Everyone; Google AI Essentials; Google Prompting Essentials; AI Fluency: Framework and Foundations; GenAI Foundations for Professionals; IBM Generative AI Essentials; AI Literacy for Business Leaders; AI Fluency.
 - Anthropic: AI Fluency page (anthropic.com/ai-fluency); Claude Academy listing.
 - Udemy: Ultimate AI for Work; ChatGPT Productivity Mastery; ChatGPT Work; ChatGPT AI Essentials for Work; ChatGPT Smart Start; ChatGPT & AI Automation for Non-Tech Professionals.
+
+## Second pass: Session 1 scope on generative AI, agentic AI and the working loop (2026-12-17)
+
+Method: step 2 for the revised Session 1 scope. Search summaries only; pages not opened, so wording must be confirmed on the page before it is used on a screen.
+
+Scope from the owner: what AI is and how it works; generative AI, large and small language models, tokens; the working loop; generative AI against a chatbot, predictive analytics, cognition and autonomy; what generative and agentic AI changed and why it matters. "What assistants can do" is dropped from Session 1.
+
+| Question | What the sources say | Source type and caveat |
+|---|---|---|
+| Generative AI against predictive analytics | Predictive AI forecasts outcomes from past data (demand, sales, fraud flags). Generative AI creates new content (text, images, code) from a prompt. Courses use this pair as the main contrast. | [IBM](https://www.ibm.com/think/topics/generative-ai-vs-predictive-ai-whats-the-difference), [AWS](https://aws.amazon.com/what-is/difference-between-generative-ai-and-predictive-ai/), [Microsoft AI 101](https://www.microsoft.com/en-gb/ai/ai-101/generative-ai-vs-other-types-of-ai), [edX](https://www.edx.org/resources/predictive-ai-vs-generative-ai). Vendors and a course provider. |
+| Generative AI against a chatbot | A chatbot is an interface, not a kind of AI. It can be scripted or built on generative AI. A good enterprise chatbot can use both generative and predictive parts. | Same sources; the summary of this point is mine, drawn from several pages. Confirm wording on the pages. |
+| Generative against agentic AI | Generative AI is reactive: it waits for a prompt and returns one output. Agentic AI plans and carries out several steps toward a goal with some autonomy, and can hand back to a person. An agent often uses a language model as one tool. | [IBM](https://www.ibm.com/think/topics/agentic-ai-vs-generative-ai) (vendor); [Salesforce](https://www.salesforce.com/agentforce/agentic-ai-vs-generative-ai/) (vendor with a product to sell, so promotional); [arXiv survey 2504.18875](https://arxiv.org/pdf/2504.18875) (researchers' five-level autonomy scale, not a standard; places generative AI at the lowest level of autonomy). |
+| Large against small language models | A small language model is a smaller, more specialised language model: cheaper and faster to run, weaker on general knowledge. There is no agreed size threshold; "small" is relative. | [IBM](https://www.ibm.com/topics/small-language-models), [Red Hat](https://redhat.com/en/topics/ai/llm-vs-slm), [Oracle](https://www.oracle.com/artificial-intelligence/small-language-models/), [Splunk](https://www.splunk.com/en_us/blog/learn/language-models-slm-vs-llm); [arXiv survey 2409.06857](https://arxiv.org/pdf/2409.06857) for the missing threshold. Mostly vendor blogs; not independently benchmarked. |
+| Token | The unit of text a model reads and writes: a character, part of a word, or a word. In English about three quarters of a word. The model adds one predicted token at a time. Limits and cost are counted in tokens. | [OpenAI Help Center](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them), [Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens), [Harvard Chan glossary](https://hsph.harvard.edu/advanced-learning-academy/news/token/). Vendor documentation and a university glossary. |
+| Cognition | Not searched yet. The owner's term needs a definition first (does it mean "thinking", or the cognitive tasks AI can now do?). | Open. |
+
+### How employee-level courses handle this scope
+
+- Several Udemy "AI literacy for all employees" courses name agentic AI in a plain-English module. One teaches how models work through tokens, probabilities and associations, then the move from assistants to autonomous agents. One covers context windows. One covers parameters, training, fine-tuning and hallucinations. ([example 1](https://www.udemy.com/course/ai-literacy-for-all-employees-a-complete-gen-ai-course/), [example 2](https://www.udemy.com/course/ai-for-every-employee-understanding-and-using-ai/), [example 3](https://www.udemy.com/course/ai-literacy-genai-modern-workplace)). Marketing pages; module lists must be opened before relying on them.
+- The structure the sources support is fundamentals first (what AI is, tokens, language models, hallucination), then tools, then agentic AI and oversight, then ethics. No single course combines all four.
+- IBM's business-leader course teaches AI against machine learning against generative against agentic AI as one ladder (from the earlier pass).
+- Google's first course places human oversight inside the introduction, not at the end (from the earlier pass).
+
+### What this means for Session 1
+
+| Observation | So what for the design |
+|---|---|
+| Predictive against generative is the standard contrast, and one chatbot is both | Use one chatbot as the thread: it can contain a predictive part and a generative part. That separates the interface from the method. |
+| Agentic AI appears in employee courses as the last rung, after generative AI | Place it last, as "what changes next", not before generative AI is understood. It answers "why this matters for them" without taking time from the basics. |
+| Small language models are explained by vendors as a size and cost trade-off | One short contrast is enough. The learner point is that "AI" tools differ in size, speed, data handling and breadth. |
+| Tokens are defined the same way across vendors and one university | Safe to teach as "a piece of text", with the three-quarters-of-a-word rule. It supports the next-text explanation and the idea of limits. |
+| The working loop (decide, describe, check, own) comes from the AI Fluency framework only | No other course in the benchmark teaches it. It stays a distinctive element, and its source is a vendor framework. |
+| No course in the pass shows a discovery step before the definition | Still a lead, not a finding. Syllabi were not opened. |
+
+### Gaps after this pass
+
+1. Cognition: define the term with the owner, then search.
+2. Sources are vendor-heavy. No neutral standards body source on agentic AI was found. The OECD definition (earlier pass) covers AI in general.
+3. Module-level syllabi of the Udemy and Coursera courses were not opened.
+4. The "chatbot is an interface" point rests on several pages, not one citable sentence.
