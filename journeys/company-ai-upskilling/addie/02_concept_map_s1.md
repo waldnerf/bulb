@@ -1,3 +1,20 @@
+---
+session: S1
+step: 1
+step_name: objectives-and-concept-map
+rev: v1
+status: draft
+method_done: "steps 1-2"
+inputs:
+  - kb/frameworks_and_assessment.md
+  - kb/s1_ai_in_context.md
+  - kb/s3_documents_models.md
+  - kb/course_benchmark.md
+  - addie/01_analysis.md
+  - addie/02_blueprint.xlsx
+updated: 2026-12-17
+---
+
 # Session 1 (AI in context): objectives, terms, skills and concept map
 
 Method: step 1 redone, objectives first. Step 2 done (`kb/course_benchmark.md`). Steps 3 to 7 pending. Do not draft content from this file yet.

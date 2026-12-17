@@ -53,6 +53,7 @@ Run these seven steps for each session. Stop after each step, show the result in
 5. **Draft** (`addie/02_narrative_<session>.md`) in the voice file's style, then the voice, fluff, coverage and density checks, then the simulated audience read (`learner-panel`).
 6. **Owner's opinion** in chat, one question at a time, then revise.
 7. **Visuals**, after the draft is agreed and before screens: mark each idea that is easier to see than to read, propose the visual (what it must make clear, what the learner does with it, why a visual beats text, interactive graph, never SVG), check it against the voice file, accessibility and what the app can show, list what must be built, and bring the set to the owner.
+Each step writes one file in the format set in `references/method_formats.md` (front matter, fixed sections and columns, a decisions list, sources with a page-opened flag). Snapshot before rewriting, and log owner choices in the decision log the same day. Step 8 rewrites the session's blueprint rows to match the agreed draft and gets them re-approved before develop starts.
 Every draft file starts with a status line naming the steps done, for example `Method: steps 1-3 done; 4-7 pending`. A draft without that line, or one that skips a step, is not reviewable.
 
 ## Execution Steps
