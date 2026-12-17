@@ -13,4 +13,6 @@ Built 2026-12-17 from web search excerpts. Full documents were not opened; check
 | [s5_own_work_and_confidence.md](s5_own_work_and_confidence.md) | S5 | Transfer, calibrated confidence, fear and comfort, commitments |
 | [frameworks_and_assessment.md](frameworks_and_assessment.md) | All | Frameworks to be familiar with and how to assess |
 
+Reports to download by hand (registration or paywall): [reports_to_download.md](reports_to_download.md). Save them in `kb/reports/` and ask for an ingest.
+
 Refinements drawn from this KB are recorded in `addie/02_design_options.md` under "Refinement 2".
