@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { bindPad } from "../lib/pad";
 import { useAuth } from "../lib/auth";
 import { Scratchpad } from "./Scratchpad";
+import { getLogo, useTheme } from "../lib/theme";
 import { loadDeck, type Deck } from "../lib/deck";
 import { useLive, usePresence } from "../lib/session";
 import { NodeView } from "./NodeView";
@@ -17,6 +18,7 @@ export default function Learner() {
 
 function LearnerView({ slug, deck }: { slug: string; deck: Deck }) {
   const { p, all, sessionOf, topicOf } = deck;
+  const theme = useTheme(slug);
   const { state, sessionId } = useLive(slug, all[0]?.id ?? "", "learner");
   usePresence(slug, "learner", sessionId);
   const { userId } = useAuth();
@@ -30,7 +32,7 @@ function LearnerView({ slug, deck }: { slug: string; deck: Deck }) {
   const i = all.indexOf(cur) + 1;
   return (
     <div className="learner">
-      <header className="lhead"><span>{p.title} › {sessionOf(cur.id)} › {topicOf(cur.id)}</span><span>Screen {i} of {all.length} · {cur.durationMin} min</span></header>
+      <header className="lhead"><span className="brand">{getLogo(slug, theme) && <img src={getLogo(slug, theme)} alt="" />}{theme.brand?.displayName ?? p.title} › {sessionOf(cur.id)} › {topicOf(cur.id)}</span><span>Screen {i} of {all.length} · {cur.durationMin} min</span></header>
       <main className="lbody"><NodeView key={cur.id} slug={slug} nodeId={cur.id} hasPrimitive={cur.hasPrimitive} sessionId={sessionId} tally={state.results[cur.id]} /></main>
       <footer className="lfoot"><span>Connected to the trainer</span><button type="button" onClick={() => setPad(!pad)}>{pad ? "Hide my notes" : "My notes"}</button></footer>
       {pad && <Scratchpad title={p.title} slug={slug} onClose={() => setPad(false)} />}

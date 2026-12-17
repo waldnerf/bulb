@@ -161,3 +161,41 @@ export const ManifestSchema = z.object({
 export type Graphic = z.infer<typeof GraphicSchema>;
 export type Primitive = z.infer<typeof PrimitiveSchema>;
 export type Manifest = z.infer<typeof ManifestSchema>;
+
+// ---- Per-pathway theme tokens (PRD section 10): tokens only, never behaviour or layout ----
+const Hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "use a 6-digit hex colour such as #0070f3");
+export const FONT_FAMILIES = ["geist", "system", "serif"] as const;
+
+export const ThemeSchema = z.object({
+  colors: z.object({
+    primary: Hex, accent: Hex, background: Hex, surface: Hex, text: Hex, success: Hex, warning: Hex, danger: Hex,
+  }).partial().strict().optional(),
+  font: z.enum(FONT_FAMILIES).optional(),
+  scale: z.number().min(0.875).max(1.25).optional(),       // base text size multiplier
+  radius: z.number().min(0).max(16).optional(),            // px, corner radius of controls; panels use twice this
+  brand: z.object({ displayName: z.string().max(60).optional(), logo: z.string().regex(/^[\w.-]+\.(png|jpe?g|webp)$/).optional() }).strict().optional(),
+}).strict();
+export type Theme = z.infer<typeof ThemeSchema>;
+
+export const DEFAULT_COLORS = {
+  primary: "#171717", accent: "#0070f3", background: "#ffffff", surface: "#fafafa", text: "#171717",
+  success: "#107d32", warning: "#9a6700", danger: "#d92d20",
+};
+
+const lum = (hex: string) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+export const contrast = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+
+/** Contrast problems of a theme (WCAG AA, 4.5 for text). A theme with any problem is rejected at build. */
+export function themeProblems(theme: Theme): string[] {
+  const c = { ...DEFAULT_COLORS, ...(theme.colors ?? {}) };
+  const pairs: [string, string, string, number][] = [
+    ["text", c.text, c.background, 4.5], ["text on surface", c.text, c.surface, 4.5],
+    ["primary button text (white)", "#ffffff", c.primary, 4.5], ["accent on background", c.accent, c.background, 4.5],
+    ["success on background", c.success, c.background, 4.5], ["warning on background", c.warning, c.background, 4.5],
+    ["danger on background", c.danger, c.background, 4.5],
+  ];
+  return pairs.filter(([, f, b, min]) => contrast(f, b) < min).map(([n, f, b, min]) => `${n}: contrast ${contrast(f, b).toFixed(2)} is below ${min}`);
+}

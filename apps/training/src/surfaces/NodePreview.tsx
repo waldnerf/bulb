@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { fetchTrainerHtml } from "../lib/privateStore";
+import { useTheme } from "../lib/theme";
 import { loadDeck } from "../lib/deck";
 import { NavPanel } from "./NavPanel";
 import { NodeView } from "./NodeView";
@@ -9,6 +10,7 @@ import { NodeView } from "./NodeView";
 export default function NodePreview() {
   const { slug = "", node } = useParams();
   const deck = loadDeck(slug);
+  useTheme(slug);
   const [trainer, setTrainer] = useState(false);
   const [notes, setNotes] = useState("");
   const nid = deck?.all.find((n) => n.id === node)?.id ?? deck?.all[0]?.id;

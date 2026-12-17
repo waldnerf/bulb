@@ -1,4 +1,5 @@
 import { useParams } from "react-router-dom";
+import { getLogo, useTheme } from "../lib/theme";
 import { loadDeck, type Deck } from "../lib/deck";
 import { useLive } from "../lib/session";
 import { NodeView } from "./NodeView";
@@ -13,6 +14,7 @@ export default function Display() {
 
 function DisplayView({ slug, deck }: { slug: string; deck: Deck }) {
   const { p, all } = deck;
+  const theme = useTheme(slug);
   const { state } = useLive(slug, all[0]?.id ?? "", "learner");
   const cur = all.find((n) => n.id === state.nodeId) ?? all[0];
   if (state.status !== "live") return <main className="display center"><h1>{p.title}</h1></main>;

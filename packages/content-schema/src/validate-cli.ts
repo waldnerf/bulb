@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { GraphicSchema, JourneySchema, ManifestSchema, PrimitiveSchema } from "./index.js";
+import { GraphicSchema, JourneySchema, ManifestSchema, PrimitiveSchema, ThemeSchema, themeProblems } from "./index.js";
 
 const dir = resolve(process.argv[2] ?? "../../apps/training/content/pathways");
 let failed = false;
@@ -39,6 +39,16 @@ for (const f of readdirSync(dir)) {
       for (const g of node.graphics) graphics.add(g);
       const html = readFileSync(join(p, "nodes", node.id + ".html"), "utf8");
       if (/<\s*(script|iframe|svg)\b|\son\w+\s*=/i.test(html)) { console.log(`FAIL  ${f}: unsafe markup in ${node.id}`); failed = true; }
+    }
+    const tf = join(p, "theme.json");
+    if (existsSync(tf)) {
+      const th = ThemeSchema.safeParse(read(tf));
+      if (check(`${f}/theme.json`, th) && th.success) {
+        const bad = themeProblems(th.data);
+        if (bad.length) { console.log(`FAIL  ${f}/theme.json\n  ${bad.join("\n  ")}`); failed = true; }
+        const logo = th.data.brand?.logo;
+        if (logo && !existsSync(join(p, logo))) { console.log(`FAIL  ${f}/theme.json: logo ${logo} is not in the package`); failed = true; }
+      }
     }
     let g = 0;
     for (const id of graphics) {

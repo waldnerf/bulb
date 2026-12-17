@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { getLogo, useTheme } from "../lib/theme";
 import { loadDeck, type Deck } from "../lib/deck";
 import { getPrimitive } from "../lib/pathway";
 import { fetchTrainerHtml, fetchTrainerInfo } from "../lib/privateStore";
@@ -22,6 +23,7 @@ export default function Trainer() {
 
 function TrainerView({ slug, deck }: { slug: string; deck: Deck }) {
   const { p, all } = deck;
+  const theme = useTheme(slug);
   const first = all[0]?.id ?? "";
   const { state, commit, sessionId } = useLive(slug, first, "trainer");
   const connected = usePresence(slug, "trainer", sessionId);

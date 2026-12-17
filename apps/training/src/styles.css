@@ -1,10 +1,10 @@
 /* Light theme in the Geist / Vercel style. Every colour, radius and font is a token, so a pathway's theme.json can override them. */
 :root {
-  --bg: #fff; --bg-subtle: #fafafa; --bg-muted: #f2f2f2;
-  --line: #eaeaea; --line-strong: #d4d4d4;
-  --text: #171717; --text-2: #666; --text-3: #8f8f8f;
-  --accent: #0070f3; --accent-bg: #ebf5ff;
-  --ok: #107d32; --ok-bg: #ebf9ee; --bad: #d92d20; --bad-bg: #fef1f0; --warn: #9a6700; --warn-bg: #fff7e0;
+  --bg: #fff; --bg-subtle: #fafafa; --bg-muted: color-mix(in srgb, var(--text) 5%, var(--bg));
+  --line: color-mix(in srgb, var(--text) 8%, var(--bg)); --line-strong: color-mix(in srgb, var(--text) 17%, var(--bg));
+  --text: #171717; --text-2: color-mix(in srgb, var(--text) 68%, var(--bg)); --text-3: color-mix(in srgb, var(--text) 52%, var(--bg)); --scale: 1;
+  --primary: #171717; --accent: #0070f3; --accent-bg: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  --ok: #107d32; --ok-bg: color-mix(in srgb, var(--ok) 9%, var(--bg)); --bad: #d92d20; --bad-bg: color-mix(in srgb, var(--bad) 8%, var(--bg)); --warn: #9a6700; --warn-bg: color-mix(in srgb, var(--warn) 10%, var(--bg));
   --radius: 6px; --radius-lg: 12px;
   --ring: 0 0 0 1px rgba(0,0,0,.08); --lift: 0 0 0 1px rgba(0,0,0,.08), 0 2px 2px rgba(0,0,0,.04);
   --sans: "Geist Variable", "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -12,6 +12,7 @@
   font-family: var(--sans); color-scheme: light; color: var(--text); background: var(--bg);
 }
 *, *::before, *::after { box-sizing: border-box; }
+html { font-size: calc(100% * var(--scale)); }
 body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4 { letter-spacing: -.02em; line-height: 1.25; margin: 0 0 .5rem; font-weight: 600; }
 h1 { font-size: 2rem; letter-spacing: -.04em; } h2 { font-size: 1.5rem; } h3 { font-size: 1.15rem; } h4 { font-size: 1rem; }
@@ -24,8 +25,8 @@ hr { border: 0; border-top: 1px solid var(--line); }
 button { font: inherit; font-weight: 500; line-height: 1; color: var(--text); background: var(--bg); border: 0; box-shadow: var(--ring);
   border-radius: var(--radius); padding: .55rem .85rem; cursor: pointer; transition: background .12s, box-shadow .12s; }
 button:hover:not(:disabled) { background: var(--bg-subtle); box-shadow: 0 0 0 1px var(--line-strong); }
-button.primary { background: var(--text); color: #fff; box-shadow: none; }
-button.primary:hover:not(:disabled) { background: #383838; box-shadow: none; }
+button.primary { background: var(--primary); color: #fff; box-shadow: none; }
+button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 85%, #fff); box-shadow: none; }
 button:disabled { color: var(--text-3); background: var(--bg-subtle); cursor: not-allowed; }
 button.primary:disabled { background: var(--line-strong); color: #fff; }
 button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
@@ -105,8 +106,8 @@ textarea, input { font: inherit; color: inherit; background: var(--bg); border: 
 .primitive { box-shadow: var(--lift); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-top: 1.5rem; background: var(--bg); }
 .primitive h2, .primitive h3 { font-size: 1.1rem; }
 .choices { display: flex; gap: .4rem; flex-wrap: wrap; margin: .4rem 0; }
-.choices button { padding: .4rem .8rem; } .choices button.on { background: var(--text); color: #fff; box-shadow: none; }
-.choices button:disabled.on { background: var(--text); color: #fff; opacity: .85; }
+.choices button { padding: .4rem .8rem; } .choices button.on { background: var(--primary); color: #fff; box-shadow: none; }
+.choices button:disabled.on { background: var(--primary); color: #fff; opacity: .85; }
 .item { margin: 1rem 0; }
 .fb { background: var(--bg-subtle); border-left: 3px solid var(--line-strong); padding: .55rem .8rem; border-radius: 0 var(--radius) var(--radius) 0; font-size: .95rem; margin: .4rem 0; }
 .fb.good { border-color: var(--ok); background: var(--ok-bg); } .fb.bad { border-color: var(--bad); background: var(--bad-bg); }
@@ -120,7 +121,7 @@ textarea, input { font: inherit; color: inherit; background: var(--bg); border: 
 /* Group results */
 .group { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; } .group h4 { margin-bottom: .5rem; }
 .bar2 { display: grid; grid-template-columns: 7rem 1fr 3rem; align-items: center; gap: .6rem; margin: .25rem 0; font-size: .9rem; }
-.bar2 i { display: block; height: .6rem; background: var(--text); border-radius: 999px; min-width: 2px; } .bar2 b { text-align: right; font-variant-numeric: tabular-nums; }
+.bar2 i { display: block; height: .6rem; background: var(--primary); border-radius: 999px; min-width: 2px; } .bar2 b { text-align: right; font-variant-numeric: tabular-nums; }
 .kpis .note { margin-top: .6rem; }
 
 /* Scratchpad */
@@ -137,6 +138,7 @@ textarea, input { font: inherit; color: inherit; background: var(--bg); border: 
 .gy { position: absolute; left: .4rem; top: 0; font-size: .75rem; color: var(--text-3); }
 .gbar { flex: 1; max-width: 8rem; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .25rem; background: none; box-shadow: none; padding: 0; }
 .gbar:hover:not(:disabled) { background: none; box-shadow: none; }
-.gcol { width: 100%; background: var(--text); border-radius: var(--radius) var(--radius) 0 0; opacity: .85; transition: height .2s; } .gbar.on .gcol { background: var(--accent); opacity: 1; }
+.gcol { width: 100%; background: var(--primary); border-radius: var(--radius) var(--radius) 0 0; opacity: .85; transition: height .2s; } .gbar.on .gcol { background: var(--accent); opacity: 1; }
 .gval { font-variant-numeric: tabular-nums; font-weight: 600; min-height: 1.2em; } .glab { font-size: .8rem; color: var(--text-2); position: absolute; bottom: -1.7rem; }
 .gplot { margin-bottom: 2.2rem; } .gbar { position: relative; }
+.brand{display:inline-flex;align-items:center;gap:.5rem}.brand img{height:1.4rem;width:auto}
