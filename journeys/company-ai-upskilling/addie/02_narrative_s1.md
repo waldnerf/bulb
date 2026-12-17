@@ -128,7 +128,7 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
   1. Generative AI is reactive: it responds to an input and waits for further direction [IBM]. An AI agent perceives, decides and acts toward a goal. It uses a language model as one tool [IBM]. Agentic AI is the approach, and agents are one part of it [IBM].
   2. Autonomy is a scale. One course describes three ways of engaging with AI: automation, augmentation and agency [AI Fluency course, labelled as that course's framing].
   3. Two moments, side by side. In 2022 the tool began to write. Now it begins to act: it opens a file, drafts, books and may send.
-  4. What does not change. A person decides what to hand over, and answers for the result. A dated case: a company held answerable for what its chatbot told a customer [Moffatt v Air Canada, 2024; search summary only, open the decision before use].
+  4. What does not change. A person decides what to hand over, and answers for the result. No legal case is cited: the Moffatt v. Air Canada decision could not be opened (both hosting sites block automated reads), so it stays out until a person opens it.
   5. Oversight of agents, in plain steps: what an agent was asked, what it did, what the person checks before it goes further. This takes the minutes freed by moving the common questions about the role to Session 5 [role evidence to add].
   6. Why it matters in a working day: where the learner will meet these tools and what they now decide [role evidence to add].
 - **Interaction (3 min, `compare_and_rank`): reactive or acting?** Five short cases, each placed on a three-step scale (answers, drafts and waits for approval, acts alone). The cases: an assistant answers a question; an assistant drafts a reply and waits for approval; an assistant sends emails by itself; an assistant updates a customer record after a call (customer-facing); an assistant pulls figures from three reports into a table (analyst). The key marks where the person decides in each. Insurance appears in none of the five, so the case mix stays everyday.
@@ -160,8 +160,9 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 | 2026-12-17 | "Does it think?" | Dropped by the owner. No thinking or cognition teaching in Session 1. Reasoning models stay as one recognise-only line. |
 | 2026-12-17 | Token example words | Insurance terms in the token visual, by the owner. One insurance example in this part. |
 | 2026-12-17 | Pew figure and the Workday evidence for moment two | Dropped by the owner. The late-2022 marker is sourced to OpenAI's launch post (30 November 2022). |
+| 2026-12-17 | Moffatt v. Air Canada case | Left out of the told content. The decision pages (CanLII, BC Civil Resolution Tribunal) returned a script check to automated reads, so the text was not opened. |
 | 2026-12-17 | Baseline rating name | "Literacy" (how well the person can explain what generative AI is) replaces "worry" in the starting poll, chosen by the owner. The design table row still says "worry" and is rewritten at step 8. |
 
 ## Open points for the owner
 
-1. Still unsourced: the Moffatt v. Air Canada decision (the site hosting it is not on the network allowlist) and the UBS deep-dive estimate (search summary only). Both can be dropped or sourced.
+1. Still unsourced: the UBS deep-dive estimate in part 1 (search summary only). Keep it as a trainer-only line, or drop it?
