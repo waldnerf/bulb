@@ -1,0 +1,9 @@
+{
+  "kind": "token_view",
+  "id": "token-view",
+  "alt": "A sentence from the working day is cut into chunks called tokens, using OpenAI's public tokenizer. Short common words stay whole. Longer insurance terms split into several chunks. The count of tokens is shown under the sentence, and the text can be edited to see the cut change.",
+  "tokenizer": "OpenAI o200k_base tokenizer",
+  "sample": "The underwriter reviewed the subrogation claim and the policyholder's deductible.",
+  "editable": true,
+  "caption": "Each tool cuts text in its own way. This view shows the cut made by one public OpenAI tokenizer."
+}

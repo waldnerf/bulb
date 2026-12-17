@@ -59,4 +59,10 @@ for (const f of readdirSync(dir)) {
     console.log(failed ? `FAIL  ${f}` : `ok    ${f}: ${n} nodes, ${prims} primitives, ${g} graphics`);
   }
 }
+const samples = resolve(dir, "../../../../packages/content-schema/samples");
+if (existsSync(samples)) {
+  for (const f of readdirSync(samples).filter((x) => x.endsWith(".json"))) {
+    console.log(check(`samples/${f}`, GraphicSchema.safeParse(read(join(samples, f)))) ? `ok    samples/${f}` : "");
+  }
+}
 process.exit(failed ? 1 : 0);

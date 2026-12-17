@@ -77,6 +77,27 @@ const GraphicUnion = z.discriminatedUnion("kind", [
     schematic: z.boolean(),
   }),
   z.object({
+    // Interactive token view: the app cuts the text with OpenAI's public o200k_base tokenizer in the browser.
+    kind: z.literal("token_view"),
+    id: Id,
+    alt: z.string().min(1),
+    tokenizer: z.string().min(1),
+    sample: z.string().min(1),
+    editable: z.boolean(),
+    caption: z.string().nullable(),
+  }),
+  z.object({
+    // Context window: blocks share one window. Sizes are an illustration, never measured values.
+    kind: z.literal("context_window"),
+    id: Id,
+    alt: z.string().min(1),
+    windowLabel: z.string().min(1),
+    windowSize: z.number().positive(),
+    answerReserve: z.number().nonnegative(),
+    blocks: z.array(z.object({ id: Id, label: z.string(), tokens: z.number().positive(), on: z.boolean(), optional: z.boolean() })).min(1),
+    caption: z.string().nullable(),
+  }),
+  z.object({
     kind: z.literal("figure_cards"),
     id: Id,
     alt: z.string().min(1),

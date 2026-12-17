@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Graphic } from "@bulb/content-schema";
 
 type Of<K extends Graphic["kind"]> = Extract<Graphic, { kind: K }>;
@@ -98,11 +98,78 @@ function Bars({ g }: { g: Of<"bar_chart"> }) {
   );
 }
 
+/** Token view: the text is cut with OpenAI's public o200k_base tokenizer, loaded on first use so the main bundle stays small. */
+type Cutter = { encode: (s: string) => number[]; decode: (t: number[]) => string };
+let cutterPromise: Promise<Cutter> | null = null;
+const loadCutter = () => (cutterPromise ??= Promise.all([import("js-tiktoken/lite"), import("js-tiktoken/ranks/o200k_base")]).then(([lite, ranks]) => new lite.Tiktoken(ranks.default) as Cutter));
+
+function TokenView({ g }: { g: Of<"token_view"> }) {
+  const [text, setText] = useState(g.sample);
+  const [chunks, setChunks] = useState<string[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [sel, setSel] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadCutter().then((c) => { if (live) { setChunks(c.encode(text).map((id) => c.decode([id]))); setFailed(false); } }).catch(() => live && setFailed(true));
+    return () => { live = false; };
+  }, [text]);
+  return (
+    <figure className="gtoken">
+      <figcaption>{g.tokenizer}</figcaption>
+      {g.editable && <textarea aria-label="Sentence to cut into tokens" rows={2} value={text} onChange={(e) => { setSel(null); setText(e.target.value); }} />}
+      {failed && <p className="gnote">The tokenizer could not be loaded. Reload the page to try again.</p>}
+      {!failed && !chunks && <p className="gdetail">Loading the tokenizer.</p>}
+      {chunks && (
+        <>
+          <p className="gchunks" aria-label={g.alt}>
+            {chunks.map((c, i) => <button key={i} type="button" className={`gchunk c${i % 3}${sel === i ? " on" : ""}`} aria-pressed={sel === i} onClick={() => setSel(sel === i ? null : i)}>{c.replace(/ /g, "\u00a0") || "\u00a0"}</button>)}
+          </p>
+          <p className="gdetail" aria-live="polite"><b>{chunks.length} {chunks.length === 1 ? "token" : "tokens"}</b> for {[...text].length} characters.{sel !== null && chunks[sel] !== undefined && <> Selected chunk: “{chunks[sel]}”.</>}</p>
+        </>
+      )}
+      {g.caption && <small>{g.caption}</small>}
+    </figure>
+  );
+}
+
+/** Context window: toggle the optional blocks and watch the room left for the answer. */
+function ContextWindow({ g }: { g: Of<"context_window"> }) {
+  const [on, setOn] = useState<Record<string, boolean>>(() => Object.fromEntries(g.blocks.map((b) => [b.id, b.on])));
+  const used = g.blocks.reduce((n, b) => n + (on[b.id] ? b.tokens : 0), 0);
+  const room = g.windowSize - used - g.answerReserve;
+  const over = room < 0;
+  const pct = (n: number) => Math.min(100, Math.round((n / g.windowSize) * 100));
+  return (
+    <figure className="gwindow">
+      <figcaption>{g.windowLabel}</figcaption>
+      <div className="gwbar" role="img" aria-label={`${used} of ${g.windowSize} used, ${g.answerReserve} kept for the answer`}>
+        <span className={`gwused${over ? " over" : ""}`} style={{ width: `${pct(used)}%` }} />
+        <span className="gwreserve" style={{ width: `${Math.min(pct(g.answerReserve), 100 - pct(used))}%` }} />
+      </div>
+      <ul className="gwblocks">
+        {g.blocks.map((b) => (
+          <li key={b.id}>
+            {b.optional
+              ? <label><input type="checkbox" checked={!!on[b.id]} onChange={() => setOn({ ...on, [b.id]: !on[b.id] })} /> {b.label} <em>({b.tokens})</em></label>
+              : <span>{b.label} <em>({b.tokens})</em></span>}
+          </li>
+        ))}
+      </ul>
+      <p className="gdetail" aria-live="polite">{over
+        ? `The inputs and the room kept for the answer no longer fit together. They are ${-room} over, so something has to be cut.`
+        : `Used: ${used} of ${g.windowSize}. Kept for the answer: ${g.answerReserve}. Free: ${room}.`}</p>
+      {g.caption && <small>{g.caption}</small>}
+    </figure>
+  );
+}
+
 export function GraphicView({ graphic }: { graphic: Graphic }) {
   switch (graphic.kind) {
     case "diagram": return <Diagram g={graphic} />;
     case "mock": return <Mock g={graphic} />;
     case "figure_cards": return <Cards g={graphic} />;
     case "bar_chart": return <Bars g={graphic} />;
+    case "token_view": return <TokenView g={graphic} />;
+    case "context_window": return <ContextWindow g={graphic} />;
   }
 }
