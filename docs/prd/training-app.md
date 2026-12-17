@@ -1,18 +1,20 @@
 # PRD: Training App (live delivery of learning pathways)
 
-Status: Draft v1 (from grilling session). Two inputs are still owed by the owner and are marked **[TBD-OWNER]**: the primitive list and the per-primitive KPI list.
+Status: Draft v2. Primitive and KPI lists received (sections 7 and 9). Two conflicts with earlier decisions need an owner ruling (section 13, items 1 and 2).
 
 ## 1. Purpose
 
 A web app for delivering live, trainer-led learning sessions. Learners sign in and see the pathways assigned to them; in a live session the trainer drives while attendees follow in sync on their own device. Content is produced independently by the ADDIE workflow and handed over as a content package; the app does not depend on ADDIE internals.
 
-**Non-goals (MVP):** self-paced mode, learner self-enrolment, per-person answer storage, AI-generated feedback, multi-language UI, EU-region or client-specific compliance, per-pathway custom code.
+**Non-goals (MVP):** self-paced mode, learner self-enrolment, user groups/cohorts, scheduling (sessions are started ad hoc, no calendar), per-person answer storage (but see conflict C1), multi-language UI, EU-region or client-specific compliance, per-pathway custom code.
 
 ## 2. Decisions from discovery
 
 | Topic | Decision |
 |---|---|
-| Access | Trainer/admin **assigns** pathways to users. Kept simple for MVP |
+| Access | Trainer/admin **assigns** pathways to individual users. No groups. Kept simple for MVP |
+| Scheduling | None. Sessions are started ad hoc; no strict schedule |
+| Content conversion | A dedicated skill converts ADDIE outputs to the content package and adds it to the app (section 11) |
 | Roles | Admin, trainer, learner |
 | Sign-in | Email magic link |
 | Realtime and backend | Supabase (auth, Postgres, Realtime), on the free plan if limits allow (verify current limits before committing) |
@@ -83,15 +85,28 @@ Live KPIs defined per primitive (section 9), plus connected count and overall pa
 - Accessible: keyboard operable, sufficient contrast, reduced-motion respected.
 - Free-plan awareness: keep per-session messages and connections within limits; degrade gracefully (e.g., throttle telemetry updates) rather than fail.
 
-## 7. Interactive primitives
-Every interaction is a typed JSON primitive rendered by a templated React component; authored feedback ships inside the JSON.
+## 7. Primitives
+Every beat is a typed JSON primitive rendered by a templated React component. Authored feedback ships inside the JSON unless stated otherwise (see C2). The names below are the canonical `interaction_type` values used by ADDIE (`style/interactions-primitives.md`).
 
-| Primitive | Status |
-|---|---|
-| Poll / quiz (timed multiple choice or confidence check, anonymised distribution reveal) | Confirmed for MVP |
-| Concept reveal, decision/spot-the-flaw, reflection/commitment, others | **[TBD-OWNER]**: list to be provided |
+### 7.1 Interactive primitives (9)
+| Primitive | What it does | Telemetry captured | Metrics computed |
+|---|---|---|---|
+| `diagnostic_poll` | Pre-concept pulse or expectation check before explaining | started, selected_option, submitted | Option distribution %, participation/completion rate |
+| `decision_scenario` | Workplace/story situation; learner picks a path and sees consequences | started, chosen_option, rationale_submitted, completed | Choice distribution %, completion rate, personal-feedback delivered rate |
+| `spot_the_flaw` | Learner flags hidden risks or faulty assumptions in an example or draft | started, flagged_items, reason_note, completed | Flaw-flagging participation %, avg flaws identified, feedback given count |
+| `compare_and_rank` | Learner ranks or picks best fit against a concrete constraint | started, ranking_or_pick, constraint_note, completed | Top-pick share %, completion rate, personal-feedback delivered rate |
+| `before_after_rewrite` | Learner sharpens a rough or risky draft toward a clear goal | started, rewrite_text, submitted_for_feedback, completed | Submission rate, feedback turns per learner, completion rate |
+| `tradeoff_slider_or_toggles` | Learner adjusts parameters/constraints and observes outcome shifts | started, final_settings, completed | Completion rate, final setting distribution %, personal-feedback rate |
+| `copy_prompt_sandbox` | Learner copies a bracketed prompt for their own AI tool and reports back | copied_prompt, outcome_note_submitted, completed | Copy rate, external-run report-back rate, personal-feedback rate |
+| `live_prompt_chat` | Embedded chat where the learner prompts directly and gets prompt feedback | prompt_sent_count, latest_prompt_or_outcome, feedback_received, completed | Active chatters %, avg prompts sent, learners receiving feedback % |
+| `commitment_card` | Practical pledge naming a real-work habit/check and trigger | habit_text, trigger_text, completed | Commitment completion rate, trigger+action completeness % |
 
-Each primitive definition must specify: JSON config schema, attendee view, trainer view, events emitted, tallies stored, authored feedback fields, KPIs.
+### 7.2 Deep-dive primitives (8, read-only)
+All capture `viewed`, `completed`; metrics are completion rate and participation across topic screens (`debrief_and_synthesis`: session wrap-up participation).
+`story_beat` (narrative episode grounding a concept) · `anatomy_breakdown` (step-by-step deconstruction of an artifact or workflow) · `mental_model_explainer` (visual + plain-language mechanics and boundaries) · `failure_mode_case` (post-mortem: how an approach fails, root cause, recovery) · `side_by_side_contrast` (closely confused concepts compared) · `guided_walkthrough` (judgment or workflow demonstrated with reasoning) · `faq_or_objection_drill` (answers to realistic pushbacks) · `debrief_and_synthesis` (rule of thumb, pitfalls, next step).
+
+### 7.3 Per-primitive definition (required before build)
+JSON config schema, attendee view, trainer view, emitted events, stored fields, authored feedback fields, computed KPIs. Schemas live in `packages/content-schema` and are shared with the conversion skill.
 
 ## 8. Per-pathway UI customization (theme tokens only)
 `theme.json` in each pathway folder, validated against a fixed token schema. Tokens apply to all surfaces of that pathway, never to behaviour or layout.
@@ -102,15 +117,25 @@ Each primitive definition must specify: JSON config schema, attendee view, train
 - Fallback to the default theme for any missing token.
 
 ## 9. Participation KPIs
-**[TBD-OWNER]**: KPIs are specific to each interactive module and will be supplied as a list. The platform provides, for every primitive, the plumbing: connected count, responded count (participation rate), aggregate tallies, timing of responses, and a confusion signal slot. Each KPI in the list must map to something computable from tallies and `responded` flags, since per-person answers are not stored. If a KPI needs per-person data, it requires revisiting the data decision.
+Defined per primitive in 7.1 and 7.2. Common plumbing for all: connected count, started/completed counts, response timing. Trainer telemetry window shows, for the active node, the primitive's own metrics (distribution bars, completion rate, feedback-delivered rate, etc.) plus session-level continuity (participation across topic screens, wrap-up participation).
+
+Two metric families need data beyond counts: *avg flaws identified*, *avg prompts sent*, *feedback turns per learner*, *trigger+action completeness %*, *final setting distribution %*. These can be kept as running aggregates (sum and count) without storing per-person content. Free-text fields (rationale, reason_note, rewrite_text, outcome_note, habit/trigger text, latest prompt) are what conflicts with the "no per-person answers" decision (C1).
 
 ## 10. Data model (Supabase, indicative)
-`profiles(user_id, role, display_name)` · `pathways(slug, title, content_version)` · `assignments(user_id, pathway_slug)` · `sessions(id, pathway_slug, trainer_id, status, started_at, ended_at)` · `session_state(session_id, active_node_id, timer, unlocked)` · `node_progress(session_id, user_id, node_id, responded)` · `tallies(session_id, node_id, primitive_id, key, count)` · `scratchpads(session_id, user_id, body, commitments, updated_at)`.
+`profiles(user_id, role, display_name)` · `pathways(slug, title, content_version)` · `assignments(user_id, pathway_slug)` · `sessions(id, pathway_slug, trainer_id, status, started_at, ended_at)` · `session_state(session_id, active_node_id, timer, unlocked)` · `node_progress(session_id, user_id, node_id, started, completed)` · `tallies(session_id, node_id, primitive_id, key, count, sum)` · `responses(session_id, user_id, node_id, primitive_id, payload)` *(only if C1 is ruled yes; free-text primitives only)* · `scratchpads(session_id, user_id, body, commitments, updated_at)`.
 
-## 11. Relationship to the ADDIE workflow
-- ADDIE is independent. It produces the content package and may expose other backend-facing outputs; the app only reads the package contract in section 4.
-- Today's `export_web.py` and `packages/content-schema` emit four-section screen JSON for the trainer/learner/display demo. They must be reworked to the package contract above (HTML nodes, trainer notes file, primitive JSON, theme).
-- "Other backend calls" from ADDIE (mentioned in discovery) are not yet specified; see open questions.
+## 11. ADDIE to app: the conversion skill
+ADDIE stays independent of the app. A new repo-wide skill, **`addie-publish`** (`.claude/skills/addie-publish/SKILL.md`), converts a journey's outputs into the app's content package and adds it to the web app.
+
+1. **Reads:** `journeys/<slug>/` (journey.yaml, blueprint, screen plan, screen files with their `interaction_type`), the shared primitive schemas, and the theme if present.
+2. **Maps:** each screen becomes a node. Prose in Attendee View and Displayed Elements becomes `nodes/<id>.html`; Trainer Notes and Facilitation Cue become `nodes/<id>.trainer.html`; the screen's `interaction_type` selects a primitive and Claude fills its JSON config from the screen content (options, answer keys, authored feedback).
+3. **Writes:** `content/pathways/<slug>/` (manifest, nodes, primitives, theme) into the repo. Content is deployed by rebuilding the app (files-in-repo decision).
+4. **Validates:** manifest and every primitive against the schemas; HTML sanitisation check; contrast check on the theme; every `interaction_type` must be a known primitive. Fails loudly with node and field.
+5. **Gate:** refuses to publish screens that are `draft`, `changes_needed` or `stale_upstream` unless `--include-unapproved`, and reports what was skipped. Records the published rev in the manifest and `versions.jsonl`.
+6. **Idempotent and diffable:** re-running updates only changed nodes; previous published state stays in git history.
+7. **Hand-off to `addie-implement`:** implement calls publish as its delivery step, replacing the current `export_web.py` call.
+
+The tracker UI (separate PRD) is unaffected; it reads journeys, not the published package.
 
 ## 12. Acceptance criteria (MVP)
 1. A learner signs in by magic link and sees only their assigned pathways.
@@ -123,10 +148,14 @@ Each primitive definition must specify: JSON config schema, attendee view, train
 8. A malformed content package fails validation with a clear error; scripts in HTML never execute.
 9. A 100-attendee rehearsal stays within the Supabase plan limits.
 
-## 13. Open questions
-1. Primitive list and per-primitive KPIs **[TBD-OWNER]**.
-2. What are the "other backend calls" ADDIE will make, e.g. pushing metadata, reading results back into `addie-evaluate`? If results flow back, how, given answers are aggregate-only?
-3. Does the Supabase free plan's pause-on-inactivity and connection limits suit real client sessions, or do we plan a paid plan from the first live run?
-4. Where is the app hosted (static host plus Supabase), and who owns deployment?
-5. Group/cohort assignment: needed in MVP, or user-by-user only?
-6. Should sessions be scheduled in advance (calendar) or started ad hoc?
+## 13. Conflicts needing a ruling, and open questions
+
+**C1. Per-person data.** The telemetry lists capture free text per learner (rationale, reason_note, rewrite_text, outcome_note, habit/trigger text, latest prompt). Earlier decision: answers are not stored per person. Both cannot hold. Recommended resolution: store per-person payloads **only for free-text primitives** in `responses` (needed anyway for scratchpad and commitments), keep choice-type primitives as aggregates, and delete responses a fixed time after the session.
+
+**C2. Feedback source.** "Feedback authored in the content" cannot cover `live_prompt_chat` ("gets prompt feedback") or `before_after_rewrite` (feedback turns per learner), which respond to arbitrary learner text. Options: Claude-generated via a server-side function (needs API key, budget and data-handling rules), trainer-provided, or authored model answer plus checklist the learner self-assesses against.
+
+Other open questions:
+1. What are the "other backend calls" from ADDIE? Does anything flow back to `addie-evaluate`, and how?
+2. Supabase free plan fit for real client sessions (pause on inactivity, connection caps): plan a paid tier from first live run?
+3. Hosting and deployment owner (static host plus Supabase)?
+4. `copy_prompt_sandbox` and `live_prompt_chat` involve the learner's own AI tools or ours: any restrictions on what may be pasted?

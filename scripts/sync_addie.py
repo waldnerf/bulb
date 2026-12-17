@@ -27,14 +27,18 @@ except ImportError:
 INTERACTIVE_TYPES = {
     "poll", "quiz", "scenario", "decision_scenario", "sandbox",
     "llm_sandbox", "exercise", "lab", "activity", "roleplay",
-    "interactive", "commitment", "reflection", "diagnostic_poll"
+    "interactive", "commitment", "reflection", "diagnostic_poll",
+    "spot_the_flaw", "compare_and_rank", "before_after_rewrite",
+    "tradeoff_slider_or_toggles", "copy_prompt_sandbox", "live_prompt_chat",
+    "commitment_card",
 }
 
 
 # Suggested hands-on types for Tier 2 (blueprint). Informational: unknown values only warn.
 HANDS_ON_TYPES = {
     "live_prompt_chat", "copy_prompt_sandbox", "decision_scenario", "spot_the_flaw",
-    "before_after_rewrite", "compare_and_rank", "tradeoff_slider_or_toggles", "none",
+    "before_after_rewrite", "compare_and_rank", "tradeoff_slider_or_toggles",
+    "diagnostic_poll", "commitment_card", "none",
 }
 
 
