@@ -74,7 +74,7 @@ Objective numbers show which objective each idea serves. "Found in" is a pointer
 
 ## What the map shows
 
-- **Objective 2 carries 21 of the 36 ideas.** It is the heart of the session and the part most at risk of overload. Step 4 must decide how it is split and paced.
+- **Objective 2 carries 20 of the 36 ideas.** It is the heart of the session and the part most at risk of overload. Step 4 must decide how it is split and paced.
 - **Four ideas have no source yet:** system prompt, provider and model family, what generative AI changed, what agentic AI adds. The first two need research. The last two are the owner's framing, to be sourced or labelled as the course's own reading.
 - **The arc reads in order:** place it (objective 1), see how it works and what it sees (objective 2), see what changes next (objective 3). The "why it matters" idea closes the session.
 - **Session 3 overlap:** tokens and the context window appear in both Session 1 and the Session 3 note. Session 1 gives the idea. Session 3 keeps the long-document habits.
