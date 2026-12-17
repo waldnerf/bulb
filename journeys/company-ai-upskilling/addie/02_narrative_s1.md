@@ -31,14 +31,14 @@ Angle A, enriched: two moments. Order C, with part 2 split. Wording follows the 
 | 3 | `diagnostic_poll` (predict, reveal after) | 2 | Whether several continuations look plausible before the reveal | Turns "picks a likely next piece" from a claim into something seen |
 | 4 | `spot_the_flaw` | 6 | Whether "reads well" is separated from "is supported" | The one skill the part exists to build; needs time to hunt |
 | 5 | `compare_and_rank` | 3 | Whether "acts" is read as a change in who decides | Five cases placed on the scale; the decision point is the output |
-| 6 | `diagnostic_poll` (three ratings) | 1 | Change in confidence, comfort and familiarity | The only measure of movement in Session 1 |
+| 6 | `diagnostic_poll` (three ratings) | 1 | Change in confidence, comfort and literacy | The only measure of movement in Session 1 |
 
 Considered and left out: a retrieval quiz at the end (re-asking the five statements would spoil the baseline, so they are answered in the reveal instead); an interaction in part 1 (the discussion question is enough and a primitive would slow the hook); a commitment card (the habit to commit to starts in Session 2).
 
 ## Part 0. Starting point (6 min, objective: baseline)
 
 - **Ideas:** none taught. Baseline only.
-- **How it is told:** a short poll. Three ratings (confidence, comfort, familiarity), then five statements to judge true or false. Answers are not given here. Each is answered in a later part, and the list is shown again in the handoff.
+- **How it is told:** a short poll. Three ratings on a 1 to 5 scale (confidence using an assistant at work; comfort using it; literacy, as in how well the person can explain what generative AI is), then five statements to judge true or false. Answers are not given here. Each is answered in a later part, and the list is shown again in the handoff.
 - **What it senses:** where the group starts, and which statements split the room.
 - **Statements:**
   1. An AI assistant looks facts up when it answers.
@@ -143,7 +143,7 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 
 - **Ideas:** the suggestion the person accepts; recap.
 - **How it is told:** back to the suggestion bar. A person has always accepted or rejected each suggestion. An agent's suggestion is a whole step. The five poll statements return with their answers (read aloud with the part that answered each; no new vote). Session 2 gives a repeatable way to make the accept call.
-- **Interaction (1 min, `diagnostic_poll`, three ratings):** the same confidence, comfort and familiarity ratings as the start, shown next to the starting spread.
+- **Interaction (1 min, `diagnostic_poll`, three ratings):** the same confidence, comfort and literacy ratings as the start, shown next to the starting spread.
 - **What it senses:** the change in the three ratings.
 - **Wording (key lines):**
   - "Every suggestion, from a phone keyboard to an agent's step, is accepted or rejected by a person."
@@ -159,9 +159,8 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 | 2026-12-17 | Plain wording for "token" | "A small chunk of text, often a word or part of a word." No three-quarters figure on screen. Shown through an interactive token view (step 7). |
 | 2026-12-17 | "Does it think?" | Dropped by the owner. No thinking or cognition teaching in Session 1. Reasoning models stay as one recognise-only line. |
 | 2026-12-17 | Token example words | Insurance terms in the token visual, by the owner. One insurance example in this part. |
-| 2026-12-17 | Baseline rating name | "Familiarity" replaces "worry" in the starting poll, per the positive-framing rule. |
+| 2026-12-17 | Baseline rating name | "Literacy" (how well the person can explain what generative AI is) replaces "worry" in the starting poll, chosen by the owner. The design table row still says "worry" and is rewritten at step 8. |
 
 ## Open points for the owner
 
 1. Dates and figures marked "to source" need a page read: the late-2022 marker, the Pew figure, the Moffatt decision, and the evidence for moment two.
-2. The baseline rating "familiarity" is new. Check that it matches how the design table measures the starting point.
