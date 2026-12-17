@@ -9,6 +9,13 @@ Use this skill to turn approved/designed topics (`addie/02_blueprint.xlsx`) into
 - **Tier 3 (`addie/03_screen_plan.xlsx`):** Screen list & interaction skeleton linked to `topic_id` + `screen_duration_min`.
 - **Tier 4 (`modules/<session_id>/screens/<screen_id>.md`):** Exact screen content — the most granular level.
 
+## Working Style (Hypothesis-Led, One Decision at a Time)
+- **Lead with a recommendation:** Read the existing artifacts first, then bring a concrete hypothesis for the user to react to — never a blank-page questionnaire.
+- **One focused choice per turn:** Ask for confirmation or a tweak on a single decision, then move on. Never dump multi-part question lists or full multi-tier drafts at once.
+- **Structure stays on the backend:** Tier boundaries, `v1`/`v2` snapshots, `stale_upstream`/`rework_late` cascades, and `versions.jsonl` run quietly through the scripts; do not make the user track state in chat.
+- **Log feedback in the flow:** When the user pushes back, tweaks a number, or raises late feedback, immediately append it to `reviews/comments.jsonl` (`--add-comment` with the right `--level`, `--target-id`, `--target-rev`, `--format`, and `--late` when revising reviewed/approved work).
+- **No pacing cages:** Breaks and active ratio are optional/informational hints only.
+
 ## Core Rules
 - **Hierarchy & Granularity:**
   - Every screen in `03_screen_plan.xlsx` and `modules/<S>/screens/<ID>.md` must reference a valid `session_id` and `topic_id` from `02_blueprint.xlsx`.

@@ -31,6 +31,13 @@ INTERACTIVE_TYPES = {
 }
 
 
+# Suggested hands-on types for Tier 2 (blueprint). Informational: unknown values only warn.
+HANDS_ON_TYPES = {
+    "live_prompt_chat", "copy_prompt_sandbox", "decision_scenario", "spot_the_flaw",
+    "before_after_rewrite", "compare_and_rank", "tradeoff_slider_or_toggles", "none",
+}
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -106,7 +113,7 @@ def ensure_workbooks(journey_dir: Path) -> None:
     bp_headers = [
         "session_id", "session_title", "session_budget_min", "suggested_break_min",
         "session_rev", "new_skills", "learning_outcomes", "topic_id", "topic_name",
-        "core_content", "topic_duration_min", "topic_rev", "status", "reviewer_notes"
+        "core_content", "hands_on_type", "topic_duration_min", "topic_rev", "status", "reviewer_notes"
     ]
     sp_headers = [
         "screen_id", "session_id", "topic_id", "screen_title", "interaction_type",
@@ -116,6 +123,12 @@ def ensure_workbooks(journey_dir: Path) -> None:
 
     bp_xlsx = addie_dir / "02_blueprint.xlsx"
     sp_xlsx = addie_dir / "03_screen_plan.xlsx"
+
+    # Migrate older blueprints that predate new columns (e.g. hands_on_type).
+    old_h, old_rows = load_rows_from_sheet(bp_xlsx, addie_dir / "02_blueprint.csv", "Blueprint")
+    if old_h and any(h not in old_h for h in bp_headers):
+        merged = bp_headers + [h for h in old_h if h not in bp_headers]
+        save_rows_to_sheet(bp_xlsx, addie_dir / "02_blueprint.csv", "Blueprint", merged, old_rows)
 
     if HAS_OPENPYXL:
         if not bp_xlsx.exists():

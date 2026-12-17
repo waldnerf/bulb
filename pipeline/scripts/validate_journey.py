@@ -10,7 +10,7 @@ import argparse
 import json
 import re
 from pathlib import Path
-from sync_addie import load_rows_from_sheet, read_jsonl, INTERACTIVE_TYPES
+from sync_addie import load_rows_from_sheet, read_jsonl, INTERACTIVE_TYPES, HANDS_ON_TYPES
 
 
 def validate(journey_dir: Path, max_tier: int = 4) -> dict:
@@ -29,6 +29,13 @@ def validate(journey_dir: Path, max_tier: int = 4) -> dict:
 
     if max_tier >= 2 and not bp_rows:
         warnings.append("Tier 2 blueprint has no topic rows yet.")
+    if max_tier >= 2:
+        for r in bp_rows:
+            h = str(r.get("hands_on_type", "")).strip()
+            if str(r.get("topic_id", "")).strip() and not h:
+                warnings.append(f"Topic {r.get('topic_id')} has no hands_on_type (use 'none' if intentional).")
+            elif h and h not in HANDS_ON_TYPES:
+                warnings.append(f"Topic {r.get('topic_id')} uses non-standard hands_on_type '{h}'.")
 
     _, sp_rows = load_rows_from_sheet(
         journey_dir / "addie" / "03_screen_plan.xlsx",

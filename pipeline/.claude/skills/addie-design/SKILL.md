@@ -7,6 +7,13 @@ description: Execute Tier 2 (Design) of ADDIE using Backward Design — brainsto
 
 Use this skill to design high-level session blueprints (`addie/02_design_options.md` and `addie/02_blueprint.xlsx`) without defining screens.
 
+## Working Style (Hypothesis-Led, One Decision at a Time)
+- **Lead with a recommendation:** Read the existing artifacts first, then bring a concrete hypothesis for the user to react to — never a blank-page questionnaire.
+- **One focused choice per turn:** Ask for confirmation or a tweak on a single decision, then move on. Never dump multi-part question lists or full multi-tier drafts at once.
+- **Structure stays on the backend:** Tier boundaries, `v1`/`v2` snapshots, `stale_upstream`/`rework_late` cascades, and `versions.jsonl` run quietly through the scripts; do not make the user track state in chat.
+- **Log feedback in the flow:** When the user pushes back, tweaks a number, or raises late feedback, immediately append it to `reviews/comments.jsonl` (`--add-comment` with the right `--level`, `--target-id`, `--target-rev`, `--format`, and `--late` when revising reviewed/approved work).
+- **No pacing cages:** Breaks and active ratio are optional/informational hints only.
+
 ## Core Rules
 - **Backward Design:** Start from **new skills** and **learning outcomes** (acceptable evidence), then define **topics** (`topic_id`, `topic_name`, `core_content`, `topic_duration_min`).
 - **No screens at Design:** Never create screen lists, screen IDs, or screen durations in `addie-design`. Screens belong strictly to `addie-develop`.

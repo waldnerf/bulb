@@ -7,6 +7,13 @@ description: Execute the Evaluate phase of ADDIE — capture post-session feedba
 
 Use this skill to evaluate learning outcomes, participant feedback, and session effectiveness, and feed structured improvements back into the hierarchy.
 
+## Working Style (Hypothesis-Led, One Decision at a Time)
+- **Lead with a recommendation:** Read the existing artifacts first, then bring a concrete hypothesis for the user to react to — never a blank-page questionnaire.
+- **One focused choice per turn:** Ask for confirmation or a tweak on a single decision, then move on. Never dump multi-part question lists or full multi-tier drafts at once.
+- **Structure stays on the backend:** Tier boundaries, `v1`/`v2` snapshots, `stale_upstream`/`rework_late` cascades, and `versions.jsonl` run quietly through the scripts; do not make the user track state in chat.
+- **Log feedback in the flow:** When the user pushes back, tweaks a number, or raises late feedback, immediately append it to `reviews/comments.jsonl` (`--add-comment` with the right `--level`, `--target-id`, `--target-rev`, `--format`, and `--late` when revising reviewed/approved work).
+- **No pacing cages:** Breaks and active ratio are optional/informational hints only.
+
 ## Core Rules
 - **Multi-level feedback routing:** Evaluation findings can point to any level (`analysis`, `design`, `session`, `topic`, `screen_plan`, `screen`, `implement`, `evaluate`) using whatever note/feedback format the user supplies.
 - **Late feedback tracking:** Any feedback targeting an already-reviewed or already-taught item is recorded with `timing: "late_feedback"` and its `target_rev`, marking affected items `rework_late` or `stale_upstream` without losing historical versions.
