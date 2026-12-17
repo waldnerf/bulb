@@ -162,6 +162,47 @@ def build_graphic(g: dict, screen: str) -> tuple:
 
 
 # ---------- one screen ----------
+CONTROL_PREFIXES = ("button:", "after submitting", "after comparing", "after checking", "after the reveal",
+                    "after reveal", "each statement has", "each item has", "items: (1)", "checks:",
+                    "write the rewrite in the box")
+STRIPPED: list[tuple[str, str]] = []
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[\s.;:,]+$", "", re.sub(r"\s+", " ", s.strip().lower()))
+
+
+def _texts(node, pool: set) -> None:
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == "text" and isinstance(v, str):
+                pool.add(_norm(v))
+            else:
+                _texts(v, pool)
+    elif isinstance(node, list):
+        for v in node:
+            _texts(v, pool)
+
+
+def strip_controls(sid: str, av: str, prim: dict) -> str:
+    """Interactive screens: the widget supplies the statements, options and buttons, so drop prose that repeats them."""
+    pool: set = set()
+    _texts(prim, pool)
+    keep = []
+    for line in av.split("\n"):
+        raw = line.strip()
+        low = raw.lower()
+        raw = re.sub(r"\s*Button:\s*\*\*[^*]+\*\*\.?", "", raw) if not low.startswith("button:") else raw
+        low = raw.lower()
+        body = re.sub(r"^(\d+[.)]|\(\d+\)|[-*])\s+", "", raw)
+        if raw and low.startswith(CONTROL_PREFIXES):
+            STRIPPED.append((sid, raw)); continue
+        if raw and body != raw and _norm(body) in pool:
+            STRIPPED.append((sid, raw)); continue
+        keep.append(raw if raw != line.strip() else line)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip()
+
+
 def publish_screen(sc: dict, out: Path) -> dict:
     meta, sec, f = sc["meta"], sc["sec"], sc["file"]
     sid = str(meta["screen_id"])
@@ -185,11 +226,6 @@ def publish_screen(sc: dict, out: Path) -> dict:
     for g in inline:
         if g not in refs:
             raise PublishError(f"{sid}: graphic '{g}' is never referenced in the Attendee View")
-    html = md(re.sub(r"\{\{fig:([\w-]+)\}\}", lambda m: f"\n\nFIGMARK{m.group(1)}\n\n", av))
-    for gid, frag in inline.items():
-        html = re.sub(rf"<p>FIGMARK{re.escape(gid)}</p>", lambda _: frag, html)
-    if "FIGMARK" in html:
-        raise PublishError(f"{sid}: figure marker not resolved")
     # interaction
     inter = de.get("Interaction", "")
     prim = None
@@ -202,6 +238,13 @@ def publish_screen(sc: dict, out: Path) -> dict:
             raise PublishError(f"{sid}: interaction type '{prim.get('type')}' != interaction_type '{ity}'")
     elif blk:
         raise PublishError(f"{sid}: hands-off screen carries an interaction block")
+    if prim is not None:
+        av = strip_controls(sid, av, prim)
+    html = md(re.sub(r"\{\{fig:([\w-]+)\}\}", lambda m: f"\n\nFIGMARK{m.group(1)}\n\n", av))
+    for gid, frag in inline.items():
+        html = re.sub(rf"<p>FIGMARK{re.escape(gid)}</p>", lambda _: frag, html)
+    if "FIGMARK" in html:
+        raise PublishError(f"{sid}: figure marker not resolved")
     trainer = md("## Trainer notes\n\n" + re.sub(r"^### ", "### ", sec["Trainer Notes"].strip(), flags=re.M)
                  + "\n\n## Facilitation cue\n\n" + sec["Facilitation Cue"].strip())
     for label, h in (("attendee html", html), ("trainer html", trainer)):
@@ -287,6 +330,10 @@ def main():
           f"{len(list((out/'graphics').glob('*.json'))) if (out/'graphics').exists() else 0} graphics; skipped {len(skipped)}")
     for sid, st in skipped[:5]:
         print(f"  skipped {sid} ({st})")
+    if STRIPPED:
+        print(f"  dropped {len(STRIPPED)} control lines the widget replaces (widget shows them):")
+        for sid, ln in STRIPPED:
+            print(f"    {sid}: {ln[:90]}")
 
 
 if __name__ == "__main__":

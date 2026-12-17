@@ -1,6 +1,6 @@
 # PRD: Training App (live delivery of learning pathways)
 
-Status: Draft v4. Revised after the content package v2, the publisher and the first interactive preview were built. Rulings C1 and C2 stand (section 14). New open decisions are in section 15.
+Status: Draft v4. Revised after the content package v2, the publisher and the first interactive preview were built. Rulings C1 and C2 stand (section 14). Decisions D1 to D4 are settled (section 15).
 
 ## 1. Purpose
 
@@ -156,7 +156,7 @@ Authored feedback ships with each primitive. `feedback.mode` is `authored` now a
 Eight types: `story_beat`, `anatomy_breakdown`, `mental_model_explainer`, `failure_mode_case`, `side_by_side_contrast`, `guided_walkthrough`, `faq_or_objection_drill`, `debrief_and_synthesis`. They have no JSON file. The type is a tag in the manifest and a template hint. Telemetry: `viewed`, and time on screen.
 
 ### 8.3 Interaction widgets replace control descriptions
-The Attendee View of an interactive screen currently also describes the controls ("Button: Submit", the statements as a list). The renderer must show the widget once. **Open decision D1 (section 15).**
+The Attendee View of an interactive screen currently also describes the controls ("Button: Submit", the statements as a list). The publisher drops those lines so the widget shows once (D1, done).
 
 ## 9. Engagement KPIs
 Each screen file has an Engagement KPIs block in Trainer Notes: what to watch, with a trigger and an action (for example "under 60% submitted at 2:30, say 'one more minute'").
@@ -176,7 +176,7 @@ Common to all screens: connected count, started and completed counts, response t
 Handled by `addie-publish` and `scripts/publish_journey.py` (built). It reads approved screens, writes the package in 5.1, fails loudly on unknown interaction types, unused graphics, unsafe markup and minute mismatches, and skips draft screens unless `--include-unapproved`. Changes needed by this PRD:
 1. Split primitives into public and private parts (5.3).
 2. Emit the private bundle for upload to `content_private`.
-3. Resolve D1.
+3. ~~Resolve D1~~ (done).
 4. Add the chart component for Sessions 3 and 4.
 
 Published today: Session 1 only (30 screens, 5 primitives, 9 graphics). Session 2 is held back by the owner.
@@ -194,13 +194,13 @@ Published today: Session 1 only (30 screens, 5 primitives, 9 graphics). Session 
 **C2: LLM feedback via a server-side connection, not in MVP.** When built: server function only, rubric from the content, per-learner usage cap, a rule on what may be pasted.
 Also ruled: Vercel plus Supabase; Supabase free plan for now.
 
-## 15. Open decisions
-| # | Decision | Recommendation |
+## 15. Decisions taken after v4
+| # | Decision | Ruling |
 |---|---|---|
-| D1 | Attendee View of interactive screens repeats the widget as prose | Publisher drops the control-description lines (statement lists, "Button: ...", "After submitting: ...") and keeps headline and framing text; the widget supplies the rest |
-| D2 | Where private content lives | Supabase table with row-level security (5.3), not static files |
-| D3 | Structured KPI triggers | After MVP; text only for now |
-| D4 | Realtime sync before Supabase | Build the three surfaces first against a local broadcast channel in one browser, then swap in Supabase Realtime |
+| D1 | Attendee View of interactive screens repeated the widget as prose | **Done.** The publisher drops the control lines the widget replaces (statement lists, `Button:` lines, "After submitting" lines) and keeps the headline and framing text. It prints what it dropped on every run |
+| D2 | Where private content lives | Supabase table with row-level security (5.3), not static files. Built in phase 3 |
+| D3 | Structured KPI triggers | After MVP; triggers stay as text |
+| D4 | Realtime sync order | Surfaces first against a local broadcast channel in one browser, then Supabase Realtime (phase 2) |
 
 ## 16. Build plan (rough, working days for one developer with Claude)
 | Phase | Scope | Days |
