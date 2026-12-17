@@ -19,6 +19,13 @@ Use this skill to build or update `addie/01_analysis.md` for a journey.
    - If the update was triggered by feedback after initial drafting/approval, tag relevant comments with `timing: "late_feedback"` (if not already set) and record a concise resolution note.
 3. Write/update `addie/01_analysis.md` in clean, human-readable Markdown covering:
    - **Target Audience & Context** (roles, starting comfort, practical realities)
+   - **Target Learner Persona (Review Lens):** Include a short, practical learner persona block (role/context, daily stakes, likely friction points) so later review passes have a concrete learner lens without heavy persona dossiers. Use this format (or link to an optional `journeys/<slug>/persona.md` if a separate file is preferred):
+     ```
+     ## Target Learner Persona (Review Lens)
+     - **Who they are:** Role, day-to-day context, and baseline comfort with the subject.
+     - **What matters most to them:** Time pressures, real workplace stakes, and what makes a task feel worth doing.
+     - **Likely friction & blind spots:** Jargon traps, false assumptions, or moments where they hesitate or tune out.
+     ```
    - **Core Problem & Desired Shifts** (skills/habits to build, what to avoid over-complicating)
    - **Ideas & Evidence Mix** (insights drawn from `kb/` plus fresh ideas/scenarios from domain reasoning)
    - **Proposed Session Budgets** (each session's `session_budget_min` and optional `suggested_break_min` recommendation)

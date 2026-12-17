@@ -13,6 +13,11 @@ Use this skill to turn approved/designed topics (`addie/02_blueprint.xlsx`) into
 - **Hierarchy & Granularity:**
   - Every screen in `03_screen_plan.xlsx` and `modules/<S>/screens/<ID>.md` must reference a valid `session_id` and `topic_id` from `02_blueprint.xlsx`.
   - Tier 4 is the most granular artifact: write the exact copy, choices/prompts/interactions, displayed UI elements, trainer notes, and facilitation cue.
+- **Lightweight Persona Sanity Check (During Review):** When reviewing built screens (`03_screen_plan.xlsx` and `modules/**/screens/*.md`) against the persona in `01_analysis.md`, check three questions:
+  1. *Credibility:* Does the situation/story arc feel realistic for this person's actual work?
+  2. *Clarity & load:* Is the prompt/screen clear on a first read without unexplained jargon or clutter?
+  3. *Action & feedback:* Is the required step obvious, and does feedback help them succeed?
+  Log any issues as open comments in `reviews/comments.jsonl` with `format: "persona_check"` (and `timing: "late_feedback"` + `target_rev` if revising already-approved work).
 - **Per-session budget & optional break:** Compare sum of `screen_duration_min` against the session's `session_budget_min`. Treat `suggested_break_min` as a helpful suggestion, not a rigid rule.
 - **Active ratio is reported only:** Compute and display the interactive vs. presentation/read share as an informational metric—never block or fail a session based on a fixed active ratio threshold.
 - **KB is optional support:** Pull helpful facts/examples from `kb/` or craft original realistic scenarios freely.
@@ -31,5 +36,6 @@ Use this skill to turn approved/designed topics (`addie/02_blueprint.xlsx`) into
      - `## Displayed Elements`
      - `## Trainer Notes`
      - `## Facilitation Cue`
-4. Run `python3 scripts/sync_addie.py --journey ./journeys/<slug> --sync` and `python3 scripts/validate_journey.py --journey ./journeys/<slug>`.
-5. Report per-session screen minutes vs. `session_budget_min`, reported active ratio, version bumps, and items ready for review.
+4. Run the Lightweight Persona Sanity Check on new or changed screens against the persona in `01_analysis.md`; log issues as `persona_check` comments (use `--add-comment --format persona_check`).
+5. Run `python3 scripts/sync_addie.py --journey ./journeys/<slug> --sync` and `python3 scripts/validate_journey.py --journey ./journeys/<slug>`.
+6. Report per-session screen minutes vs. `session_budget_min`, reported active ratio, version bumps, and items ready for review.

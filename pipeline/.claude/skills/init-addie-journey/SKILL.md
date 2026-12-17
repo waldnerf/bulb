@@ -22,7 +22,7 @@ Use this skill to initialize a new learning journey workspace on disk (`./journe
    - **Tier 4 (`modules/<session_id>/screens/<screen_id>.md`):** Exact screen content (`Attendee View`, `Displayed Elements`, `Trainer Notes`, `Facilitation Cue`) — the most granular level.
 2. **Knowledge Base (`kb/`):** Optional supporting source of ideas and facts — never a strict restriction or blocker.
 3. **Active Ratio:** Informational metric reported per session/plan — never enforced as a hard constraint.
-4. **Universal Multi-Format Comments (`reviews/comments.jsonl`):** Attachable to any level (`journey`, `analysis`, `design_option`, `session`, `topic`, `screen_plan`, `screen`, `implement`, `evaluate`) in any format (`quick_note`, `excel_cell`, `transcript_paste`, `eval_flag`, `freeform`).
+4. **Universal Multi-Format Comments (`reviews/comments.jsonl`):** Attachable to any level (`journey`, `analysis`, `design_option`, `session`, `topic`, `screen_plan`, `screen`, `implement`, `evaluate`) in any format (`quick_note`, `excel_cell`, `transcript_paste`, `eval_flag`, `persona_check`, `freeform`).
 5. **Versioning & Late Feedback (`history/` + `versions.jsonl`):** Every revision snapshots prior state with `rev` (`v1`, `v2`...) and `sha256` hash. Late feedback on already-approved or later-phase items is stamped `timing: "late_feedback"` and `target_rev`, marking affected items `rework_late` or `stale_upstream` without silently erasing history.
 
 ## Execution Steps
@@ -37,6 +37,6 @@ Use this skill to initialize a new learning journey workspace on disk (`./journe
    - `dist/`
 3. Write `journey.yaml` with `slug`, `title`, `audience`, `industry_overlay`, `kb_optional: true`, `active_ratio_constraint: false`, and `sessions` (each having `session_id`, `title`, `session_budget_min`, `suggested_break_min`, `rev: "v1"`).
 4. Confirm the shared `./style/learning_principles.md` exists in the workspace (do not copy it per journey; every ADDIE skill reads it from there). Then write the journey's `style/voice_and_style.md` with clear, non-restrictive guidance on tone, clarity, and optional banned terms.
-5. Write `addie/01_analysis.md` (starter template), `addie/02_design_options.md` (starter template), and initialize `reviews/comments.jsonl` and `versions.jsonl` (empty JSONL files).
+5. Write `addie/01_analysis.md` (starter template, including an empty `## Target Learner Persona (Review Lens)` section with the bullets Who they are / What matters most to them / Likely friction & blind spots), `addie/02_design_options.md` (starter template), and initialize `reviews/comments.jsonl` and `versions.jsonl` (empty JSONL files).
 6. Run `python3 scripts/sync_addie.py --journey ./journeys/<journey_slug> --init-sheets` if the script is available so `02_blueprint.xlsx` and `03_screen_plan.xlsx` exist cleanly.
 7. Summarize what was created and prompt the user to run `addie-analyze`.
