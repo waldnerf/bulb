@@ -18,3 +18,4 @@ Built 2026-12-17 from web search excerpts. Full documents were not opened; check
 Reports to download by hand (registration or paywall): [reports_to_download.md](reports_to_download.md). Save them in `kb/reports/` and ask for an ingest.
 
 Refinements drawn from this KB are recorded in `addie/02_design_options.md` under "Refinement 2" and "Refinement 3" (course benchmark).
+- `s1_concepts_evidence.md`: Session 1 concept-level benchmark and evidence (steps 2 and 3 of the content method).
