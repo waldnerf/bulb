@@ -1,17 +1,32 @@
 slug: company-ai-upskilling
-title: Company AI Upskilling
-audience: "TBD in addie-analyze (working assumption: employees across functions who use AI tools occasionally or not yet; non-goal: building or fine-tuning models)"
-industry_overlay: general
+title: My AI journey
+audience: 'General employees (non-technical); non-goal: building or fine-tuning models'
+industry_overlay: insurance
 kb_optional: true
 active_ratio_constraint: false
 sessions:
-  - session_id: S1
-    title: Session 1 (working title)
-    session_budget_min: 120
-    suggested_break_min: 10
-    rev: "v1"
-  - session_id: S2
-    title: Session 2 (working title)
-    session_budget_min: 120
-    suggested_break_min: 10
-    rev: "v1"
+- session_id: S1
+  title: Session 1 (working title)
+  session_budget_min: 90
+  suggested_break_min: 10
+  rev: v2
+- session_id: S2
+  title: Session 2 (working title)
+  session_budget_min: 90
+  suggested_break_min: 10
+  rev: v2
+- session_id: S3
+  title: Session 3 (working title)
+  session_budget_min: 90
+  suggested_break_min: 10
+  rev: v1
+- session_id: S4
+  title: Session 4 (working title)
+  session_budget_min: 90
+  suggested_break_min: 10
+  rev: v1
+- session_id: S5
+  title: Session 5 (working title)
+  session_budget_min: 90
+  suggested_break_min: 10
+  rev: v1
