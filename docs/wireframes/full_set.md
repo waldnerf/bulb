@@ -90,7 +90,7 @@ The session-ended page keeps "My notes" and "Download my notes" and says how lon
 │                                                                │
 │ Before starting                                                │
 │  ✓ Stage display is open      ○ Display shared to the room     │
-│  ○ Handout for part 4 shared  ✓ Backup: pages work offline? no │
+│  ○ Handout for part 4 shared                                   │
 │                                                                │
 │ 90 min · 7 parts · 7 interactions · 9 deep dives available     │
 │                                       [ Start session ▶ ]      │
@@ -246,6 +246,18 @@ A trainer with one screen uses T1. A trainer with a laptop and a tablet puts the
 | T2 suggestions | A "skippable" flag on pages (new) |
 | T5 deep dive | Deep dive text, trigger question, minutes added, sources (the trigger question and minutes are new fields) |
 | T0 checklist | A short list per session, such as handouts to share (new) |
+
+## Data the app does not record yet
+
+Checked against `apps/training/src/lib/responses.ts` and `session.ts`. The app stores each answer with a timestamp and a tally per page. It does not yet store the following.
+
+| Needed for | Missing data |
+|---|---|
+| T3 and T4: median time to answer | The time each page was opened. Answers carry a time, pages do not. |
+| T4: connected over time | A history of the connected count. Only the live count exists. |
+| T2: used time per page and part | Exists (`spent` per page). Per-part totals are a sum. |
+| T4: ratings, start to end | Stored as answers. Needs a rule that matches the starting and closing poll. |
+| T3: the "not sure" option | Content, not data. Add it to the poll items. |
 
 ## Open points
 
