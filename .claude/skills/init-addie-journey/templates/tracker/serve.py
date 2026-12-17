@@ -7,6 +7,7 @@ Usage: python3 journeys/<slug>/tracker/serve.py [--journey <dir>] [--port 8765]
 import argparse, json, re, sys, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 
@@ -85,7 +86,29 @@ def build_state(j: Path) -> dict:
     return {"title": meta.get("title", j.name), "slug": meta.get("slug", j.name), "owner": meta.get("owner", ""),
             "has_analysis": (addie / "01_analysis.md").exists(), "sessions": sessions, "stale": stale,
             "stats": S.compute_stats(j), "comments": S.read_jsonl(j / "reviews" / "comments.jsonl"),
-            "versions": len(S.read_jsonl(j / "versions.jsonl"))}
+            "versions": len(S.read_jsonl(j / "versions.jsonl")), "kb": build_kb(j)}
+
+
+SCORE = {"full": 1.0, "partial": 0.5, "missing": 0.0}
+KNOW_DIMS = ("facts", "evidence", "currency", "company_fit")
+
+
+def build_kb(j: Path) -> dict:
+    """KB coverage for the UI: kb/coverage.yaml plus the list of readable kb notes. Absent file -> empty."""
+    kb = j / "kb"
+    out = {"coverage": None, "notes": sorted(p.name for p in kb.glob("*.md")) if kb.exists() else []}
+    f = kb / "coverage.yaml"
+    if f.exists():
+        try:
+            import yaml
+            cov = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+            for sid, s in (cov.get("sessions") or {}).items():
+                vals = [SCORE[r.get(d, "missing")] for r in s.get("readiness", []) for d in KNOW_DIMS if r.get(d) in SCORE]
+                s["readiness_pct"] = round(100 * sum(vals) / len(vals)) if vals else None
+            out["coverage"] = cov
+        except Exception as e:
+            out["error"] = str(e)
+    return out
 
 
 def make_handler(j: Path, port: int):
@@ -106,6 +129,13 @@ def make_handler(j: Path, port: int):
                 return self._send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
             if self.path == "/api/state":
                 return self._send(200, build_state(j))
+            if self.path.startswith("/api/kb/"):
+                name = unquote(self.path[len("/api/kb/"):].split("?")[0])
+                if not re.fullmatch(r"[A-Za-z0-9_.-]+\.md", name) or ".." in name:
+                    return self._send(400, {"error": "bad name"})
+                f = j / "kb" / name
+                if not f.is_file(): return self._send(404, {"error": "not found"})
+                return self._send(200, {"name": name, "text": f.read_text(encoding="utf-8")})
             self._send(404, {"error": "not found"})
 
         def do_POST(self):

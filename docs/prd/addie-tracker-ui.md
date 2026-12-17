@@ -93,6 +93,18 @@ Reviewers can edit in the UI. Edits are **committed live to a review document** 
 4. **Open comments by tier.**
 5. **Reported active ratio %** (labelled informational).
 
+### 7.1b KB coverage view (tab)
+Purpose: show whether the knowledge base supports each session's content, and where it does not.
+- **Source:** `kb/coverage.yaml` (written by `addie-design`; schema in that skill). Missing file shows a prompt to build it.
+- **Session selector** (S1..Sn plus "All"): each shows a KB readiness bar (computed from facts, evidence, currency and company fit; examples and assessment items are expected to come later), the number of topics rated, and a count of design-changing gaps.
+- **Per-session drill-down:**
+  1. Topic relevance matrix by role family (H/M/L), with priority (Core, Standard, Light, Unplanned) and why.
+  2. Readiness grid per topic: facts, evidence, examples, currency, company fit, assessment (covered, partly, missing) plus the main gap.
+  3. Gaps affecting the session: gap, impact, how to close, owner, with a one-click comment (level `design_option`, target `KB-<gap id>`).
+  4. Source notes, openable read-only in place (only `kb/*.md`).
+- **All view:** content-confidence table (what to teach, substantiated, fit for this audience, sponsor inputs, teaching material, stability) and the full gap list.
+- Read-only on the KB; feedback goes through the universal comments drawer.
+
 ### 7.2 Tree navigator
 - Left tree mirrors the hierarchy: analysis → sessions → topics → screens, each with a status chip.
 - Selecting a node shows its artifact (rendered Markdown, or table for Excel tiers) plus parent contract and children summary.

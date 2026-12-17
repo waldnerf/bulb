@@ -1,0 +1,604 @@
+version: 1
+updated: '2026-12-17'
+source_note: relevance_and_gaps.md
+roles:
+  CF: Customer-facing
+  CD: Case and document processing
+  OA: Operations and administration
+  AS: Analyst and specialist
+  TL: Team leads
+sessions:
+  S1:
+    title: AI in context
+    note: s1_ai_in_context.md
+    topics:
+    - name: What AI is and is not (next-word idea, why it errs)
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: H
+        TL: H
+      priority: Core
+      why: Demystify goal; the mechanism explains every later caution
+    - name: AI versus search and other tools, cited answers
+      relevance:
+        CF: M
+        CD: H
+        OA: M
+        AS: H
+        TL: M
+      priority: Core
+      why: Analysts and file workers research and check sources; misconception "it looks things up"
+    - name: First hands-on task on own text
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: M
+        TL: M
+      priority: Core
+      why: A first success lowers worry (HN4)
+    - name: 'First terms: model, prompt, hallucination'
+      relevance:
+        CF: M
+        CD: M
+        OA: M
+        AS: M
+        TL: M
+      priority: Standard
+      why: Needed for later sessions; three terms only
+    - name: What stays human; job worry addressed openly
+      relevance:
+        CF: M
+        CD: M
+        OA: H
+        AS: M
+        TL: H
+      priority: Standard
+      why: Job security worry is strongest in administration
+    - name: Confidence and fear self-rating (baseline)
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: H
+        TL: H
+      priority: Core
+      why: Baseline for the primary goal
+    readiness:
+    - topic: How it works, hallucination
+      facts: full
+      evidence: partial
+      examples: partial
+      currency: full
+      company_fit: full
+      assessment: missing
+      gap: No evidence on which mental model works for non-technical staff; vendor-neutral plain explainer not retrieved
+    - topic: AI versus search and other tools
+      facts: full
+      evidence: partial
+      examples: partial
+      currency: partial
+      company_fit: partial
+      assessment: missing
+      gap: One 2023 audit; generative search changes fast
+  S2:
+    title: Writing and communicating
+    note: s2_writing_communicating.md
+    topics:
+    - name: Rewrite, shorten, change tone, translate
+      relevance:
+        CF: H
+        CD: M
+        OA: H
+        AS: M
+        TL: M
+      priority: Core
+      why: Top real use; mostly editing own text
+    - name: Summarise (threads, meetings, histories)
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: H
+        TL: H
+      priority: Core
+      why: Biggest measured gain (about 69% in one small study)
+    - name: Prompt anatomy and "how to ask" routine
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: H
+        TL: H
+      priority: Core
+      why: Learnable, short, shared across roles
+    - name: Refining across turns
+      relevance:
+        CF: M
+        CD: M
+        OA: M
+        AS: H
+        TL: M
+      priority: Standard
+      why: Gains come from iteration
+    - name: Checking names, numbers, dates before sending
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: M
+        TL: H
+      priority: Core
+      why: Wrong fact reaching a customer or file is the main fear
+    - name: Personal data in emails
+      relevance:
+        CF: H
+        CD: H
+        OA: M
+        AS: M
+        TL: M
+      priority: Standard
+      why: Bridges to the S4 data rules
+    - name: Timed with and without AI
+      relevance:
+        CF: M
+        CD: M
+        OA: H
+        AS: M
+        TL: M
+      priority: Light
+      why: Makes net value visible; admin gains vary most by task
+    readiness:
+    - topic: Writing and summarising
+      facts: full
+      evidence: partial
+      examples: partial
+      currency: full
+      company_fit: partial
+      assessment: missing
+      gap: Small studies; none on customer-facing insurance writing
+    - topic: Prompt anatomy
+      facts: full
+      evidence: partial
+      examples: partial
+      currency: partial
+      company_fit: full
+      assessment: missing
+      gap: Vendor guidance converges but evidence on teaching it alone is thin
+  S3:
+    title: Reading and making sense of documents
+    note: s3_documents_models.md
+    topics:
+    - name: 'Long documents: extract, compare, quote with locations'
+      relevance:
+        CF: M
+        CD: H
+        OA: M
+        AS: H
+        TL: M
+      priority: Core
+      why: Case processing depends on it; summaries drop conditions
+    - name: Tokens and context window as a practical limit
+      relevance:
+        CF: L
+        CD: H
+        OA: L
+        AS: M
+        TL: L
+      priority: Standard
+      why: Explains missed details; needed by the heaviest document users only
+    - name: Images and scans (image to text) and checking risky fields
+      relevance:
+        CF: M
+        CD: H
+        OA: M
+        AS: M
+        TL: L
+      priority: Core
+      why: Sponsor requirement; transcription errors on numbers and names
+    - name: Tidying tables and data
+      relevance:
+        CF: L
+        CD: M
+        OA: H
+        AS: H
+        TL: L
+      priority: Standard
+      why: Operations and analysts
+    - name: Why models differ; fast versus thinking option
+      relevance:
+        CF: L
+        CD: M
+        OA: L
+        AS: H
+        TL: M
+      priority: Light
+      why: A rule of thumb is enough; tool names change
+    - name: Verify against the source
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: H
+        TL: H
+      priority: Core
+      why: The main exercise
+    - name: Speech and audio (transcribe, dictate)
+      relevance:
+        CF: M
+        CD: M
+        OA: M
+        AS: L
+        TL: M
+      priority: Unplanned
+      why: In the analysis objective O2 but not in Variant B topics; see gaps
+    readiness:
+    - topic: Long documents, context window
+      facts: full
+      evidence: partial
+      examples: missing
+      currency: partial
+      company_fit: missing
+      assessment: missing
+      gap: Evidence from specific models; no insurance documents; no sample claims or policies
+    - topic: Images and scans
+      facts: partial
+      evidence: partial
+      examples: missing
+      currency: missing
+      company_fit: missing
+      assessment: missing
+      gap: 2026 benchmark mostly non-English; no sample scans; tool support varies by company
+    - topic: Models differ
+      facts: partial
+      evidence: missing
+      examples: missing
+      currency: missing
+      company_fit: missing
+      assessment: missing
+      gap: No evidence on small versus large for non-technical use; model names go stale fast; depends on which
+        models the company provides
+    - topic: Speech and audio
+      facts: missing
+      evidence: missing
+      examples: missing
+      currency: missing
+      company_fit: missing
+      assessment: missing
+      gap: Not in the KB at all although the analysis names voice
+  S4:
+    title: Judging and deciding responsibly
+    note: s4_judgment_responsible_use.md
+    topics:
+    - name: 'Jagged frontier: where AI helps and harms'
+      relevance:
+        CF: M
+        CD: H
+        OA: M
+        AS: H
+        TL: M
+      priority: Core
+      why: Analysts were 19% less correct outside the frontier
+    - name: 'Delegation test: delegate, share, keep'
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: H
+        TL: H
+      priority: Core
+      why: Central skill; thin in other courses
+    - name: How AI errors look; planted-error spotting incl. omissions
+      relevance:
+        CF: H
+        CD: H
+        OA: M
+        AS: H
+        TL: H
+      priority: Core
+      why: Main differentiator
+    - name: Calibrated trust, automation bias
+      relevance:
+        CF: M
+        CD: H
+        OA: M
+        AS: H
+        TL: H
+      priority: Core
+      why: Fluent output invites over-trust
+    - name: 'Data: share, redact, withhold'
+      relevance:
+        CF: H
+        CD: H
+        OA: M
+        AS: M
+        TL: M
+      priority: Core
+      why: Customer and file data; depends on company policy
+    - name: Accountability for AI-assisted work
+      relevance:
+        CF: M
+        CD: H
+        OA: M
+        AS: H
+        TL: H
+      priority: Standard
+      why: Blurred decision ownership in file work
+    - name: Reviewing and coaching AI-assisted work
+      relevance:
+        CF: L
+        CD: L
+        OA: L
+        AS: L
+        TL: H
+      priority: Standard
+      why: Team-lead lens, one task not a track
+    - name: Net time saved
+      relevance:
+        CF: M
+        CD: M
+        OA: H
+        AS: M
+        TL: H
+      priority: Light
+      why: Judging worth
+    readiness:
+    - topic: Frontier, trust, errors
+      facts: full
+      evidence: full
+      examples: partial
+      currency: full
+      company_fit: partial
+      assessment: missing
+      gap: No insurance evidence; sycophancy and dropped-condition errors untested in the domain
+    - topic: Data share, redact, withhold
+      facts: partial
+      evidence: partial
+      examples: missing
+      currency: partial
+      company_fit: missing
+      assessment: missing
+      gap: Rule is inferred from GDPR principles; no company policy; no list of approved tools
+    - topic: Accountability, bias
+      facts: partial
+      evidence: missing
+      examples: missing
+      currency: full
+      company_fit: missing
+      assessment: missing
+      gap: Bias not covered in the KB at all; accountability is thin and not tied to the insurer's rules
+    - topic: Leads review and coaching
+      facts: partial
+      evidence: partial
+      examples: missing
+      currency: full
+      company_fit: missing
+      assessment: missing
+      gap: Evidence is about adoption and oversight, not how to review AI-assisted work
+    - topic: Net time saved
+      facts: partial
+      evidence: partial
+      examples: missing
+      currency: full
+      company_fit: full
+      assessment: missing
+      gap: Gains are task-dependent; no measure of checking time
+  S5:
+    title: AI in my work
+    note: s5_own_work_and_confidence.md
+    topics:
+    - name: Map own tasks (delegate, share, keep)
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: H
+        TL: H
+      priority: Core
+      why: Transfer to own work
+    - name: Apply the full loop on an own task
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: H
+        TL: H
+      priority: Core
+      why: Objective O7
+    - name: Personal prompt kit
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: M
+        TL: M
+      priority: Standard
+      why: A reusable take-away
+    - name: Habits, triggers, commitment
+      relevance:
+        CF: H
+        CD: H
+        OA: H
+        AS: H
+        TL: H
+      priority: Core
+      why: Follow-through
+    - name: Recap of key terms
+      relevance:
+        CF: M
+        CD: M
+        OA: M
+        AS: M
+        TL: M
+      priority: Light
+      why: Consolidation
+    - name: 30 and 60 day follow-up pulse
+      relevance:
+        CF: M
+        CD: M
+        OA: M
+        AS: M
+        TL: M
+      priority: Standard
+      why: Behaviour check
+    readiness:
+    - topic: Fear, job worry, comfort
+      facts: partial
+      evidence: missing
+      examples: missing
+      currency: full
+      company_fit: missing
+      assessment: partial
+      gap: Only student and trainee-teacher studies; no employee trial; no company stance on roles
+    - topic: Transfer, commitment, spacing
+      facts: full
+      evidence: full
+      examples: partial
+      currency: full
+      company_fit: full
+      assessment: partial
+      gap: Evidence is from education, not workplace AI training
+cross_cutting_readiness:
+- topic: Frameworks and assessment
+  facts: full
+  evidence: partial
+  examples: na
+  currency: full
+  company_fit: full
+  assessment: partial
+  gap: No validated workplace scale; MAILS and AICOS validated for structure only; 4D is a vendor framework
+- topic: Course benchmark
+  facts: full
+  evidence: partial
+  examples: na
+  currency: partial
+  company_fit: na
+  assessment: na
+  gap: Excerpts only; no outcome data
+gaps:
+- id: G1
+  sessions:
+  - S2
+  - S4
+  gap: Company AI policy, approved tools and data rules unknown
+  impact: S4 data rules, S2 data caution and every exercise depend on it
+  close: Ask the sponsor for the policy and the approved assistant; until then teach principles and fictional data
+  owner: Sponsor
+  design_changing: true
+- id: G2
+  sessions:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  gap: Which assistant and model learners will use
+  impact: Exercises, interface steps, model-difference rule, image and voice features
+  close: Confirm the tool; write exercises tool-neutral with a tool-specific job aid
+  owner: Sponsor
+  design_changing: true
+- id: G3
+  sessions:
+  - S1
+  - S5
+  gap: Learners' actual baseline and worries unmeasured
+  impact: Depth of S1, relevance ratings above, fear and job-worry framing
+  close: Run the S1 needs poll; apply first-session results; consider a short pre-survey
+  owner: Trainer
+  design_changing: true
+- id: G4
+  sessions:
+  - S2
+  - S3
+  - S4
+  gap: No role-realistic insurance sample material
+  impact: S2 to S4 exercises and planted errors
+  close: Author fictional emails, claim notes, a long policy with a buried condition, a scanned form; or get anonymised
+    samples from the sponsor
+  owner: '`addie-develop` / sponsor'
+  design_changing: false
+- id: G5
+  sessions:
+  - S3
+  gap: Speech and audio absent from the KB
+  impact: Objective O2 names voice
+  close: 'Decide: drop from scope or research and add a short S3 block'
+  owner: Owner
+  design_changing: false
+- id: G6
+  sessions:
+  - S4
+  gap: Bias and fairness not covered
+  impact: Responsible use is a common course topic and a likely sponsor question
+  close: Add a short KB note and decide whether S4 includes it
+  owner: Owner / `addie-design`
+  design_changing: false
+- id: G7
+  sessions:
+  - S1
+  - S5
+  gap: Evidence for fear reduction is from students and trainee teachers
+  impact: Primary goal (comfort, reduced fear) rests on a hypothesis
+  close: Treat as hypothesis; measure with the pulse at S1, S5 and 30 and 60 days
+  owner: Trainer
+  design_changing: false
+- id: G8
+  sessions:
+  - S3
+  - S4
+  gap: Accuracy of AI on insurance documents unknown
+  impact: Risk of teaching generalised caution that does not match local reality
+  close: Test the chosen tool on the sample material and record what it misses
+  owner: Author
+  design_changing: false
+- id: G9
+  sessions:
+  - S3
+  gap: Tool-specific facts (model names, features) go stale
+  impact: S3 particularly
+  close: Keep content as principles; hold tool facts in one dated job aid
+  owner: Author
+  design_changing: false
+- id: G10
+  sessions: []
+  gap: Reports behind registration not yet downloaded
+  impact: Stronger role-specific evidence and benchmarks
+  close: Owner downloads items from `reports_to_download.md` and asks for an ingest
+  owner: Owner
+  design_changing: false
+- id: G11
+  sessions:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  gap: Assessment items not written
+  impact: Cannot measure O1 to O7
+  close: Write confidence, comfort, fear and planted-error items at assessment stage; borrow wording from published
+    scales, do not claim validated scores
+  owner: '`addie-design`'
+  design_changing: false
+confidence:
+- question: Do we know what to teach (topics and skills)?
+  level: High
+  basis: 'Five sources agree on the core: how it works and fails, prompting, verification, delegation, responsible
+    use. The benchmark confirms nothing important is missing'
+- question: Is the core claim set substantiated?
+  level: Medium to high
+  basis: S1, S2 and S4 have independent studies; S3 and S5 are thinner and based on specific models or education
+    settings
+- question: Is it substantiated for this audience (insurance employees)?
+  level: Low to medium
+  basis: No insurance-specific accuracy or writing data; role evidence is indicative; fear reduction is from students
+- question: Do we have the inputs from the sponsor (policy, tools, samples)?
+  level: Low
+  basis: Not yet requested; G1, G2, G4
+- question: Do we have teaching material ready (exercises, samples, answer keys, assessment items)?
+  level: Not started
+  basis: Belongs to `addie-develop`; ideas exist, material does not
+- question: Is the content stable over the next year?
+  level: Medium
+  basis: Principles are stable; model names, features and benchmarks are not

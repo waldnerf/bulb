@@ -70,7 +70,7 @@ Readiness is rated per topic on six dimensions: **Facts** (we know what to teach
 |---|---|---|---|---|---|---|---|
 | S1 How it works, hallucination | ● | ◐ | ◐ | ● | ● | ○ | No evidence on which mental model works for non-technical staff; vendor-neutral plain explainer not retrieved |
 | S1 AI versus search and other tools | ● | ◐ | ◐ | ◐ | ◐ | ○ | One 2023 audit; generative search changes fast |
-| S1 Fear, job worry, comfort | ◐ | ○ | ○ | ● | ○ | ◐ | Only student and trainee-teacher studies; no employee trial; no company stance on roles |
+| S5 Fear, job worry, comfort | ◐ | ○ | ○ | ● | ○ | ◐ | Only student and trainee-teacher studies; no employee trial; no company stance on roles |
 | S2 Writing and summarising | ● | ◐ | ◐ | ● | ◐ | ○ | Small studies; none on customer-facing insurance writing |
 | S2 Prompt anatomy | ● | ◐ | ◐ | ◐ | ● | ○ | Vendor guidance converges but evidence on teaching it alone is thin |
 | S3 Long documents, context window | ● | ◐ | ○ | ◐ | ○ | ○ | Evidence from specific models; no insurance documents; no sample claims or policies |

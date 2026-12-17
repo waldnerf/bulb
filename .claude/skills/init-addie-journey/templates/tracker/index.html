@@ -19,9 +19,17 @@ button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
 textarea,select,input{font:inherit;width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;margin:3px 0}
 .cmt{border-top:1px solid var(--line);padding:6px 0}.badge{font-size:11px;background:#e0e7ff;color:#3730a3;border-radius:4px;padding:0 5px}
 .link{color:var(--blue);cursor:pointer;text-decoration:underline;border:0;background:none;padding:0}
+.tabs{display:flex;gap:6px;margin:8px 0 0}.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.sp button{text-align:left;padding:8px 12px}.sp button.on{border-color:var(--blue);box-shadow:0 0 0 2px #dbeafe}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:4px;min-width:90px}.bar i{display:block;height:100%;border-radius:3px;background:var(--ok)}
+table{border-collapse:collapse;width:100%}th,td{border-top:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut);font-weight:600}
+td.c{text-align:center;font-weight:600}.H{background:#dcfce7;color:#166534}.M{background:#fef3c7;color:#92400e}.L{background:#f3f4f6;color:#6b7280}
+.d{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #9ca3af;vertical-align:middle}.d.full{background:var(--ok);border-color:var(--ok)}.d.partial{background:linear-gradient(90deg,#d97706 50%,#fff 50%);border-color:#d97706}.d.missing{border-color:var(--bad)}
+.core{background:var(--okbg);color:var(--ok)}.unplanned{background:var(--badbg);color:var(--bad)}
+.hi{color:var(--bad);font-weight:600}pre.note{white-space:pre-wrap;background:#f9fafb;border:1px solid var(--line);border-radius:6px;padding:8px;max-height:360px;overflow:auto}
 </style></head><body>
-<header><h1 id="title">ADDIE Tracker</h1><div class="strip" id="strip"></div><div id="banner"></div></header>
-<main><section id="tree"></section>
+<header><h1 id="title">ADDIE Tracker</h1><div class="strip" id="strip"></div><div id="banner"></div><div class="tabs"><button id="tab_plan" class="on">Plan</button><button id="tab_kb">KB coverage</button></div></header>
+<main><section id="tree"></section><section id="kbview" style="display:none"></section>
 <aside><div class="card"><b>Add comment</b>
 <select id="level"><option>screen</option><option>topic</option><option>session</option><option>screen_plan</option><option>design_option</option><option>analysis</option><option>journey</option><option>implement</option><option>evaluate</option></select>
 <input id="target" placeholder="Target ID (e.g. S1-02, T1, S1, analysis)">
@@ -38,7 +46,7 @@ const $=id=>document.getElementById(id);let S=null,filter=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const chip=s=>s?`<span class="pill ${esc(s)}">${esc(s)}</span>`:"";
 async function api(p,b){const r=await fetch(p,b?{method:"POST",body:JSON.stringify(b)}:{});return r.json()}
-async function load(){S=await api("/api/state");render()}
+async function load(){S=await api("/api/state");render();if(view=="kb")renderKB()}
 function render(){
  $("title").textContent=S.title+" · ADDIE Tracker";const st=S.stats;
  const open=S.comments.filter(c=>(c.status||"open")=="open");
@@ -62,6 +70,36 @@ function render(){
  const cs=S.comments.filter(c=>!$("onlyopen").checked||(c.status||"open")=="open").slice().reverse();
  $("comments").innerHTML=cs.map(c=>`<div class="cmt"><span class="badge">${esc(c.level)}</span> <b>${esc(c.target_id)}</b> ${c.timing=="late_feedback"?chip("late"):""} ${chip(c.status)}<br>${esc(c.body)}<br><small style="color:var(--mut)">${esc(c.format)} · ${esc(c.author)}</small></div>`).join("")||"<p style='color:var(--mut)'>None.</p>";
 }
+let view="plan",ksel=null,knote=null;
+const DOT={full:"Covered",partial:"Partly",missing:"Missing",na:"n/a"};
+const dot=v=>v=="na"?"–":`<span class="d ${v}" title="${DOT[v]||v}"></span>`;
+function setView(v){view=v;$("tree").style.display=v=="plan"?"":"none";$("kbview").style.display=v=="kb"?"":"none";$("tab_plan").className=v=="plan"?"on":"";$("tab_kb").className=v=="kb"?"on":"";if(v=="kb")renderKB()}
+async function openNote(n){const r=await api("/api/kb/"+encodeURIComponent(n));knote=r.error?{name:n,text:r.error}:r;renderKB()}
+function renderKB(){
+ const kb=S.kb||{},cov=kb.coverage;
+ if(!cov){$("kbview").innerHTML=`<div class="card">No <code>kb/coverage.yaml</code> yet. Ask <code>addie-design</code> to build the KB coverage (relevance per role and readiness per session).${kb.error?"<br>"+esc(kb.error):""}</div>`;return}
+ const ids=Object.keys(cov.sessions);ksel=ksel||ids[0];const s=cov.sessions[ksel],roles=Object.keys(cov.roles);
+ const gapsFor=id=>cov.gaps.filter(g=>g.sessions.includes(id));
+ const pills=ids.map(id=>{const x=cov.sessions[id],pct=x.readiness_pct,g=gapsFor(id).filter(z=>z.design_changing).length;
+  return `<button class="${id==ksel?"on":""}" onclick="ksel='${id}';knote=null;renderKB()"><b>${esc(id)}</b> ${esc(x.title)}<div class="bar"><i style="width:${pct||0}%"></i></div><small>${pct==null?"no data":pct+"% KB readiness ("+x.readiness.length+" topics rated)"}${g?` · <span class="hi">${g} design-changing gap${g>1?"s":""}</span>`:""}</small></button>`}).join("")+
+  `<button class="${ksel=="ALL"?"on":""}" onclick="ksel='ALL';knote=null;renderKB()"><b>All</b> Confidence &amp; gaps</button>`;
+ let body="";
+ if(ksel=="ALL"){
+  body=`<div class="card"><b>How confident are we on content?</b><table><tr><th>Question</th><th>Confidence</th><th>Basis</th></tr>${cov.confidence.map(c=>`<tr><td>${esc(c.question)}</td><td><b>${esc(c.level)}</b></td><td>${esc(c.basis)}</td></tr>`).join("")}</table></div>`+
+   `<div class="card"><b>All gaps</b>${gapTable(cov.gaps)}</div>`+
+   ((cov.cross_cutting_readiness||[]).length?`<div class="card"><b>Cross-cutting</b>${readTable(cov.cross_cutting_readiness)}</div>`:"");
+ }else{
+  body=`<div class="card"><h3 style="margin:0 0 6px">${esc(ksel)} · ${esc(s.title)} — topic relevance by role</h3><small style="color:var(--mut)">H central · M useful · L rarely. ${roles.map(r=>r+" = "+esc(cov.roles[r])).join(" · ")}</small>
+   <table><tr><th>Topic</th>${roles.map(r=>`<th class="c">${r}</th>`).join("")}<th>Priority</th><th>Why</th></tr>${s.topics.map(t=>`<tr><td>${esc(t.name)}</td>${roles.map(r=>`<td class="c ${esc(t.relevance[r])}">${esc(t.relevance[r])}</td>`).join("")}<td><span class="pill ${/core/i.test(t.priority)?"core":/unplanned/i.test(t.priority)?"unplanned":""}">${esc(t.priority)}</span></td><td><small>${esc(t.why)}</small></td></tr>`).join("")}</table></div>`+
+   `<div class="card"><b>KB readiness</b> <small style="color:var(--mut)">${dot("full")} covered ${dot("partial")} partly ${dot("missing")} missing (facts, evidence, currency, company fit drive the %; examples and assessment come later)</small>${readTable(s.readiness)}</div>`+
+   `<div class="card"><b>Gaps affecting ${esc(ksel)}</b>${gapTable(gapsFor(ksel))}</div>`+
+   `<div class="card"><b>Source note</b> ${s.note?`<button class="link" onclick="openNote('${esc(s.note)}')">${esc(s.note)}</button>`:""} <button class="link" onclick="openNote('${esc((cov.source_note||"relevance_and_gaps.md"))}')">${esc(cov.source_note||"relevance_and_gaps.md")}</button>${knote?`<pre class="note">${esc(knote.text)}</pre>`:""}</div>`;
+ }
+ $("kbview").innerHTML=`<div class="sp">${pills}</div>`+body;
+}
+function readTable(rows){return rows.length?`<table><tr><th>Topic</th><th class="c">Facts</th><th class="c">Evidence</th><th class="c">Examples</th><th class="c">Currency</th><th class="c">Company fit</th><th class="c">Assess.</th><th>Main gap</th></tr>${rows.map(r=>`<tr><td>${esc(r.topic)}</td>${["facts","evidence","examples","currency","company_fit","assessment"].map(k=>`<td class="c">${dot(r[k])}</td>`).join("")}<td><small>${esc(r.gap)}</small></td></tr>`).join("")}</table>`:"<p style='color:var(--mut)'>No readiness rows.</p>"}
+function gapTable(g){return g.length?`<table><tr><th>#</th><th>Gap</th><th>Impact</th><th>How to close</th><th>Who</th><th></th></tr>${g.map(x=>`<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.gap)}${x.design_changing?` <span class="pill stale">design-changing</span>`:""}</td><td><small>${esc(x.impact)}</small></td><td><small>${esc(x.close)}</small></td><td>${esc(x.owner)}</td><td><button class="link" onclick="pick('design_option','KB-${esc(x.id)}')">comment</button></td></tr>`).join("")}</table>`:"<p style='color:var(--mut)'>None for this session.</p>"}
+$("tab_plan").onclick=()=>setView("plan");$("tab_kb").onclick=()=>setView("kb");
 function pick(l,t){$("level").value=l;$("target").value=t;$("body").focus()}
 $("onlyopen").onchange=render;
 $("add").onclick=async()=>{const r=await api("/api/comment",{level:$("level").value,target_id:$("target").value,format:$("format").value,body:$("body").value,late:$("late").checked,author:"reviewer"});
