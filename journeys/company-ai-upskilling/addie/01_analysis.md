@@ -1,7 +1,7 @@
 # 01 Analysis — My AI journey
 
-Status: draft (hypothesis for review). Revision: v2.
-Change from v1: persona widened to the whole audience; core AI-fluency topics added; story spine removed; objectives and approach added; grounded in a web research pass.
+Status: draft (hypothesis for review). Revision: v3.
+Change from v2: research now starts from the audience's needs and challenges; objectives trace to those needs; a pre-session needs poll is proposed to validate frontline needs.
 
 ## Target Audience & Context
 - **Who:** general employees of an insurance organisation, non-technical, across functions. Exact functions to be confirmed (see Open Questions).
@@ -9,8 +9,25 @@ Change from v1: persona widened to the whole audience; core AI-fluency topics ad
 - **Realities:** regulated, document-heavy and customer-facing work; five sessions of 90 minutes (450 minutes in total).
 - **Non-goal:** building, training or fine-tuning models. In the terms of the Deloitte framework (see Sources), this journey targets "use" fluency, not "build" fluency.
 
+## Audience Needs & Challenges
+Found first, through web search, before looking at frameworks. Strength: **strong** (large or independent survey), **indicative** (vendor, advocacy or small study), **assumed** (no role-specific evidence; to validate with learners).
+
+| # | Need or challenge | Segments | Evidence and source | Strength | Implication |
+|---|---|---|---|---|---|
+| N1 | Do not know how to use AI without exposing sensitive data; unapproved tool use is common | All, especially customer-facing and claims | About 60% of planned users unsure how to use AI with trusted data or keep data secure ([Salesforce, 2023](https://www.salesforce.com/uk/news/generative-ai-ethics-survey/)); roughly half of workers use unapproved tools and many share sensitive data ([BlackFog and Cybernews via CIO](https://www.cio.com/article/4124760/roughly-half-of-employees-are-using-unsanctioned-ai-tools-and-enterprise-leaders-are-major-culprits.html)); insurers name data privacy and security as top concerns ([SAS](https://www.sas.com/en_us/news/press-releases/2024/october/generative-ai-in-insurance-research-study.html)) | Indicative to strong (vendor surveys, consistent direction) | Make data-sharing judgment a first-class skill, tied to company policy |
+| N2 | Worry about accuracy and about trusting output; risk of unchallenged outputs | Customer-facing, claims and underwriting, specialists | 72% of customer-service staff worried about accuracy of AI-provided information ([Capterra](https://www.capterra.com/resources/how-ai-benefits-customer-service-operations/)); PwC warns of unchallenged recommendations and missed nuance in complex claims ([PwC](https://www.pwc.com/us/en/industries/financial-services/library/pwc-ai-and-the-insurance-workforce.pdf)) | Indicative | Practise checking output on realistic cases, not only warning about errors |
+| N3 | AI can add clean-up work instead of removing it | Customer-facing, operations | Small qualitative study of 13 call-centre staff reporting fragmented outputs and corrections ([arXiv 2507.00513](https://arxiv.org/html/2507.00513v1)) | Indicative (small study) | Teach prompting and delegation so effort is saved, and set honest expectations |
+| N4 | Unclear where and when AI is useful for their own work | All | Unclear use case was the top barrier to adoption in Gallup's data ([Gallup](https://www.gallup.com/workplace/694682/manager-support-drives-employee-adoption.aspx)); BCG leaders cite uncertainty about when to use GenAI ([BCG](https://www.bcg.com/publications/2024/ai-at-work-friend-foe)) | Strong (Gallup) | Anchor practice in the learner's own tasks; build a delegation habit |
+| N5 | Training that is too thin or too generic does not build confidence | All | Only about 30% of managers and 28% of frontline staff trained on how AI changes their jobs ([BCG](https://www.bcg.com/publications/2024/ai-at-work-friend-foe)); confidence rose with beneficial training but barely with poor training ([LSE/Protiviti](https://www.protiviti.com/sites/default/files/2026-11/lse-generational-surveyreport-bklt-1026-na-en-protiviti.pdf)) | Indicative to strong | Hands-on, role-relevant practice with quick wins; measure confidence |
+| N6 | Job worry and pressure to produce more | All, frontline in particular | 49% of regular AI users believe their job may disappear within ten years versus 24% of non-users ([BCG](https://www.bcg.com/publications/2024/ai-at-work-friend-foe)); over 40% of entry-level employees expect major job impact within three years ([PwC](https://www.pwc.com/us/en/industries/financial-services/library/pwc-ai-and-the-insurance-workforce.pdf)) | Indicative | Address the concern openly; position AI as a tool that people direct and are accountable for |
+| N7 | Managers lack confidence and support for teams; oversight of AI-assisted work is harder | Team leads | Only 28% of employees strongly agree their manager supports AI use ([Gallup](https://www.gallup.com/workplace/694682/manager-support-drives-employee-adoption.aspx)); 12% of managers feel very confident leading AI-enabled teams ([CMI](https://www.managers.org.uk/wp-content/uploads/2026/06/cmi_aireport_executivesummary.pdf)); evaluating work is harder after AI adoption ([Monday.com survey via TechCrunch](https://techcrunch.com/2026/10/21/ai-promises-productivity-but-for-managers-its-mostly-a-headache-for-now-says-new-survey)) | Strong (Gallup), indicative (others) | Include review and coaching practice for leads |
+| N8 | Blurred accountability for AI-assisted decisions | Claims, underwriting, managers | PwC: AI can blur ownership of underwriting, claims and pricing decisions ([PwC](https://www.pwc.com/us/en/industries/financial-services/library/pwc-ai-and-the-insurance-workforce.pdf)) | Indicative | Make "the person stays accountable" explicit and practised |
+| N9 | Basic understanding of what AI is, its vocabulary and the range of models | All | Requested by the sponsor; consistent with fluency frameworks (see Sources); no role-specific survey found | Assumed | Validate with a pre-session poll and adjust depth |
+
+**Evidence gaps:** most surveys cover executives, customer-service staff in general or all workers. No role-specific data was found for insurance claims handlers, underwriters or administrative staff. Needs N3, N8 and N9 and the segment use cases below should be validated with the actual learners, for example through a short needs poll before or at the start of S1.
+
 ## Target Learner Persona (Review Lens)
-The persona covers the whole audience. Segments below are hypotheses to confirm; no segment is excluded by the content.
+The persona covers the whole audience and draws on the needs above. Segments are hypotheses to confirm with learners; no segment is excluded by the content.
 
 | Segment | Typical use cases | Starting comfort | What matters most | Likely friction & blind spots |
 |---|---|---|---|---|
@@ -26,15 +43,17 @@ The persona covers the whole audience. Segments below are hypotheses to confirm;
 ## Objectives & How We Reach Them
 Overall aim: **AI fluency and confidence**: colleagues who understand what AI is, choose and use it deliberately, check what it produces, and use it responsibly in their own work.
 
-| # | Objective (observable) | How we reach it | Evidence it worked |
-|---|---|---|---|
-| O1 | Explain what generative AI is and how it differs from search, automation, rules-based software and ordinary office tools; use the key terms correctly | Context and vocabulary first, with contrast examples and classify-the-tool exercises (S1) | Classifies example tools and tasks correctly; explains each key term in own words |
-| O2 | Describe what assistants can and cannot do (text, documents, images, voice) and why different models behave differently | Capability tour with live hands-on and a model and token primer (S2) | Matches tasks to capabilities and limits; explains context window and token limits with an example |
-| O3 | Decide which tasks to delegate to AI, which to share and which to keep | Delegation sorting practice on real work tasks (S3) | Sorts a task list with reasons that name risk, value and data |
-| O4 | Write clear prompts (task, context, format) and refine a result over several turns | Guided prompt practice and before/after rewrites (S3) | Produces a prompt and a refined result that meet a stated brief |
-| O5 | Check AI output: spot invented facts, gaps, weak reasoning and bias before use | Spot-the-flaw practice on realistic outputs (S4) | Finds the planted flaws; states what would be verified and how |
-| O6 | Share data responsibly and stay accountable for AI-assisted work | Data-sharing judgment scenarios and a short rules-of-thumb, tied to company policy and regulation (S4) | Makes correct share / do-not-share calls; explains accountability |
-| O7 | Feel confident enough to use AI on a real task and keep learning | Applied personal use cases and a commitment (S5), with confidence self-ratings across the journey | Confidence self-rating rises; a concrete task and trigger are committed to |
+| # | Objective (observable) | Needs | How we reach it | Evidence it worked |
+|---|---|---|---|---|
+| O1 | Explain what generative AI is and how it differs from search, automation, rules-based software and ordinary office tools; use the key terms correctly | N9, N6 | Context and vocabulary first, with contrast examples and classify-the-tool exercises (S1) | Classifies example tools and tasks correctly; explains each key term in own words |
+| O2 | Describe what assistants can and cannot do (text, documents, images, voice) and why different models behave differently | N9, N3, N4 | Capability tour with live hands-on and a model and token primer (S2) | Matches tasks to capabilities and limits; explains context window and token limits with an example |
+| O3 | Decide which tasks to delegate to AI, which to share and which to keep | N4, N3, N8 | Delegation sorting practice on real work tasks (S3) | Sorts a task list with reasons that name risk, value and data |
+| O4 | Write clear prompts (task, context, format) and refine a result over several turns | N3, N5 | Guided prompt practice and before/after rewrites (S3) | Produces a prompt and a refined result that meet a stated brief |
+| O5 | Check AI output: spot invented facts, gaps, weak reasoning and bias before use; for leads, review and coach AI-assisted work | N2, N7 | Spot-the-flaw practice on realistic outputs, with a review exercise for leads (S4) | Finds the planted flaws; states what would be verified and how |
+| O6 | Share data responsibly and stay accountable for AI-assisted work | N1, N8 | Data-sharing judgment scenarios and short rules of thumb, tied to company policy and regulation (S4) | Makes correct share / do-not-share calls; explains accountability |
+| O7 | Feel confident enough to use AI on a real task and keep learning | N5, N6, N4 | Applied personal use cases and a commitment (S5), with confidence self-ratings across the journey | Confidence self-rating rises; a concrete task and trigger are committed to |
+
+Every need N1-N9 is covered by at least one objective. Pre-session needs poll (validates N3, N8, N9 and the segments): opens S1.
 
 ## Core Topics & Grouping into Sessions
 Topics marked F (foundation: vocabulary and context), A (applied skill) or J (judgment). This is a proposal for `addie-design` to refine into topics with `topic_duration_min`.
@@ -62,7 +81,7 @@ Topics marked F (foundation: vocabulary and context), A (applied skill) or J (ju
 Confidence is built across all five sessions (low-stakes practice, quick wins, a self-rating at start and end), not only in S5.
 
 ## Evidence & Sources
-Found through web search; the full documents were not opened, so details come from search excerpts and should be checked before being quoted in learner-facing content. Several 2026 items appear in the results as reported by the search tool.
+Audience-needs sources are linked inside the needs table above. The sources below cover frameworks, regulation and use cases. All were found through web search; the full documents were not opened, so details come from search excerpts and should be checked before being quoted in learner-facing content. Several 2026 items appear in the results as reported by the search tool.
 
 | Source | Type | Used for |
 |---|---|---|
@@ -88,7 +107,7 @@ Found through web search; the full documents were not opened, so details come fr
 **Caveats:** the results disagree on how strictly Article 4 is enforced and on the framework's current status; vendor and consultancy surveys use different samples; insurance-specific data is mostly from 2023-2024 reports.
 
 ## Open Questions & Decisions Needed
-1. Which functions are in the audience? Confirm or correct the five segments and their use cases.
+1. Which functions are in the audience? Confirm or correct the five segments and their use cases; can a short needs poll run before S1 to validate N3, N8 and N9?
 2. Which AI assistant (and which models) will learners actually have at work? This sets the hands-on practice and the S2 content.
 3. Is there a company AI and data policy that S4 must follow?
 4. Delivery: live with a trainer for all five sessions, weekly or per team, and what group sizes?
