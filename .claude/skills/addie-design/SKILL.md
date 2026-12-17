@@ -49,7 +49,7 @@ Run these seven steps for each session. Stop after each step, show the result in
 1. **Concept map** (`addie/02_concept_map_<session>.md`): the concepts the audience needs and what each depends on. Dependencies only, no teaching order.
 2. **Benchmark** (`kb/`): how comparable courses teach the same ideas, with sources.
 3. **Evidence** (`kb/`): trace each fact to a source; list what is missing and search for it.
-4. **Sequencing** (`addie/02_sequencing_<session>.md`): two or three orders with a recommendation. The owner picks.
+4. **Sequencing and angle** (`addie/02_sequencing_<session>.md`, `addie/02_angle_<session>.md`): two or three orders with a recommendation, and the story that carries them. Run the `storyteller` agent to research hooks and propose three angles with a hook and a link for each topic. The owner picks the order and the angle.
 5. **Draft** (`addie/02_narrative_<session>.md`) in the voice file's style, then the voice, fluff, coverage and density checks, then the simulated audience read (`learner-panel`).
 6. **Owner's opinion** in chat, one question at a time, then revise.
 7. **Visuals**, after the draft is agreed and before screens: mark each idea that is easier to see than to read, propose the visual (what it must make clear, what the learner does with it, why a visual beats text, interactive graph, never SVG), check it against the voice file, accessibility and what the app can show, list what must be built, and bring the set to the owner.
