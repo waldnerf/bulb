@@ -1,0 +1,46 @@
+{
+  "screenId": "S1-T7-03",
+  "type": "diagnostic_poll",
+  "prompt": "Rate each item from 1 (low) to 5 (high).",
+  "anonymous": true,
+  "reveal": "after_submit",
+  "after_submit_text": "Submitted. The group's starting and closing ratings are shown together.",
+  "items": [
+    {
+      "id": "r1",
+      "text": "Confidence using an AI assistant at work",
+      "kind": "rating",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "r2",
+      "text": "Comfort using it",
+      "kind": "rating",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "r3",
+      "text": "Literacy: how well the person can explain what generative AI is",
+      "kind": "rating",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

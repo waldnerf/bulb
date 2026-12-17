@@ -1,0 +1,38 @@
+{
+  "kind": "mock",
+  "tag": "Constructed example",
+  "rows": [
+    {
+      "label": "Typed",
+      "text": "hi sam, can u move the thursday thing to friday, room is booked"
+    },
+    {
+      "label": "Request",
+      "text": "Rewrite this so it is shorter and polite."
+    },
+    {
+      "label": "Reply",
+      "text": "Hello Sam, would it be possible to move Thursday's meeting to Friday? The room is booked on Thursday. Many thanks."
+    }
+  ],
+  "callouts": [
+    {
+      "target": "Rewrite this so it is shorter and polite",
+      "note": "Typed. This is the request. It is plain language, not a command in code."
+    },
+    {
+      "target": "Hello Sam",
+      "note": "Not typed. The greeting and the formal tone came from the tool."
+    },
+    {
+      "target": "would it be possible to move Thursday's meeting to Friday",
+      "note": "Not typed. The polite phrasing was generated."
+    },
+    {
+      "target": "Many thanks",
+      "note": "Not typed. The closing line was generated."
+    }
+  ],
+  "id": "chat-reply",
+  "alt": "A chat example. A rough note to a colleague is pasted in with the request to rewrite it shorter and polite. A full, polite reply comes back. Highlighted phrases show which words were typed and which were generated."
+}

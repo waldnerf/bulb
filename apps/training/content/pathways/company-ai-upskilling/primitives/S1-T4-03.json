@@ -1,0 +1,21 @@
+{
+  "screenId": "S1-T4-03",
+  "type": "diagnostic_poll",
+  "prompt": "Pick the ending that seems most likely.",
+  "anonymous": true,
+  "reveal": "trainer_reveals",
+  "after_submit_text": "Submitted. The group's picks are shown next, then the explanation.",
+  "items": [
+    {
+      "id": "p1",
+      "text": "The meeting was moved to Friday because the room was ___.",
+      "kind": "choice",
+      "options": [
+        "booked",
+        "too small",
+        "cold",
+        "painted"
+      ]
+    }
+  ]
+}

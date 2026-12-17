@@ -1,0 +1,39 @@
+{
+  "kind": "context_window",
+  "windowLabel": "Context window (illustration)",
+  "windowSize": 1000,
+  "answerReserve": 200,
+  "blocks": [
+    {
+      "id": "system",
+      "label": "Standing instructions from the tool or the company",
+      "tokens": 150,
+      "on": true,
+      "optional": false
+    },
+    {
+      "id": "request",
+      "label": "The request",
+      "tokens": 50,
+      "on": true,
+      "optional": false
+    },
+    {
+      "id": "policy",
+      "label": "A policy document attached to the request",
+      "tokens": 400,
+      "on": true,
+      "optional": true
+    },
+    {
+      "id": "claims",
+      "label": "A claim file attached to the request",
+      "tokens": 500,
+      "on": true,
+      "optional": true
+    }
+  ],
+  "caption": "Sizes are made up to show the idea. Real windows are far larger and differ by model.",
+  "id": "context-window",
+  "alt": "A context window drawn as one box that holds the standing instructions, the request, optional files and the room kept for the answer. Turning a long file on fills the box and shrinks the room left for the answer. The sizes are an illustration."
+}

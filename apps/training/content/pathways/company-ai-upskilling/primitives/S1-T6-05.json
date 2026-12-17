@@ -1,0 +1,34 @@
+{
+  "screenId": "S1-T6-05",
+  "type": "compare_and_rank",
+  "prompt": "Place each case on the scale by who sees the work first.",
+  "anonymous": true,
+  "constraint": "Choose one step of the scale for each case.",
+  "items": [
+    {
+      "id": "c1",
+      "text": "An assistant answers a question about a meeting time."
+    },
+    {
+      "id": "c2",
+      "text": "An assistant drafts a reply to a customer and waits for approval before it is sent."
+    },
+    {
+      "id": "c3",
+      "text": "An assistant sends emails by itself on a schedule."
+    },
+    {
+      "id": "c4",
+      "text": "An assistant updates the customer record after a call and saves it without a review step."
+    },
+    {
+      "id": "c5",
+      "text": "An assistant pulls figures from three reports into a table and presents it for the analyst to check before use."
+    }
+  ],
+  "choices": [
+    "Answers",
+    "Drafts and waits for approval",
+    "Acts alone"
+  ]
+}

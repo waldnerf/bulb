@@ -16,475 +16,559 @@
         },
         {
           "id": "S1.T2",
-          "title": "Introduction to AI",
-          "minutes": 28.0
+          "title": "The first moment: it writes",
+          "minutes": 6.0
         },
         {
           "id": "S1.T3",
-          "title": "The working loop on one page",
-          "minutes": 12.0
+          "title": "Place it: which tools are AI",
+          "minutes": 18.0
         },
         {
           "id": "S1.T4",
-          "title": "Writing a clear request",
-          "minutes": 20.0
+          "title": "How text is produced",
+          "minutes": 16.0
         },
         {
           "id": "S1.T5",
-          "title": "What assistants can do",
-          "minutes": 14.0
+          "title": "What the model sees and where it goes wrong",
+          "minutes": 18.0
         },
         {
           "id": "S1.T6",
-          "title": "What stays human, and honest answers to worries",
-          "minutes": 10.0
+          "title": "The second moment: it acts",
+          "minutes": 18.0
+        },
+        {
+          "id": "S1.T7",
+          "title": "Handoff",
+          "minutes": 8.0
         }
       ],
       "nodes": [
         {
-          "id": "S1-T1-00",
+          "id": "S1-T1-01",
           "topicId": "S1.T1",
-          "navLabel": "Today's route",
-          "interactionType": "mental_model_explainer",
+          "navLabel": "Session 1 at a glance",
+          "interactionType": "story_beat",
           "interactive": false,
           "durationMin": 1.0,
           "rev": "v1",
-          "status": "draft",
-          "layout": "template: title-body, then full-graphic\nregions: 1 headline with the session question, 2 six-step route left to right, each step as a question. Steps appear one at a time on the stage.",
-          "graphics": [
-            "route"
-          ],
-          "hasPrimitive": false
-        },
-        {
-          "id": "S1-T1-01",
-          "topicId": "S1.T1",
-          "navLabel": "Starting point: three ratings",
-          "interactionType": "diagnostic_poll",
-          "interactive": true,
-          "durationMin": 2.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: interaction\nregions: 1 headline, 2 anonymity line, 3 three rating scales (1 to 5, labelled low and high at the ends), 4 Submit button. On a phone each scale is a full-width row.",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 session title, 2 one-line scope, 3 numbered outcomes, 4 one closing line. No graphic. On a phone the outcomes stack under the title.",
           "graphics": [],
-          "hasPrimitive": true
+          "hasPrimitive": false
         },
         {
           "id": "S1-T1-02",
           "topicId": "S1.T1",
-          "navLabel": "Starting point: five statements",
+          "navLabel": "Starting ratings and statements",
           "interactionType": "diagnostic_poll",
           "interactive": true,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: interaction\nregions: 1 headline, 2 one-line anonymity note, 3 five statements each with a True / False toggle, 4 Submit button, 5 results panel (hidden until submit). Statements stay in order. On a phone each statement is a full-width row with large toggles.",
+          "durationMin": 5.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: interaction\nregions: 1 headline, 2 three rating scales, 3 five statements with True and False toggles, 4 Submit button, 5 after submit: a waiting message. Answers to the statements are not shown here. Mobile: one item per screen height, Submit pinned at the bottom.",
           "graphics": [],
           "hasPrimitive": true
         },
         {
           "id": "S1-T2-01",
           "topicId": "S1.T2",
-          "navLabel": "What an assistant is",
+          "navLabel": "Software before late 2022",
           "interactionType": "mental_model_explainer",
           "interactive": false,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then full-graphic\nregions: 1 headline (emphasised), 2 one-sentence definition, 3 two-item term list, 4 diagram with caption. Reading order top to bottom. On a phone the diagram sits below the list at full width and the arrows turn vertical.",
-          "graphics": [
-            "prompt-model-reply"
-          ],
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline, 2 five numbered examples, 3 one-line summary in bold, 4 closing line. No graphic. The numbered list carries the content.",
+          "graphics": [],
           "hasPrimitive": false
         },
         {
           "id": "S1-T2-02",
           "topicId": "S1.T2",
-          "navLabel": "How it works",
-          "interactionType": "mental_model_explainer",
+          "navLabel": "A rough note and a polished reply",
+          "interactionType": "anatomy_breakdown",
           "interactive": false,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then table\nregions: 1 headline, 2 one-sentence mechanism, 3 two-row table, 4 caption. The rows appear one at a time on the stage; on a phone both rows show at once.",
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: full-graphic\nregions: 1 headline, 2 chat example with highlighted phrases, 3 question below the graphic. Emphasis on the chat. The phrases are buttons; each opens a one-line note.",
           "graphics": [
-            "next-text"
+            "chat-reply"
           ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T2-03",
           "topicId": "S1.T2",
-          "navLabel": "Plausible text, not a lookup",
-          "interactionType": "mental_model_explainer",
-          "interactive": false,
-          "durationMin": 2.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body\nregions: 1 headline (emphasised), 2 framing line in a callout. Short screen; no graphic.",
-          "graphics": [],
-          "hasPrimitive": false
-        },
-        {
-          "id": "S1-T2-04",
-          "topicId": "S1.T2",
-          "navLabel": "Hallucination",
-          "interactionType": "failure_mode_case",
-          "interactive": false,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body\nregions: 1 headline, 2 definition card, 3 attributed quotation panel with the source label. Reading order top to bottom.",
-          "graphics": [],
-          "hasPrimitive": false
-        },
-        {
-          "id": "S1-T2-05",
-          "topicId": "S1.T2",
-          "navLabel": "An invented answer",
-          "interactionType": "failure_mode_case",
-          "interactive": false,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: full-graphic\nregions: 1 headline with the constructed label, 2 chat transcript, 3 callout lines on the invented parts (appear after a pause), 4 one-sentence takeaway.",
-          "graphics": [
-            "invented-chat"
-          ],
-          "hasPrimitive": false
-        },
-        {
-          "id": "S1-T2-06",
-          "topicId": "S1.T2",
-          "navLabel": "With a document supplied",
-          "interactionType": "failure_mode_case",
-          "interactive": false,
-          "durationMin": 2.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then two figure cards\nregions: 1 headline, 2 two figure cards side by side (stacked on a phone), 3 rule card (emphasised).",
-          "graphics": [
-            "vectara"
-          ],
-          "hasPrimitive": false
-        },
-        {
-          "id": "S1-T2-07",
-          "topicId": "S1.T2",
-          "navLabel": "Four tools compared",
+          "navLabel": "From a score to words",
           "interactionType": "side_by_side_contrast",
           "interactive": false,
-          "durationMin": 4.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: table\nregions: 1 headline, 2 four-row comparison table. Rows are read in order; a phone shows the rows as stacked cards.",
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: table\nregions: 1 headline, 2 two-column table, 3 closing line in bold. No other graphic.",
           "graphics": [
-            "four-tools"
+            "before-after"
           ],
           "hasPrimitive": false
-        },
-        {
-          "id": "S1-T2-08",
-          "topicId": "S1.T2",
-          "navLabel": "AI search with sources",
-          "interactionType": "side_by_side_contrast",
-          "interactive": false,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then two figure cards\nregions: 1 headline, 2 two figure cards each with its source label, 3 rule card (emphasised).",
-          "graphics": [
-            "audits"
-          ],
-          "hasPrimitive": false
-        },
-        {
-          "id": "S1-T2-09",
-          "topicId": "S1.T2",
-          "navLabel": "Spot the flaw: cited answer",
-          "interactionType": "spot_the_flaw",
-          "interactive": true,
-          "durationMin": 5.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: interaction\nregions: 1 headline, 2 excerpt panel (quoted, shaded), 3 answer with three numbered statements, 4 toggles per statement, 5 Check button, 6 feedback area under each statement after Check, 7 group result bar. On a phone the excerpt stays pinned above the statements.",
-          "graphics": [],
-          "hasPrimitive": true
         },
         {
           "id": "S1-T3-01",
           "topicId": "S1.T3",
-          "navLabel": "The working loop",
-          "interactionType": "guided_walkthrough",
-          "interactive": false,
+          "navLabel": "Vote: which tools are AI",
+          "interactionType": "diagnostic_poll",
+          "interactive": true,
           "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then full-graphic\nregions: 1 headline, 2 loop diagram in four plain verbs, 3 one line on the repeat, 4 caption with the framework names in small type. On a phone the loop is a vertical list with a return arrow.",
-          "graphics": [
-            "loop"
-          ],
-          "hasPrimitive": false
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: interaction\nregions: 1 headline, 2 six tools with three-way choice, 3 Submit button, 4 after submit: a waiting message. Mobile: one tool per screen height.",
+          "graphics": [],
+          "hasPrimitive": true
         },
         {
           "id": "S1-T3-02",
           "topicId": "S1.T3",
-          "navLabel": "One task through the loop",
-          "interactionType": "guided_walkthrough",
+          "navLabel": "A widely used definition",
+          "interactionType": "mental_model_explainer",
           "interactive": false,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then table\nregions: 1 headline, 2 four-row table, one row per step with what is done on this task, 3 constructed label. Rows appear one at a time on the stage.",
-          "graphics": [
-            "mini-example"
-          ],
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline, 2 quoted definition, 3 one sentence on autonomy and adaptiveness, 4 bridge line. No graphic.",
+          "graphics": [],
           "hasPrimitive": false
         },
         {
           "id": "S1-T3-03",
           "topicId": "S1.T3",
-          "navLabel": "One page to keep",
-          "interactionType": "guided_walkthrough",
+          "navLabel": "Three kinds of tools",
+          "interactionType": "mental_model_explainer",
           "interactive": false,
-          "durationMin": 1.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body\nregions: 1 headline, 2 three-term glossary, 3 note on later terms, 4 save control. The saved page holds the loop diagram, the worked example table and this glossary.",
-          "graphics": [],
+          "durationMin": 3.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: full-graphic\nregions: 1 headline, 2 three cards, 3 closing line. The cards are selectable and list the tools from the vote. Mobile: cards stack.",
+          "graphics": [
+            "three-kinds"
+          ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T3-04",
           "topicId": "S1.T3",
-          "navLabel": "Three quick checks",
-          "interactionType": "guided_walkthrough",
+          "navLabel": "Rules and learned patterns",
+          "interactionType": "side_by_side_contrast",
           "interactive": false,
           "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body\nregions: 1 headline, 2 three numbered cards in order. On a phone the cards stack.",
-          "graphics": [],
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: table\nregions: 1 headline, 2 two-column table, 3 three defined terms in order of use. Terms are in bold at the point of definition.",
+          "graphics": [
+            "rules-vs-learning"
+          ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T3-05",
           "topicId": "S1.T3",
-          "navLabel": "Match risk to check",
-          "interactionType": "compare_and_rank",
-          "interactive": true,
+          "navLabel": "A score predicts, an assistant writes",
+          "interactionType": "side_by_side_contrast",
+          "interactive": false,
+          "durationMin": 3.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: table\nregions: 1 headline in bold, 2 two-column table, 3 two defined terms. The headline is the line the trainer repeats.",
+          "graphics": [
+            "predict-vs-generate"
+          ],
+          "hasPrimitive": false
+        },
+        {
+          "id": "S1-T3-06",
+          "topicId": "S1.T3",
+          "navLabel": "A chatbot is the surface",
+          "interactionType": "mental_model_explainer",
+          "interactive": false,
           "durationMin": 2.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: interaction\nregions: 1 headline, 2 three risks each with a three-choice selector, 3 button, 4 feedback under each risk after the button, 5 group result bar. On a phone each risk is a full-width row.",
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: full-graphic\nregions: 1 headline, 2 one diagram, 3 one example sentence. Diagram reads left to right.",
+          "graphics": [
+            "chatbot-surface"
+          ],
+          "hasPrimitive": false
+        },
+        {
+          "id": "S1-T3-07",
+          "topicId": "S1.T3",
+          "navLabel": "AI already in the working day",
+          "interactionType": "faq_or_objection_drill",
+          "interactive": false,
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline, 2 four examples in one paragraph, 3 bold closing line, 4 reference to statement 5. No graphic.",
           "graphics": [],
-          "hasPrimitive": true
+          "hasPrimitive": false
         },
         {
           "id": "S1-T4-01",
           "topicId": "S1.T4",
-          "navLabel": "Five parts of a request",
-          "interactionType": "anatomy_breakdown",
+          "navLabel": "The suggestion bar",
+          "interactionType": "mental_model_explainer",
           "interactive": false,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then table\nregions: 1 headline, 2 five-row table (part, what it does), 3 source line. Leave out prompt tricks and long templates.",
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: table\nregions: 1 headline, 2 two-column table, 3 closing line. No other graphic.",
           "graphics": [
-            "five-parts"
+            "suggestion-bar"
           ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T4-02",
           "topicId": "S1.T4",
-          "navLabel": "A labelled example",
-          "interactionType": "anatomy_breakdown",
+          "navLabel": "Tokens",
+          "interactionType": "mental_model_explainer",
           "interactive": false,
           "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then full-graphic\nregions: 1 headline, 2 the request as a labelled block, each part tinted, 3 constructed label. On a phone the labels sit above each line.",
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: full-graphic\nregions: 1 headline, 2 token view with an editable sentence and a count, 3 two lines of teaching text. The view is the focus. Mobile: the sentence box sits above the cut.",
           "graphics": [
-            "labelled-request"
+            "token-cut"
           ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T4-03",
           "topicId": "S1.T4",
-          "navLabel": "A weak request",
-          "interactionType": "side_by_side_contrast",
-          "interactive": false,
+          "navLabel": "Predict the ending",
+          "interactionType": "diagnostic_poll",
+          "interactive": true,
           "durationMin": 2.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body\nregions: 1 headline, 2 sample email, 3 weak request, 4 expected effect in a shaded box. Names and numbers are placeholders.",
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: interaction\nregions: 1 headline with a blank, 2 four endings as options, 3 Submit button. Mobile: options stack.",
           "graphics": [],
-          "hasPrimitive": false
+          "hasPrimitive": true
         },
         {
           "id": "S1-T4-04",
           "topicId": "S1.T4",
-          "navLabel": "The strong request",
-          "interactionType": "side_by_side_contrast",
+          "navLabel": "Pick, add, repeat",
+          "interactionType": "mental_model_explainer",
           "interactive": false,
           "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then table\nregions: 1 headline, 2 expected effect line, 3 five-row table of what each part changed. Refers back to the labelled example.",
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: full-graphic\nregions: 1 headline, 2 schematic bar chart, 3 four numbered steps, 4 caution line. The word schematic appears in the chart title.",
           "graphics": [
-            "part-effects"
+            "next-token"
           ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T4-05",
           "topicId": "S1.T4",
-          "navLabel": "Parts for a document",
-          "interactionType": "guided_walkthrough",
+          "navLabel": "Large and small language models",
+          "interactionType": "side_by_side_contrast",
           "interactive": false,
-          "durationMin": 1.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body\nregions: 1 headline, 2 one line. Short screen; no graphic.",
-          "graphics": [],
+          "durationMin": 3.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: table\nregions: 1 two bold definitions, 2 two-column table, 3 closing line in bold. No other graphic.",
+          "graphics": [
+            "large-small"
+          ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T4-06",
           "topicId": "S1.T4",
-          "navLabel": "Two objections",
-          "interactionType": "faq_or_objection_drill",
+          "navLabel": "Plausible, not checked",
+          "interactionType": "failure_mode_case",
           "interactive": false,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: two-column\nregions: 1 headline, 2 two cards, each with the objection in quotes and the answer below. On a phone the cards stack.",
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 two short paragraphs, 3 reference to statement 2. No graphic.",
           "graphics": [],
           "hasPrimitive": false
         },
         {
           "id": "S1-T4-07",
           "topicId": "S1.T4",
-          "navLabel": "Rewrite a weak request",
-          "interactionType": "before_after_rewrite",
-          "interactive": true,
-          "durationMin": 5.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: interaction\nregions: 1 headline, 2 sample email (quoted), 3 weak request, 4 rewrite text box, 5 five checkboxes, 6 compare button, 7 model answer panel (hidden until compare), 8 group result bar. Names and numbers in the sample are placeholders. On a phone the model answer opens below the box.",
+          "navLabel": "Different answers each time",
+          "interactionType": "mental_model_explainer",
+          "interactive": false,
+          "durationMin": 1.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 one line, 3 reference to statement 4. No graphic.",
           "graphics": [],
-          "hasPrimitive": true
+          "hasPrimitive": false
         },
         {
           "id": "S1-T5-01",
           "topicId": "S1.T5",
-          "navLabel": "What it can do with text",
-          "interactionType": "mental_model_explainer",
+          "navLabel": "Assistant, model and provider",
+          "interactionType": "side_by_side_contrast",
           "interactive": false,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then full-graphic\nregions: 1 headline, 2 five verbs as a row of chips, 3 before and after screenshot mock, 4 source line. Constructed example.",
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: table\nregions: 1 headline with three defined terms, 2 table of three providers by three tiers, 3 two closing lines, 4 date line. The date line stays visible.",
           "graphics": [
-            "tone-rewrite"
+            "providers"
           ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T5-02",
           "topicId": "S1.T5",
-          "navLabel": "Further capabilities",
+          "navLabel": "What the model sees",
           "interactionType": "mental_model_explainer",
           "interactive": false,
           "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then table and screenshot mock\nregions: 1 headline, 2 two-row capabilities table, 3 preview heading, 4 screenshot mock of a document question and answer, 5 constructed label.",
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: full-graphic\nregions: 1 headline, 2 context window with a switch per file, 3 three defined terms. The sizes in the window are an illustration and are labelled as such.",
           "graphics": [
-            "capabilities",
-            "doc-preview"
+            "context-window"
           ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T5-03",
           "topicId": "S1.T5",
-          "navLabel": "What it can see",
-          "interactionType": "anatomy_breakdown",
+          "navLabel": "Limits of the window",
+          "interactionType": "mental_model_explainer",
           "interactive": false,
-          "durationMin": 4.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body, then full-graphic\nregions: 1 headline, 2 diagram with a box of what it sees and a box of what it does not, 3 three lines of text beneath.",
-          "graphics": [
-            "can-see"
-          ],
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline, 2 four numbered units with bold labels. No graphic.",
+          "graphics": [],
           "hasPrimitive": false
         },
         {
           "id": "S1-T5-04",
           "topicId": "S1.T5",
-          "navLabel": "Getting started safely",
-          "interactionType": "guided_walkthrough",
+          "navLabel": "No lookup unless connected",
+          "interactionType": "failure_mode_case",
           "interactive": false,
-          "durationMin": 4.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body\nregions: 1 headline, 2 four numbered steps, 3 footer line. Steps appear one at a time on the stage.",
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 company rules example, 3 connected sources in bold, 4 reference to statements 1 and 3. No graphic.",
+          "graphics": [],
+          "hasPrimitive": false
+        },
+        {
+          "id": "S1-T5-05",
+          "topicId": "S1.T5",
+          "navLabel": "Hallucination",
+          "interactionType": "failure_mode_case",
+          "interactive": false,
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 two reasons in a short paragraph, 3 one example. No graphic.",
+          "graphics": [],
+          "hasPrimitive": false
+        },
+        {
+          "id": "S1-T5-06",
+          "topicId": "S1.T5",
+          "navLabel": "Spot the unsupported statement",
+          "interactionType": "spot_the_flaw",
+          "interactive": true,
+          "durationMin": 6.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: interaction\nregions: 1 headline, 2 minutes in full, 3 five summary statements, each with Supported or Not supported and a confidence scale, 4 an open prompt on what is left out, 5 Submit button. After submit: the reveal links each statement to the source line.",
+          "graphics": [],
+          "hasPrimitive": true
+        },
+        {
+          "id": "S1-T5-07",
+          "topicId": "S1.T5",
+          "navLabel": "Showing steps is not proof",
+          "interactionType": "mental_model_explainer",
+          "interactive": false,
+          "durationMin": 1.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 one closing line. No graphic.",
           "graphics": [],
           "hasPrimitive": false
         },
         {
           "id": "S1-T6-01",
           "topicId": "S1.T6",
-          "navLabel": "Four worries answered",
-          "interactionType": "faq_or_objection_drill",
+          "navLabel": "It responds, then waits",
+          "interactionType": "mental_model_explainer",
           "interactive": false,
-          "durationMin": 4.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: table or four cards\nregions: 1 headline, 2 four cards, one per worry, the worry in quotes and the answer beneath. Cards appear one at a time on the stage.",
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 one short paragraph, 3 bridge line in bold. No graphic.",
           "graphics": [],
           "hasPrimitive": false
         },
         {
           "id": "S1-T6-02",
           "topicId": "S1.T6",
-          "navLabel": "Comfort may dip",
-          "interactionType": "faq_or_objection_drill",
+          "navLabel": "Agents work toward a goal",
+          "interactionType": "side_by_side_contrast",
           "interactive": false,
-          "durationMin": 1.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body\nregions: 1 headline, 2 two short lines, 3 reminder of the retake. No graphic.",
-          "graphics": [],
+          "durationMin": 3.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: table\nregions: 1 headline in bold, 2 two sentences, 3 two-column table, 4 defined term. No other graphic.",
+          "graphics": [
+            "responds-vs-works"
+          ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T6-03",
           "topicId": "S1.T6",
-          "navLabel": "What stays with the person",
+          "navLabel": "A scale of autonomy",
           "interactionType": "mental_model_explainer",
           "interactive": false,
-          "durationMin": 3.0,
-          "rev": "v3",
-          "status": "draft",
-          "layout": "template: title-body\nregions: 1 headline, 2 two-item list, 3 insurer panel with three attributed lines and source labels.",
-          "graphics": [],
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: full-graphic\nregions: 1 headline, 2 three-step scale left to right, 3 bold closing line, 4 attribution line.",
+          "graphics": [
+            "autonomy-scale"
+          ],
           "hasPrimitive": false
         },
         {
           "id": "S1-T6-04",
           "topicId": "S1.T6",
-          "navLabel": "What the session answered",
+          "navLabel": "Two moments",
+          "interactionType": "side_by_side_contrast",
+          "interactive": false,
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: full-graphic\nregions: 1 headline in bold, 2 two-column table, 3 closing line in bold. A short left-to-right arrow in the table header joins the two moments.",
+          "graphics": [
+            "two-moments"
+          ],
+          "hasPrimitive": false
+        },
+        {
+          "id": "S1-T6-05",
+          "topicId": "S1.T6",
+          "navLabel": "Place five cases on the scale",
+          "interactionType": "compare_and_rank",
+          "interactive": true,
+          "durationMin": 3.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: interaction\nregions: 1 headline, 2 scale legend, 3 five cases each with a three-way choice, 4 Check button, 5 after check: the key and where the person decides.",
+          "graphics": [],
+          "hasPrimitive": true
+        },
+        {
+          "id": "S1-T6-06",
+          "topicId": "S1.T6",
+          "navLabel": "What stays with the person",
           "interactionType": "mental_model_explainer",
           "interactive": false,
           "durationMin": 2.0,
           "rev": "v1",
-          "status": "draft",
-          "layout": "template: title-body\nregions: 1 headline, 2 five numbered lines, one per part, 3 closing line naming the next session. Lines appear one at a time on the stage.",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 bold principle, 3 labelled constructed example. No graphic.",
+          "graphics": [],
+          "hasPrimitive": false
+        },
+        {
+          "id": "S1-T6-07",
+          "topicId": "S1.T6",
+          "navLabel": "Overseeing an agent",
+          "interactionType": "guided_walkthrough",
+          "interactive": false,
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 three numbered questions with bold labels, 3 one worked example. No graphic.",
+          "graphics": [],
+          "hasPrimitive": false
+        },
+        {
+          "id": "S1-T6-08",
+          "topicId": "S1.T6",
+          "navLabel": "Why this matters in a working day",
+          "interactionType": "faq_or_objection_drill",
+          "interactive": false,
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 three short numbered decisions, 3 closing line in bold. No graphic.",
+          "graphics": [],
+          "hasPrimitive": false
+        },
+        {
+          "id": "S1-T7-01",
+          "topicId": "S1.T7",
+          "navLabel": "A suggestion, accepted or rejected",
+          "interactionType": "story_beat",
+          "interactive": false,
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 three short sentences, 3 closing line in bold. No graphic.",
+          "graphics": [],
+          "hasPrimitive": false
+        },
+        {
+          "id": "S1-T7-02",
+          "topicId": "S1.T7",
+          "navLabel": "The five statements, answered",
+          "interactionType": "debrief_and_synthesis",
+          "interactive": false,
+          "durationMin": 3.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: table\nregions: 1 headline in bold, 2 table of five statements with answer and part, 3 closing line. No new vote.",
+          "graphics": [
+            "five-answers"
+          ],
+          "hasPrimitive": false
+        },
+        {
+          "id": "S1-T7-03",
+          "topicId": "S1.T7",
+          "navLabel": "Ratings again",
+          "interactionType": "diagnostic_poll",
+          "interactive": true,
+          "durationMin": 1.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: interaction\nregions: 1 headline, 2 three rating scales, 3 Submit button, 4 after submit: the group's starting ratings beside the closing ones. Mobile: one scale per screen height.",
+          "graphics": [],
+          "hasPrimitive": true
+        },
+        {
+          "id": "S1-T7-04",
+          "topicId": "S1.T7",
+          "navLabel": "What Session 2 adds",
+          "interactionType": "story_beat",
+          "interactive": false,
+          "durationMin": 2.0,
+          "rev": "v1",
+          "status": "in_review",
+          "layout": "template: title-body\nregions: 1 headline in bold, 2 two short lines, 3 closing line. No graphic.",
           "graphics": [],
           "hasPrimitive": false
         }

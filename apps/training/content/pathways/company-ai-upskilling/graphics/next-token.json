@@ -1,0 +1,22 @@
+{
+  "kind": "bar_chart",
+  "title": "Likely endings (schematic, illustration only)",
+  "x": [
+    "booked",
+    "too small",
+    "painted",
+    "cold"
+  ],
+  "yLabel": "Relative likelihood (illustration)",
+  "yMin": 0.0,
+  "yMax": 100.0,
+  "values": [
+    45.0,
+    30.0,
+    14.0,
+    6.0
+  ],
+  "schematic": true,
+  "id": "next-token",
+  "alt": "A schematic bar chart of four possible endings to the sentence about the moved meeting. Booked 45, too small 30, painted 14, cold 6, on a relative scale. The values are an illustration, not measured values."
+}

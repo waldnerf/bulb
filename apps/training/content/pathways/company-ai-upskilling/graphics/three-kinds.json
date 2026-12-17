@@ -1,0 +1,31 @@
+{
+  "kind": "figure_cards",
+  "columns": [
+    "Kind",
+    "What it does",
+    "Output",
+    "Tools from the vote"
+  ],
+  "cards": [
+    {
+      "Kind": "Rules a person wrote",
+      "What it does": "Follows criteria written by hand",
+      "Output": "A yes or no, or a sorted list",
+      "Tools from the vote": "A spreadsheet formula; a spam filter with hand-written criteria"
+    },
+    {
+      "Kind": "Patterns learned from examples",
+      "What it does": "Learns from sample data, then applies the pattern to new input",
+      "Output": "A score, a ranking, a prediction or a suggestion",
+      "Tools from the vote": "A learning spam filter; a claims triage score; a suggestion bar; the ranking in a web search"
+    },
+    {
+      "Kind": "New content",
+      "What it does": "Produces text, images or other content that matches a request",
+      "Output": "A draft, a summary or an image",
+      "Tools from the vote": "A chat assistant"
+    }
+  ],
+  "id": "three-kinds",
+  "alt": "Three cards. Rules a person wrote follow criteria written by hand. Patterns learned from examples are applied to new input. New content is text or images produced to match a request. Each card lists tools from the vote."
+}

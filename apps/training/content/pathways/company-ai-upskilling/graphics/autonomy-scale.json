@@ -1,0 +1,39 @@
+{
+  "kind": "diagram",
+  "direction": "LR",
+  "groups": [],
+  "nodes": [
+    {
+      "id": "A",
+      "label": "Answers",
+      "detail": "the person reads the result",
+      "group": null
+    },
+    {
+      "id": "B",
+      "label": "Drafts and waits for approval",
+      "detail": "the person approves before it goes further",
+      "group": null
+    },
+    {
+      "id": "C",
+      "label": "Acts alone",
+      "detail": "the person sees the result afterwards",
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "A",
+      "to": "B",
+      "label": null
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "label": null
+    }
+  ],
+  "id": "autonomy-scale",
+  "alt": "A scale with three steps from left to right. Answers: the person reads the result. Drafts and waits for approval: the person approves before it goes further. Acts alone: the person sees the result afterwards."
+}

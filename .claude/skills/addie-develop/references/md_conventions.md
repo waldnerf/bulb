@@ -10,11 +10,13 @@ One fenced block per graphic, referenced in the Attendee View as `{{fig:<id>}}`:
 
 ```graphic
 id: next-word
-kind: diagram | table | chart | screenshot-mock | icon
+kind: diagram | table | chart | screenshot-mock | token-view | context-window | icon
 alt: text for a screen reader, one or two sentences
 labels: [exact label text, in order]
 source: mermaid | svg | markdown-table, followed by the source itself
 ```
+
+`token-view` and `context-window` are interactive components. Their `source` is YAML. `token-view`: `tokenizer`, `sample`, `editable`, `caption`. `context-window`: `windowLabel`, `windowSize`, `answerReserve`, `blocks` (each `id`, `label`, `tokens`, `on`, `optional`), `caption`.
 
 ## Interactions
 One fenced `interaction` block, YAML, under `### Interaction`. Common fields: `type` (a primitive name), `prompt`, `senses` (what is measured), `trainer_use` (what the trainer does with the result), `feedback: {mode: authored}`. Every option, item or flaw carries its own authored feedback.

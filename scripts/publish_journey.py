@@ -185,6 +185,22 @@ def build_graphic(g: dict, screen: str) -> tuple:
         spec = parse_mermaid_flow(src, gid)
     elif kind == "screenshot-mock":
         spec = parse_mock(src, g.get("labels") or [])
+    elif kind == "token-view":
+        d = load_yaml(src, f"{screen} token-view {gid}") or {}
+        for k in ("tokenizer", "sample"):
+            if not d.get(k):
+                raise PublishError(f"{screen}: token-view {gid}: missing '{k}'")
+        spec = {"kind": "token_view", "tokenizer": str(d["tokenizer"]), "sample": str(d["sample"]),
+                "editable": bool(d.get("editable", True)), "caption": d.get("caption")}
+    elif kind == "context-window":
+        d = load_yaml(src, f"{screen} context-window {gid}") or {}
+        if not d.get("blocks") or not d.get("windowSize"):
+            raise PublishError(f"{screen}: context-window {gid}: needs windowSize and blocks")
+        spec = {"kind": "context_window", "windowLabel": str(d.get("windowLabel", "Context window")),
+                "windowSize": d["windowSize"], "answerReserve": d.get("answerReserve", 0),
+                "blocks": [{"id": str(b["id"]), "label": str(b["label"]), "tokens": b["tokens"],
+                            "on": bool(b.get("on", True)), "optional": bool(b.get("optional", False))} for b in d["blocks"]],
+                "caption": d.get("caption")}
     elif kind == "chart":
         if src.lstrip().startswith("|"):
             head, rows = parse_table(src)

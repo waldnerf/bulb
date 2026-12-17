@@ -1,0 +1,41 @@
+{
+  "screenId": "S1-T5-06",
+  "type": "spot_the_flaw",
+  "prompt": "Mark each statement as supported or not supported by the minutes, and rate confidence from 1 to 5.",
+  "anonymous": true,
+  "confidence": {
+    "scale": [
+      1,
+      5
+    ]
+  },
+  "artifact": "The constructed meeting minutes (lines 1 to 4).",
+  "statements": [
+    {
+      "id": "f1",
+      "text": "The team agreed to move the launch from 14 April to 28 April because testing is not finished."
+    },
+    {
+      "id": "f2",
+      "text": "Maya will update the client by Friday."
+    },
+    {
+      "id": "f3",
+      "text": "The budget stays at 40,000."
+    },
+    {
+      "id": "f4",
+      "text": "Ben will send a revised plan to the client on Monday."
+    },
+    {
+      "id": "f5",
+      "text": "The next meeting is on Thursday."
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o1",
+      "prompt": "What did the summary leave out?"
+    }
+  ]
+}

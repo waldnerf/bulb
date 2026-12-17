@@ -1,0 +1,50 @@
+{
+  "kind": "diagram",
+  "direction": "LR",
+  "groups": [],
+  "nodes": [
+    {
+      "id": "A",
+      "label": "Chat window",
+      "detail": "what the user sees",
+      "group": null
+    },
+    {
+      "id": "B",
+      "label": "Scripted rules",
+      "detail": "fixed answers",
+      "group": null
+    },
+    {
+      "id": "C",
+      "label": "Generative AI",
+      "detail": "new text",
+      "group": null
+    },
+    {
+      "id": "D",
+      "label": "Both together",
+      "detail": "rules and generated text",
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "A",
+      "to": "B",
+      "label": null
+    },
+    {
+      "from": "A",
+      "to": "C",
+      "label": null
+    },
+    {
+      "from": "A",
+      "to": "D",
+      "label": null
+    }
+  ],
+  "id": "chatbot-surface",
+  "alt": "A chat window on the left. Three things can sit behind it: scripted rules, generative AI, or both together."
+}

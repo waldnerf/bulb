@@ -1,0 +1,70 @@
+{
+  "screenId": "S1-T3-01",
+  "type": "diagnostic_poll",
+  "prompt": "Which of these tools count as AI?",
+  "anonymous": true,
+  "reveal": "trainer_reveals",
+  "after_submit_text": "Submitted. The group's split is shown first, then the sorting.",
+  "items": [
+    {
+      "id": "v1",
+      "text": "An email spam filter",
+      "kind": "choice",
+      "options": [
+        "AI",
+        "Not AI",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "v2",
+      "text": "A web search",
+      "kind": "choice",
+      "options": [
+        "AI",
+        "Not AI",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "v3",
+      "text": "A spreadsheet formula",
+      "kind": "choice",
+      "options": [
+        "AI",
+        "Not AI",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "v4",
+      "text": "A claims triage score",
+      "kind": "choice",
+      "options": [
+        "AI",
+        "Not AI",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "v5",
+      "text": "A phone keyboard's suggestion bar",
+      "kind": "choice",
+      "options": [
+        "AI",
+        "Not AI",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "v6",
+      "text": "A chat assistant",
+      "kind": "choice",
+      "options": [
+        "AI",
+        "Not AI",
+        "Not sure"
+      ]
+    }
+  ]
+}

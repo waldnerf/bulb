@@ -4,7 +4,7 @@ step: 7
 step_name: visuals
 rev: v1
 status: in_review
-method_done: "steps 1-6; step 7 list drafted, token view and context window built in the app (2026-12-17), speaker notes added; owner review pending"
+method_done: "steps 1-7; token view and context window built in the app and wired into the publisher (2026-12-17); used in the Session 1 screens"
 inputs:
   - addie/02_narrative_s1.md
   - style/voice_and_style.md
@@ -34,7 +34,8 @@ Every visual is interactive in the app, never an SVG on its own. The app already
 
 1. **`token_view`**: an editable sentence, cut into chunks by OpenAI's public `o200k_base` tokenizer running in the browser, with the token and character count and a tap on any chunk to select it. The tokenizer loads only when a page with this view opens (about 1.1 MB compressed), so other pages stay light. Checked with the sample sentence: 16 tokens for 81 characters, and "subrogation" cuts into "Sub", "rog", "ation".
 2. **`context_window`**: one window bar, fixed blocks (standing instructions, the request), optional blocks the learner switches on (a policy document, a claim file), and a hatched share kept for the answer. When the blocks no longer fit, the bar turns red and the text says by how much. Sizes in the sample are made up and labelled as an illustration.
-3. **Still to check:** whether the app can show the starting and closing ratings side by side.
+3. **Publisher:** the `token-view` and `context-window` graphic kinds are now read from screen files (see the markdown conventions). Seven graphics plus six tables are used in Session 1.
+4. **Still to check:** whether the app can show the starting and closing ratings side by side.
 
 Samples for both are in `packages/content-schema/samples/` and pass the content check.
 

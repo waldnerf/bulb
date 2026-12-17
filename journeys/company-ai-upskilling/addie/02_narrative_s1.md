@@ -4,7 +4,7 @@ step: 5
 step_name: draft
 rev: v2
 status: draft
-method_done: "steps 1-5; v2 interaction pass kept in full by the owner; step 6 (owner opinion) in progress"
+method_done: "steps 1-7 and step 8; screens built (38 screens, 90 min); waiting for the owner's re-approval of the Session 1 table rows"
 inputs:
   - addie/02_concept_map_s1.md
   - addie/02_sequencing_s1.md
@@ -161,6 +161,7 @@ Considered and left out: a retrieval quiz at the end (re-asking the five stateme
 | 2026-12-17 | Token example words | Insurance terms in the token visual, by the owner. One insurance example in this part. |
 | 2026-12-17 | Pew figure and the Workday evidence for moment two | Dropped by the owner. The late-2022 marker is sourced to OpenAI's launch post (30 November 2022). |
 | 2026-12-17 | Moffatt v. Air Canada case | Left out of the told content. The decision pages (CanLII, BC Civil Resolution Tribunal) returned a script check to automated reads, so the text was not opened. |
+| 2026-12-17 | Opening and poll minutes | The opening screen (1 min, three outcomes) is new and the starting poll runs 5 min instead of 6. Interactions total 20 of 90 min (22%). |
 | 2026-12-17 | Baseline rating name | "Literacy" (how well the person can explain what generative AI is) replaces "worry" in the starting poll, chosen by the owner. The design table row still says "worry" and is rewritten at step 8. |
 
 ## Open points for the owner

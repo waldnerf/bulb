@@ -1,35 +1,71 @@
 {
   "screenId": "S1-T1-02",
   "type": "diagnostic_poll",
-  "prompt": "Mark each statement as true or false.",
+  "prompt": "Rate each item from 1 (low) to 5 (high), then mark each statement true or false.",
   "anonymous": true,
-  "reveal": "after_submit",
+  "reveal": "trainer_reveals",
+  "after_submit_text": "Submitted. The statements are answered later in the session, and the same ratings return at the end.",
   "items": [
     {
+      "id": "r1",
+      "text": "Confidence using an AI assistant at work",
+      "kind": "rating",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "r2",
+      "text": "Comfort using it",
+      "kind": "rating",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "r3",
+      "text": "Literacy: how well the person can explain what generative AI is",
+      "kind": "rating",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
       "id": "s1",
-      "text": "It browses the web to answer.",
+      "text": "An AI assistant looks facts up when it answers.",
       "kind": "true_false"
     },
     {
       "id": "s2",
-      "text": "It looks facts up like a database.",
+      "text": "A confident answer is usually a correct one.",
       "kind": "true_false"
     },
     {
       "id": "s3",
-      "text": "It knows the company's information.",
+      "text": "An assistant knows the company's rules and files.",
       "kind": "true_false"
     },
     {
       "id": "s4",
-      "text": "If it sounds sure, it is right.",
+      "text": "Asking the same question twice gives the same answer.",
       "kind": "true_false"
     },
     {
       "id": "s5",
-      "text": "It gives the same answer every time.",
+      "text": "AI is a new technology that arrived with chat assistants.",
       "kind": "true_false"
     }
-  ],
-  "after_submit_text": "Thanks. Each statement is explained in the next topics."
+  ]
 }
