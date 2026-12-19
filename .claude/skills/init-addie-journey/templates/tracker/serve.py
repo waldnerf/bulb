@@ -54,8 +54,8 @@ PHASE_LEVELS = {
 }
 PHASE_BLURB = {
     "analyze": "The analysis file: topic, audience and its maturity, constraints, goals, learning need and hypotheses, objectives and the hand-off to design. Each element below is what the file records; the owner validates it.",
-    "design": "The blueprint per session (goal, skills, outcomes, assessment, topics, hands-on mix) and the method trail behind it: concept map, benchmark, evidence, sequencing and angle, narrative with page list, the owner's opinion, visuals.",
-    "develop": "The screens, checked against the approved page list: attendee text, interactions, graphics on the audience side; speaker notes, engagement figures, deep dives and sources on the trainer side.",
+    "design": "Decided in this order: the research brief, then the course structure (sessions, titles, goals, budgets), then for each session its frame (goal, skills, outcomes, assessment), the method trail (concept map to visuals) and last the blueprint rows. A session waits until the structure is validated.",
+    "develop": "Built from the approved blueprint rows, in order: page list, screens, attendee text, then interactions, graphics and the trainer screen. The screens, checked against the approved page list: attendee text, interactions, graphics on the audience side; speaker notes, engagement figures, deep dives and sources on the trainer side.",
     "implement": "What is released to learners: screens approved for delivery, pages and interactions published in the training app, the run sheet for the trainer.",
     "evaluate": "What is learned from delivery: evaluation notes, the recalibration thresholds, the simulated panel read, and the real signals a live session will add.",
 }
@@ -254,6 +254,51 @@ class Elements:
             self._vals = {r.get("vref"): r for r in S.read_jsonl(self.j / "reviews" / "validations.jsonl")}
         return self._vals
 
+    def graph(self):
+        if getattr(self, "_graph", None) is None:
+            g = {}
+            for k in ("analyze", "design", "develop", "implement", "evaluate"):
+                for e in getattr(self, f"{k}_elements")():
+                    g[e["id"]] = e
+            self._graph = g
+        return self._graph
+
+    def needs_of(self, vref):
+        """The hierarchy: what must be validated before this element can be. Mirrors the order of the skills."""
+        p, g = vref.split(":"), self.graph()
+        ph = p[0]
+        if ph == "analyze":
+            ch = {"problem": ["audience", "constraints", "goals"], "gaps": ["problem"], "needs": ["gaps"], "topics": ["gaps"], "bundling": ["gaps"],
+                  "objectives": ["needs", "topics", "bundling"], "handoff": ["objectives"]}
+            return [f"analyze:{k}" for k in ch.get(p[1], [])]
+        if ph == "design":
+            if p[1] == "journey":
+                return {"research": ["analyze:objectives", "analyze:handoff"], "direction": ["design:journey:research"],
+                        "structure": ["design:journey:direction"]}.get(p[2], [])
+            sid = p[1]
+            seq = ["goal", "skills", "outcomes", "assessment"] + [f"step{n}" for n in range(1, 8)] + ["topics", "mix"]
+            if p[2] == "goal":
+                return ["design:journey:structure"]
+            return [f"design:{sid}:{seq[seq.index(p[2]) - 1]}"] if p[2] in seq else []
+        if ph == "develop":
+            sid = p[1]
+            ch = {"pagelist": [f"design:{sid}:topics"], "screens": [f"develop:{sid}:pagelist"], "attendee": [f"develop:{sid}:screens"],
+                  "interactions": [f"develop:{sid}:attendee"], "graphics": [f"develop:{sid}:attendee"], "script": [f"develop:{sid}:attendee"],
+                  "kpis": [f"develop:{sid}:script"], "deepdive": [f"develop:{sid}:script"], "sources": [f"develop:{sid}:deepdive"]}
+            return ch.get(p[2], [])
+        if ph == "implement":
+            if p[1] == "journey":
+                return []
+            sid = p[1]
+            if p[2] == "approved":
+                return [v for v in g if v.startswith(f"develop:{sid}:") and not v.endswith(":legacy")]
+            return {"pages": [f"implement:{sid}:approved"], "interactions": [f"implement:{sid}:pages"], "runsheet": [f"implement:{sid}:pages"]}.get(p[2], [])
+        if ph == "evaluate":
+            if p[1] == "journey" or p[2] == "panel":
+                return []
+            return [f"implement:{p[1]}:runsheet"]
+        return []
+
     def element(self, vref, group, label, summary="", text="", base="review", source="", session=None, hint="", note="", hash_src=None):
         e = {"id": vref, "group": group, "label": label, "summary": summary, "source": source, "session": session, "hint": hint}
         if not str(text).strip() and not summary:
@@ -369,47 +414,86 @@ class Elements:
 
     # --- Design: the blueprint output per session, then the method trail
     def design_elements(self):
-        out, G1, G2 = [], "Session design (blueprint)", "Method trail"
+        """Design in the order of the skill: research, then the course structure, then each session (frame, method trail, blueprint rows)."""
+        GR, GS = "Research", "Course structure (decided before any session content)"
+        GF, GT, GB = "Session frame (backward design)", "Method trail, steps 1 to 7", "Blueprint rows (step 8, written from the agreed page list)"
         cov = self.kb().get("coverage") or {}
+        dopt = self.text("addie/02_design_options.md") or ""
+        dbody = fm_split(dopt)[1] if dopt else ""
+        dsecs = sections_of(dbody)
+        J = []
+        rk, rv = next(((k, v) for k, v in dsecs.items() if re.search(r"design research brief", k, re.I)), (None, ""))
+        nf = len(re.findall(r"^\s*(?:[-*]|\d+\.)\s+\*\*", (sections_of(rv, 3).get("Findings and what they mean for structure", "") if rv else ""), re.M))
+        J.append(self.element("design:journey:research", GR, "Design research brief",
+                              clip(next((ln for ln in rv.splitlines() if ln.strip() and not ln.startswith(("#", "|"))), ""), 200) if rv else "", rv, "review",
+                              "addie/02_design_options.md", None, "Needs mapped to core topics, structure evidence and assessment evidence, each with a so-what for structure."))
+        if cov:
+            sess = cov.get("sessions") or {}
+            pcts = [s.get("readiness_pct") for s in sess.values() if s.get("readiness_pct") is not None]
+            avg = round(sum(pcts) / len(pcts)) if pcts else 0
+            gaps = [g for g in cov.get("gaps", []) or [] if g.get("design_changing") and g.get("status") != "closed"]
+            J.append(self.element("design:journey:kb", GR, "Knowledge base readiness", f"{avg}% ready on average; {len(gaps)} open gaps could change the design",
+                                  md_table(["Session", "Readiness %"], [[k, v.get("readiness_pct")] for k, v in sess.items()]) +
+                                  "\n\nOpen the knowledge base coverage under All content for the topic-by-topic view.", "review" if avg >= 70 else "draft", "kb/coverage.yaml"))
+        i = dbody.find("## Course Structure Variants")
+        dirn = dbody[i:] if i >= 0 else ""
+        chosen = next((ln.lstrip("# ").strip() for ln in dirn.splitlines() if re.search(r"chosen", ln, re.I) and ln.startswith("#")), "")
+        J.append(self.element("design:journey:direction", GS, "Course structure variants and the chosen one", clip(chosen, 200), dirn, "review",
+                              "addie/02_design_options.md", None, "Three variants (title, goal, topics taught, skills per session), the recommendation and the owner's choice."))
+        rows, tot = [], 0
+        for ses in self.sessions:
+            tp, _ = self.bp_session(ses["id"])
+            first = tp[0] if tp else {}
+            names = "; ".join(str(r.get("topic_name", "")) for r in tp)
+            rows.append([ses["id"], ses["title"], clip(str(first.get("session_goal", "")).strip(), 160), names, ses["budget"]])
+            tot += int(float(ses["budget"] or 0))
+        J.append(self.element("design:journey:structure", GS, "Session structure: titles, order, goals, budgets",
+                              f"{len(rows)} sessions, {tot} min in total. Sessions are fixed here before their content is decided.",
+                              md_table(["Session", "Title", "Goal", "Topics taught", "Budget (min)"], rows) if rows else "", "review",
+                              "journey.yaml", None, "Session count, titles, order, learning goal and minutes for each session."))
+        out = list(J)
         for ses in self.sessions:
             sid = ses["id"]
             topics, prims = self.bp_session(sid)
             first = topics[0] if topics else {}
             sts = [st_from_status(r.get("status")) for r in topics]
             base = "done" if topics and all(x == "done" for x in sts) else ("stale" if "stale" in sts else ("review" if "review" in sts else "draft"))
+            trail_states = [self.step_state(sid, n)[0] for n in range(1, 8)]
+            rbase = "legacy" if all(x == "todo" for x in trail_states) else base
             note = "blueprint rows approved"
             src = "addie/02_blueprint.xlsx"
-            def add(key, label, summary, text, hint, g=G1, b=None, source=src, hs=None):
-                out.append(self.element(f"design:{sid}:{key}", g, label, summary, text, b or base, source, sid, hint, note, hs))
+            frame, trail, rowsl = [], [], []
+            def add(lst, key, label, summary, text, hint, g, b=None):
+                lst.append(self.element(f"design:{sid}:{key}", g, label, summary, text, b or base, src, sid, hint, note))
             goal, fmt = str(first.get("session_goal", "")).strip(), str(first.get("session_format", "")).strip()
-            add("goal", "Goal and format", clip(goal, 200), f"**Goal:** {goal}\n\n**Format:** {fmt}\n\n**Budget:** {ses['budget']} min." if goal else "",
-                "One sentence on what learners can do afterwards, and the format (content-led or exercise-led).")
+            add(frame, "goal", "Goal and format", clip(goal, 200), f"**Goal:** {goal}\n\n**Format:** {fmt}\n\n**Budget:** {ses['budget']} min." if goal else "",
+                "One sentence on what learners can do afterwards, and the format (content-led or exercise-led).", GF)
             for key, col, label, hint in (("skills", "new_skills", "New skills", "Skills learners gain, as verbs."),
                                           ("outcomes", "learning_outcomes", "Learning outcomes", "Observable evidence for each skill."),
                                           ("assessment", "assessment_plan", "Assessment plan", "How the outcomes are checked in the session.")):
                 v = str(first.get(col, "")).strip()
-                add(key, label, clip(v, 200), v, hint)
-            tot = sum(int(float(r.get("topic_duration_min") or 0)) for r in topics)
-            rows = [[r.get("topic_id"), r.get("topic_name"), r.get("topic_duration_min"), r.get("hands_on_type"), r.get("status")] for r in topics]
-            add("topics", "Topics and minutes", f"{len(topics)} topics, {tot} of {ses['budget']} min" if topics else "",
-                md_table(["Topic", "Name", "Min", "Hands-on type", "Status"], rows) if topics else "", "Topics with minutes that add up to the session budget.")
+                add(frame, key, label, clip(v, 200), v, hint, GF)
+            tt = sum(int(float(r.get("topic_duration_min") or 0)) for r in topics)
+            trs = [[r.get("topic_id"), r.get("topic_name"), r.get("topic_duration_min"), r.get("hands_on_type"), r.get("status")] for r in topics]
+            add(rowsl, "topics", "Topics and minutes", f"{len(topics)} topics, {tt} of {ses['budget']} min" if topics else "",
+                md_table(["Topic", "Name", "Min", "Hands-on type", "Status"], trs) if topics else "", "Topics with minutes that add up to the session budget.", GB, rbase)
             ho = sum(int(float(r.get("primitive_duration_min") or 0)) for r in prims if str(r.get("primitive_mode", "")) == "hands_on")
             n_ho = sum(1 for r in prims if str(r.get("primitive_mode", "")) == "hands_on")
-            add("mix", "Hands-on and hands-off mix", f"{ho} of {tot} min hands-on ({round(100 * ho / tot) if tot else 0}%), {n_ho} interactions" if prims else "",
+            add(rowsl, "mix", "Hands-on and hands-off mix", f"{ho} of {tt} min hands-on ({round(100 * ho / tt) if tt else 0}%), {n_ho} interactions" if prims else "",
                 md_table(["Topic", "Primitive", "Mode", "Min"], [[r.get("topic_id"), r.get("primitive"), r.get("primitive_mode"), r.get("primitive_duration_min")] for r in prims]) if prims else "",
-                "One row per page with its mode and minutes; interactions are short consolidation moments.")
+                "One row per page with its mode and minutes; interactions are short consolidation moments.", GB, rbase)
             for n in range(1, 8):
                 label = STEPS[n - 1][1]
                 st, files = self.step_state(sid, n)
                 vref = f"design:{sid}:step{n}"
                 if st == "todo":
-                    out.append(self.element(vref, G2, f"{n}. {label}", "", "", session=sid, hint=f"Step {n} of the design method for this session has not been written."))
+                    trail.append(self.element(vref, GT, f"{n}. {label}", "", "", session=sid, hint=f"Step {n} of the design method for this session has not been written."))
                     continue
                 if n == 6:
                     vs = self.view_sum(f"s6:{sid}")
                     nr = f"addie/02_narrative_{sid.lower()}.md"
-                    out.append(self.element(vref, G2, f"{n}. {label}", "Page list shown to the owner; the go is the status of the narrative file.", vs.get("text", ""),
-                                            "done" if self.fm(nr)[0].get("status") == "approved" else "review", nr, sid, "", "narrative approved", h(self.fm(nr)[0].get("status", ""))))
+                    trail.append(self.element(vref, GT, f"{n}. {label}", "Page list shown to the owner; the go is the status of the narrative file.", vs.get("text", ""),
+                                              "done" if self.fm(nr)[0].get("status") == "approved" else "review", nr, sid, "", "narrative approved", h(self.fm(nr)[0].get("status", ""))))
                     continue
                 texts = [fm_split(self.text(f) or "")[1] for f in files]
                 fmeta = [self.fm(f)[0] for f in files]
@@ -417,27 +501,9 @@ class Elements:
                 lead = next((ln for ln in texts[0].splitlines() if ln.strip() and not ln.startswith(("#", "|", "-", "```"))), "")
                 summ = (f"{len(self.pages(sid))} pages, {sum(int(float(p['min'])) for p in self.pages(sid))} min. " if n == 5 and self.pages(sid) else "") + \
                        clip(lead, 150) + " (" + ", ".join(str(m.get("status", "draft")).replace("_", " ") for m in fmeta) + ")"
-                out.append(self.element(vref, G2, f"{n}. {label}", summ, "\n\n---\n\n".join(texts)[:60000], b, files[0], sid, "", "file approved",
-                                        h("".join(texts))))
-        J = "Journey design"
-        tb = [[s["id"], s["title"], s["budget"]] for s in self.sessions]
-        allb = [st_from_status(r.get("status")) for r in self.blueprint() if str(r.get("row_type", "")) != "primitive"]
-        out.append(self.element("design:journey:structure", J, "Session structure", f"{len(tb)} sessions, {sum(int(float(x[2] or 0)) for x in tb)} min in total",
-                                md_table(["Session", "Title", "Budget (min)"], tb), "done" if allb and all(x == "done" for x in allb) else "review",
-                                "journey.yaml", None, "", "all blueprint rows approved"))
-        dopt = self.text("addie/02_design_options.md")
-        out.append(self.element("design:journey:direction", J, "Design direction and decisions",
-                                clip(next((ln for ln in (dopt or "").splitlines() if re.search(r"chosen|decision", ln, re.I) and not ln.startswith(("#", "|"))),
-                                          next((ln for ln in (dopt or "").splitlines() if ln.strip() and not ln.startswith(("#", "|"))), "Design options file")), 200) if dopt else "",
-                                dopt or "", "review", "addie/02_design_options.md", None, "Options considered, the one chosen and why."))
-        if cov:
-            sess = cov.get("sessions") or {}
-            pcts = [s.get("readiness_pct") for s in sess.values() if s.get("readiness_pct") is not None]
-            avg = round(sum(pcts) / len(pcts)) if pcts else 0
-            gaps = [g for g in cov.get("gaps", []) or [] if g.get("design_changing") and g.get("status") != "closed"]
-            out.append(self.element("design:journey:kb", J, "Knowledge base readiness", f"{avg}% ready on average; {len(gaps)} open gaps could change the design",
-                                    md_table(["Session", "Readiness %"], [[k, v.get("readiness_pct")] for k, v in sess.items()]) +
-                                    "\n\nOpen the knowledge base coverage under All content for the topic-by-topic view.", "review" if avg >= 70 else "draft", "kb/coverage.yaml"))
+                trail.append(self.element(vref, GT, f"{n}. {label}", summ, "\n\n---\n\n".join(texts)[:60000], b, files[0], sid, "", "file approved",
+                                          h("".join(texts))))
+            out += frame + trail + rowsl
         return out
 
     # --- Develop: screens against the page list, by section of the screen format
@@ -600,6 +666,7 @@ class Model(Elements):
         self._lin = {}
         self._els = {}
         self._vals = None
+        self._graph = None
 
     # --- files
     def text(self, rel: str):
@@ -979,14 +1046,25 @@ class Model(Elements):
 
     # --- common
     def phase(self, key, tree, discuss):
-        els = getattr(self, f"{key}_elements")()
+        g = self.graph()
+        els = [e for e in g.values() if e["id"].split(":")[0] == key]
+        ok = ("validated", "approved")
         for e in els:
             self._els[e["id"]] = e
+            nd = [n for n in self.needs_of(e["id"]) if n in g]
+            e["needs"], e["blocked"] = nd, None
+            if e["valid"] not in ok:
+                for n in nd:
+                    if g[n]["valid"] not in ok:
+                        e["blocked"] = {"id": n, "label": g[n]["label"], "phase": n.split(":")[0], "session": g[n].get("session")}
+                        break
         pub = [{k: v for k, v in e.items() if k != "text"} for e in els]
         pct = round(100 * sum(W[e["state"]] for e in els) / len(els)) if els else 0
         bys, counts = {}, {}
         for e in els:
             counts[e["valid"]] = counts.get(e["valid"], 0) + 1
+            if e.get("blocked"):
+                counts["waiting"] = counts.get("waiting", 0) + 1
             if e.get("session"):
                 bys.setdefault(e["session"], []).append(W[e["state"]])
         sess = {k: round(100 * sum(v) / len(v)) for k, v in bys.items()}
@@ -1314,6 +1392,8 @@ def make_handler(default: str, port: int):
                 e = model._els.get(vref)
                 if not e or e["valid"] in ("missing", "draft", "legacy", "earlier_method", "out_of_date"):
                     return self._send(400, {"error": "this element cannot be validated yet"})
+                if e.get("blocked"):
+                    return self._send(400, {"error": "Waiting on \u201c" + e["blocked"]["label"] + "\u201d. Validate that first."})
                 if e["hash"] != hs:
                     return self._send(409, {"error": "the content changed since it was shown; reload and read it again"})
                 import datetime

@@ -83,7 +83,7 @@ iframe.pub{width:100%;height:520px;border:1px solid var(--line);border-radius:8p
 .erow{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;cursor:pointer}.erow:hover{background:var(--sub)}.erow.sel{background:var(--blueb)}.erow .dot{margin-top:6px}
 .erow .tl small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}.erow .tl small.hint{font-style:italic}.erow .tl>div{white-space:normal;font-weight:500}
 .vtag{flex:none;font-size:11px;border-radius:99px;padding:1px 8px;border:1px solid var(--line);color:var(--mut);white-space:nowrap;margin-top:2px}
-.v-validated,.v-approved{background:#e8f6ee;border-color:#bfe6cf;color:#116b3a}.v-to_validate{background:var(--blueb);border-color:#cfe1ff;color:var(--blued)}.v-changed,.v-out_of_date{background:#fdecec;border-color:#f8cfcf;color:#a4262c}.v-draft{background:#fff4de;border-color:#f6dfb0;color:#8a5a00}.v-earlier_method{background:#f1ecff;border-color:#ded3fb;color:#5b3fb0}
+.v-waiting{background:#f3f3f3;border-color:#dcdcdc;color:#6b6b6b;border-style:dashed}.v-validated,.v-approved{background:#e8f6ee;border-color:#bfe6cf;color:#116b3a}.v-to_validate{background:var(--blueb);border-color:#cfe1ff;color:var(--blued)}.v-changed,.v-out_of_date{background:#fdecec;border-color:#f8cfcf;color:#a4262c}.v-draft{background:#fff4de;border-color:#f6dfb0;color:#8a5a00}.v-earlier_method{background:#f1ecff;border-color:#ded3fb;color:#5b3fb0}
 .egrp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);padding:12px 8px 4px}.eh{font-weight:700;padding:6px 8px 0;font-size:13px}
 .shead{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--sub);border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0 2px;cursor:pointer}.shead .bar{max-width:70px}
 .prow{display:flex;gap:10px;padding:9px 8px;border-top:1px solid var(--line)}.prow:first-child{border-top:0}.prow .k{flex:none;width:86px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);padding-top:3px}.prow .t{flex:1;min-width:0}.prow .t button{background:none;border:0;padding:0;text-align:left;color:inherit}.prow .t button:hover{color:var(--blue)}
@@ -130,7 +130,7 @@ async function route(){
   renderNav();
   if(parts[2]){const k=parts[2];if(!ph||ph.key!=k||ph.slug!=cur.slug){ph=await api(`/api/p/${cur.slug}/phase/${k}`);ph.slug=cur.slug;selId=null;selEl=null;openSet=new Set();pt="elements";osess=new Set()}
    index();const s0=q.get("s")||(((cur.sessions.find(s=>(ph.session_pct[s.id]||0)>0)||{}).id)||"");if(s0){osess.add(s0);for(const id in NM){if(NM[id].session==s0)openSet.add(id)}}
-   return renderPhase()}
+   await renderPhase();const eq=q.get("e");if(eq&&EM[eq])showElem(eq);return}
   ph=null;return renderProject()}
  go("/")}
 window.addEventListener("hashchange",route);
@@ -164,13 +164,13 @@ function renderProject(){const p=cur;crumbs(["Projects","home"],[p.title]);
  <p>The owner validates an element on its page. The go is saved in <code>reviews/validations.jsonl</code> with a fingerprint of the content, so a later change asks for validation again. An element also counts as approved when its file says so, for example the Status line of the analysis.</p></div></details>`}
 
 /* ---------- phase ---------- */
-const VL={validated:"Validated",approved:"Approved in file",to_validate:"To validate",draft:"Draft",changed:"Changed since validation",out_of_date:"Out of date",earlier_method:"Earlier method",missing:"Not recorded"};
+const VL={validated:"Validated",approved:"Approved in file",to_validate:"To validate",draft:"Draft",changed:"Changed since validation",out_of_date:"Out of date",earlier_method:"Earlier method",missing:"Not recorded",waiting:"Waiting"};
 const LV={analyze:"analysis",design:"session",develop:"screen_plan",implement:"implement",evaluate:"evaluate"};
 let pt="elements",selEl=null,osess=new Set(),EM={};
 function index(){NM={};EM={};const walk=(a,par)=>a.forEach(n=>{n._par=par;NM[n.id]=n;if(n.children)walk(n.children,n.id)});walk(ph.tree,null);ph.elements.forEach(e=>EM[e.id]=e)}
 function tabs(){return `<div class="tabs">${cur.phases.map(x=>`<button class="tab ${ph&&ph.key==x.key?"on":""}" data-act="phase" data-slug="${esc(cur.slug)}" data-phase="${x.key}">${ring(x.pct,34,x.letter)}${esc(x.name)}</button>`).join("")}</div>`}
 function countsLine(){const c=ph.counts||{},tot=ph.elements.length,val=(c.validated||0)+(c.approved||0),tv=(c.to_validate||0)+(c.changed||0);
- return `<div class="cnt"><span><b>${val}</b> of ${tot} validated</span><span><b>${tv}</b> to validate</span>${c.draft?`<span><b>${c.draft}</b> draft</span>`:""}${c.earlier_method?`<span><b>${c.earlier_method}</b> earlier method</span>`:""}<span><b>${c.missing||0}</b> not recorded</span>${ph.stale?`<span class="chip red">${ph.stale} changed or out of date</span>`:""}</div>`}
+ return `<div class="cnt"><span><b>${val}</b> of ${tot} validated</span><span><b>${tv}</b> to validate</span>${c.draft?`<span><b>${c.draft}</b> draft</span>`:""}${c.earlier_method?`<span><b>${c.earlier_method}</b> earlier method</span>`:""}<span><b>${c.missing||0}</b> not recorded</span>${c.waiting?`<span><b>${c.waiting}</b> waiting on an earlier element</span>`:""}${ph.stale?`<span class="chip red">${ph.stale} changed or out of date</span>`:""}</div>`}
 function renderPhase(){crumbs(["Projects","home"],[cur.title,"project",cur.slug],[ph.name]);
  $("page").innerHTML=`${tabs()}<div class="ph-head">${ring(ph.pct,84,ph.letter)}<div><h1>${esc(ph.name)} <span class="mut" style="font-weight:400">${ph.pct}%</span></h1><p>${esc(ph.blurb)}</p>${countsLine()}</div></div>
  <div class="seg"><button class="${pt=="elements"?"on":""}" data-act="ptab" data-tab="elements">Elements to validate <span class="n">${ph.elements.length}</span></button><button class="${pt=="points"?"on":""}" data-act="ptab" data-tab="points">Open points <span class="n">${ph.discuss.length}</span></button><button class="${pt=="content"?"on":""}" data-act="ptab" data-tab="content">All content</button></div>
@@ -180,7 +180,9 @@ function renderPhase(){crumbs(["Projects","home"],[cur.title,"project",cur.slug]
  if(pt=="content"&&selId&&NM[selId])showNode(NM[selId]);else if(pt=="elements"&&selEl&&EM[selEl])showElem(selEl);
  else $("viewer").innerHTML=`<div class="empty">${pt=="elements"?"Pick an element to read what is recorded and validate it.":pt=="points"?"Pick an open point to read its source.":"Sessions open into steps, steps into pages, pages into their full content."}</div>`}
 function renderLeft(){if(pt=="elements")renderElems();else if(pt=="points")renderPoints();else renderTree()}
-function elemRow(e){return `<button class="erow ${selEl==e.id?"sel":""}" data-act="elem" data-id="${esc(e.id)}"><span class="dot" style="--c:${COL[e.state]||COL.todo}"></span><span class="tl"><div>${esc(e.label)}</div>${e.summary?`<small>${esc(e.summary)}</small>`:(e.hint?`<small class="hint">${esc(e.hint)}</small>`:"")}</span><span class="vtag v-${e.valid}">${VL[e.valid]}</span></button>`}
+function elemRow(e){return `<button class="erow ${selEl==e.id?"sel":""}" data-act="elem" data-id="${esc(e.id)}"><span class="dot" style="--c:${COL[e.state]||COL.todo}"></span><span class="tl"><div>${esc(e.label)}</div>${e.summary?`<small>${esc(e.summary)}</small>`:(e.hint?`<small class="hint">${esc(e.hint)}</small>`:"")}</span><span class="vtag v-${tagOf(e)}">${VL[tagOf(e)]}</span></button>`}
+function waits(e){return !!(e.blocked&&!["validated","approved"].includes(e.valid))}
+function tagOf(e){return waits(e)?"waiting":e.valid}
 function renderElems(){const els=ph.elements,groups=list=>{const g={};list.forEach(e=>(g[e.group]=g[e.group]||[]).push(e));return Object.entries(g).map(([k,v])=>`<div class="egrp">${esc(k)}</div>`+v.map(elemRow).join("")).join("")};
  const jl=els.filter(e=>!e.session),ss=cur.sessions.filter(s=>els.some(e=>e.session==s.id));let h="";
  if(jl.length)h+=groups(jl);
@@ -209,6 +211,7 @@ function elementView(v){const e=v.element,ref=srcRef(e);
  else body=`<div class="vb">${e.source?`<div class="small mut" style="margin:10px 0 4px">Recorded in ${ref?`<button class="link" data-act="ref" data-ref="${esc(ref)}">${esc(e.source)}</button>`:esc(e.source)}</div>`:""}${md(v.text||e.summary)}</div>`;
  return head+body+validateCard(e)+commentForm({level:LV[ph.key],target:e.session||(ph.key=="analyze"?"analysis":"journey")})}
 function validateCard(e){const V=e.validated;
+ if(waits(e)){const b=e.blocked;return `<div class="cf"><b>Waiting on an earlier element.</b><div class="small" style="margin:4px 0">Validate <button class="link" data-act="goel" data-id="${esc(b.id)}" data-phase="${esc(b.phase)}" data-s="${esc(b.session||"")}">${esc(b.label)}</button> first${b.phase!=ph.key?" (in the "+esc(b.phase)+" phase)":""}. The order follows the process: each level is fixed before the one below it is decided.</div></div>`}
  if(e.valid=="validated")return `<div class="cf"><b>Validated</b> by ${esc(V.by)} on ${esc(V.ts)}${V.note?": "+esc(V.note):""}.<div class="small mut">A change to this content asks for validation again.</div></div>`;
  if(["to_validate","changed","approved"].includes(e.valid))return `<div class="cf">${e.valid=="changed"?`<div class="small" style="color:var(--red);margin-bottom:4px">Changed since it was validated on ${esc(V.ts)}.</div>`:e.valid=="approved"?`<div class="small mut" style="margin-bottom:4px">The file already says approved (${esc(e.note)}). Validating records the owner's go on exactly this content.</div>`:""}
   <input id="vnote" placeholder="Note (optional)"><div style="margin-top:6px"><button class="btn" data-act="validate" data-id="${esc(e.id)}" data-hash="${esc(e.hash)}">Validate this element</button> <span id="vmsg" class="small mut"></span></div></div>`;
@@ -262,6 +265,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-act]
  else if(a=="ptab"){pt=t.dataset.tab;renderPhase()}
  else if(a=="esess"){const id=t.dataset.id;osess.has(id)?osess.delete(id):osess.add(id);renderElems()}
  else if(a=="elem")showElem(t.dataset.id)
+ else if(a=="goel"){const id=t.dataset.id,k=t.dataset.phase,s=t.dataset.s;if(k==ph.key){if(s)osess.add(s);pt="elements";renderPhase();showElem(id)}else go(`/p/${cur.slug}/${k}?s=${s||""}&e=${encodeURIComponent(id)}`)}
  else if(a=="validate")validateEl(t.dataset.id,t.dataset.hash)
  else if(a=="ref"){$("viewer").innerHTML=`<div class="vb mut">Loading…</div>`;loadRef(t.dataset.ref,null,"",null)}
  else if(a=="kbsel"){ksel=t.dataset.id;const n=NM[selId];$("viewer").querySelector(".vb").innerHTML=kbCov(kbData)}
