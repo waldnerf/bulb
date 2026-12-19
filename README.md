@@ -17,7 +17,7 @@ Multi-surface learning system: trainers run upskilling sessions for different le
 ## ADDIE flow
 
 `init-addie-journey` → `addie-analyze` → `addie-design` → `addie-develop` → `addie-implement` → `addie-evaluate`.
-Each journey is self-contained under `journeys/<slug>/`. `init-addie-journey` copies its tracker template (a single HTML page plus a tiny local server) into `journeys/<slug>/tracker/`; run `python3 journeys/<slug>/tracker/serve.py`. The tracker shows every journey under `journeys/`: an overview of all projects, the five ADDIE phases per project, and a drill-down from each phase to the content.
+Each journey is self-contained under `journeys/<slug>/`. `init-addie-journey` copies its tracker template (a single HTML page plus a tiny local server) into `journeys/<slug>/tracker/`; run `python3 journeys/<slug>/tracker/serve.py`. The tracker shows every journey under `journeys/`: an overview of all projects, the five ADDIE phases per project, and, per phase, the elements that stage records, each with a Validate action for the owner.
 Original kit notes: `docs/addie-kit-readme.md`.
 
 ## Training app surfaces

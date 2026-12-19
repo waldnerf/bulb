@@ -78,6 +78,17 @@ iframe.pub{width:100%;height:520px;border:1px solid var(--line);border-radius:8p
 .H{background:#dcfce7;color:#166534}.M{background:#fef3c7;color:#92400e}.L{background:#f3f4f6;color:#6b7280}
 .d{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #9ca3af;vertical-align:middle}.d.full{background:var(--green);border-color:var(--green)}.d.partial{background:linear-gradient(90deg,#d97706 50%,#fff 50%);border-color:#d97706}.d.missing{border-color:var(--red)}
 .empty{padding:40px 20px;text-align:center;color:var(--mut)}
+.seg{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:4px 0 14px}.seg button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--mut);margin-bottom:-1px}.seg button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}.seg .n{display:inline-block;min-width:20px;text-align:center;border-radius:99px;background:#f0f0f0;font-size:12px;padding:0 6px;color:var(--mut)}
+.cnt{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}.cnt b{color:var(--ink)}
+.erow{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;cursor:pointer}.erow:hover{background:var(--sub)}.erow.sel{background:var(--blueb)}.erow .dot{margin-top:6px}
+.erow .tl small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}.erow .tl small.hint{font-style:italic}.erow .tl>div{white-space:normal;font-weight:500}
+.vtag{flex:none;font-size:11px;border-radius:99px;padding:1px 8px;border:1px solid var(--line);color:var(--mut);white-space:nowrap;margin-top:2px}
+.v-validated,.v-approved{background:#e8f6ee;border-color:#bfe6cf;color:#116b3a}.v-to_validate{background:var(--blueb);border-color:#cfe1ff;color:var(--blued)}.v-changed,.v-out_of_date{background:#fdecec;border-color:#f8cfcf;color:#a4262c}.v-draft{background:#fff4de;border-color:#f6dfb0;color:#8a5a00}.v-earlier_method{background:#f1ecff;border-color:#ded3fb;color:#5b3fb0}
+.egrp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);padding:12px 8px 4px}.eh{font-weight:700;padding:6px 8px 0;font-size:13px}
+.shead{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--sub);border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0 2px;cursor:pointer}.shead .bar{max-width:70px}
+.prow{display:flex;gap:10px;padding:9px 8px;border-top:1px solid var(--line)}.prow:first-child{border-top:0}.prow .k{flex:none;width:86px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);padding-top:3px}.prow .t{flex:1;min-width:0}.prow .t button{background:none;border:0;padding:0;text-align:left;color:inherit}.prow .t button:hover{color:var(--blue)}
+.link{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer}
+.hintbox{border:1px dashed var(--line2);border-radius:8px;padding:14px;margin-top:14px;background:var(--sub)}.hintbox p{margin:6px 0 0;color:var(--mut)}
 </style></head><body>
 <div id="app"><aside id="nav"></aside><div id="main"><div id="crumbs"></div><div id="page"></div></div></div>
 <script>
@@ -117,8 +128,8 @@ async function route(){
  if(!parts.length){cur=null;ph=null;renderNav();return renderHome()}
  if(parts[0]=="p"&&parts[1]){cur=PROJ.find(p=>p.slug==parts[1]);if(!cur){return go("/")}
   renderNav();
-  if(parts[2]){const k=parts[2];if(!ph||ph.key!=k||ph.slug!=cur.slug){ph=await api(`/api/p/${cur.slug}/phase/${k}`);ph.slug=cur.slug;selId=null;openSet=new Set()}
-   index();if(q.get("s")){for(const id in NM){if(NM[id].session==q.get("s"))openSet.add(id)}}
+  if(parts[2]){const k=parts[2];if(!ph||ph.key!=k||ph.slug!=cur.slug){ph=await api(`/api/p/${cur.slug}/phase/${k}`);ph.slug=cur.slug;selId=null;selEl=null;openSet=new Set();pt="elements";osess=new Set()}
+   index();const s0=q.get("s")||(((cur.sessions.find(s=>(ph.session_pct[s.id]||0)>0)||{}).id)||"");if(s0){osess.add(s0);for(const id in NM){if(NM[id].session==s0)openSet.add(id)}}
    return renderPhase()}
   ph=null;return renderProject()}
  go("/")}
@@ -144,59 +155,90 @@ function renderHome(){crumbs(["Projects"]);
 function renderProject(){const p=cur;crumbs(["Projects","home"],[p.title]);
  const cells=s=>["design","develop","implement","evaluate"].map(k=>{const c=(p.matrix[s.id]||{})[k]||{pct:0,state:"todo"};return `<td class="c"><button class="cell" data-act="phase" data-slug="${esc(p.slug)}" data-phase="${k}" data-s="${esc(s.id)}"><span class="dot" style="--c:${ringColor(c.pct)}"></span>${c.pct}%</button></td>`}).join("");
  $("page").innerHTML=`<h1>${esc(p.title)}</h1><div class="mut">${esc(p.audience||"")}</div><div style="margin-top:8px">${p.overlay?`<span class="chip">industry: ${esc(p.overlay)}</span> `:""}<span class="chip">${p.sessions.length} session${p.sessions.length==1?"":"s"}</span> <span class="chip">${p.overall}% overall</span>${p.updated?` <span class="chip">updated ${esc(p.updated)}</span>`:""}</div>
- <div class="addie">${p.phases.map(x=>`<button class="letter" data-act="phase" data-slug="${esc(p.slug)}" data-phase="${x.key}">${ring(x.pct,132,x.letter)}<b>${esc(x.name)}</b><small>${x.pct}% complete</small>
-  <div class="badges">${x.discuss?`<span class="chip blue">${x.discuss} to discuss</span>`:""}${x.stale?`<span class="chip red">${x.stale} out of date</span>`:""}</div></button>`).join("")}</div>
+ <div class="addie">${p.phases.map(x=>`<button class="letter" data-act="phase" data-slug="${esc(p.slug)}" data-phase="${x.key}">${ring(x.pct,132,x.letter)}<b>${esc(x.name)}</b><small>${x.validated} of ${x.total} validated</small>
+  <div class="badges">${x.to_validate?`<span class="chip blue">${x.to_validate} to validate</span>`:""}${x.missing?`<span class="chip">${x.missing} not recorded</span>`:""}${x.stale?`<span class="chip red">${x.stale} changed</span>`:""}</div></button>`).join("")}</div>
  <div class="card" style="margin-bottom:16px"><h2>Sessions across the phases</h2><table><tr><th>Session</th><th class="c">Design</th><th class="c">Develop</th><th class="c">Implement</th><th class="c">Evaluate</th></tr>
   ${p.sessions.map(s=>`<tr><td><b>${esc(s.title)}</b><div class="small mut">${esc(s.id)} · ${s.budget} min</div></td>${cells(s)}</tr>`).join("")}</table></div>
  ${p.journey_comments.length?`<details class="card log" style="margin-bottom:16px"><summary>Journey-wide log (${p.journey_comments.length})</summary><div>${p.journey_comments.map(c=>`<div class="c">${esc(c.body)}</div>`).join("")}</div></details>`:""}
- <details class="card"><summary>How completion is counted</summary><div class="mut"><p>Each piece of work counts by its state: approved 100%, in review 75%, draft 40%, out of date 50%, built with the earlier method 25%, not started 0%. A phase is the average of its parts. The overall figure is the average of the five phases.</p>
- <p>States come from the files: the status in each file's front matter, the blueprint status column, whether the screen still matches its page-list line, and what is published in the training app. Where no approval is written in a file, the work shows as in review.</p></div></details>`}
+ <details class="card"><summary>How completion is counted</summary><div class="mut"><p>Each phase lists the elements its output format defines. An element counts by its state: validated or approved in its file 100%, to validate 75%, changed since validation or out of date 50%, draft 40%, earlier method 25%, not recorded 0%. A phase is the average of its elements, and the overall figure is the average of the five phases.</p>
+ <p>The owner validates an element on its page. The go is saved in <code>reviews/validations.jsonl</code> with a fingerprint of the content, so a later change asks for validation again. An element also counts as approved when its file says so, for example the Status line of the analysis.</p></div></details>`}
 
 /* ---------- phase ---------- */
-function index(){NM={};const walk=(a,par)=>a.forEach(n=>{n._par=par;NM[n.id]=n;if(n.children)walk(n.children,n.id)});walk(ph.tree,null)}
+const VL={validated:"Validated",approved:"Approved in file",to_validate:"To validate",draft:"Draft",changed:"Changed since validation",out_of_date:"Out of date",earlier_method:"Earlier method",missing:"Not recorded"};
+const LV={analyze:"analysis",design:"session",develop:"screen_plan",implement:"implement",evaluate:"evaluate"};
+let pt="elements",selEl=null,osess=new Set(),EM={};
+function index(){NM={};EM={};const walk=(a,par)=>a.forEach(n=>{n._par=par;NM[n.id]=n;if(n.children)walk(n.children,n.id)});walk(ph.tree,null);ph.elements.forEach(e=>EM[e.id]=e)}
 function tabs(){return `<div class="tabs">${cur.phases.map(x=>`<button class="tab ${ph&&ph.key==x.key?"on":""}" data-act="phase" data-slug="${esc(cur.slug)}" data-phase="${x.key}">${ring(x.pct,34,x.letter)}${esc(x.name)}</button>`).join("")}</div>`}
+function countsLine(){const c=ph.counts||{},tot=ph.elements.length,val=(c.validated||0)+(c.approved||0),tv=(c.to_validate||0)+(c.changed||0);
+ return `<div class="cnt"><span><b>${val}</b> of ${tot} validated</span><span><b>${tv}</b> to validate</span>${c.draft?`<span><b>${c.draft}</b> draft</span>`:""}${c.earlier_method?`<span><b>${c.earlier_method}</b> earlier method</span>`:""}<span><b>${c.missing||0}</b> not recorded</span>${ph.stale?`<span class="chip red">${ph.stale} changed or out of date</span>`:""}</div>`}
 function renderPhase(){crumbs(["Projects","home"],[cur.title,"project",cur.slug],[ph.name]);
- $("page").innerHTML=`${tabs()}<div class="ph-head">${ring(ph.pct,84,ph.letter)}<div><h1>${esc(ph.name)} <span class="mut" style="font-weight:400">${ph.pct}%</span></h1><p>${esc(ph.blurb)}</p></div></div>
- <div class="card disc" id="disc"></div><div class="work"><div class="card tree" id="tree"></div><div class="card viewer" id="viewer"></div></div>
+ $("page").innerHTML=`${tabs()}<div class="ph-head">${ring(ph.pct,84,ph.letter)}<div><h1>${esc(ph.name)} <span class="mut" style="font-weight:400">${ph.pct}%</span></h1><p>${esc(ph.blurb)}</p>${countsLine()}</div></div>
+ <div class="seg"><button class="${pt=="elements"?"on":""}" data-act="ptab" data-tab="elements">Elements to validate <span class="n">${ph.elements.length}</span></button><button class="${pt=="points"?"on":""}" data-act="ptab" data-tab="points">Open points <span class="n">${ph.discuss.length}</span></button><button class="${pt=="content"?"on":""}" data-act="ptab" data-tab="content">All content</button></div>
+ <div class="work"><div class="card tree" id="left"></div><div class="card viewer" id="viewer"></div></div>
  <details class="card log" style="margin-top:16px"><summary>Feedback log (${ph.comments.length} open)</summary><div>${ph.comments.length?ph.comments.map(c=>`<div class="c"><span class="chip">${esc(c.level)}</span> <b>${esc(c.target)}</b> ${c.late?'<span class="chip red">late</span>':""}<div class="mut" style="margin-top:2px">${esc(c.body)}</div></div>`).join(""):'<p class="mut">None open.</p>'}</div></details>`;
- renderDisc();renderTree();
- if(selId&&NM[selId])showNode(NM[selId]);else $("viewer").innerHTML=`<div class="empty">Pick an item in the list to read it. Sessions open into steps, steps into pages, pages into their full content.</div>`}
-function renderDisc(){const d=ph.discuss,n=showAll?d.length:6;
- $("disc").innerHTML=`<h2>To discuss <span class="mut" style="font-weight:400">${d.length}</span></h2>`+(d.length?d.slice(0,n).map(x=>`<div class="row"><div class="k">${KIND[x.kind]||x.kind}</div><div class="t">${x.session?`<span class="chip">${esc(sessTitle(x.session))}</span> `:""}${x.ref?`<button data-act="ref" data-ref="${esc(x.ref)}">${esc(x.text)}</button>`:esc(x.text)}</div></div>`).join("")+(d.length>6?`<button class="btn alt" style="margin-top:8px" data-act="more">${showAll?"Show fewer":"Show all "+d.length}</button>`:""):`<p class="mut" style="margin:0">Nothing waiting on a decision in this phase.</p>`)}
+ renderLeft();
+ if(pt=="content"&&selId&&NM[selId])showNode(NM[selId]);else if(pt=="elements"&&selEl&&EM[selEl])showElem(selEl);
+ else $("viewer").innerHTML=`<div class="empty">${pt=="elements"?"Pick an element to read what is recorded and validate it.":pt=="points"?"Pick an open point to read its source.":"Sessions open into steps, steps into pages, pages into their full content."}</div>`}
+function renderLeft(){if(pt=="elements")renderElems();else if(pt=="points")renderPoints();else renderTree()}
+function elemRow(e){return `<button class="erow ${selEl==e.id?"sel":""}" data-act="elem" data-id="${esc(e.id)}"><span class="dot" style="--c:${COL[e.state]||COL.todo}"></span><span class="tl"><div>${esc(e.label)}</div>${e.summary?`<small>${esc(e.summary)}</small>`:(e.hint?`<small class="hint">${esc(e.hint)}</small>`:"")}</span><span class="vtag v-${e.valid}">${VL[e.valid]}</span></button>`}
+function renderElems(){const els=ph.elements,groups=list=>{const g={};list.forEach(e=>(g[e.group]=g[e.group]||[]).push(e));return Object.entries(g).map(([k,v])=>`<div class="egrp">${esc(k)}</div>`+v.map(elemRow).join("")).join("")};
+ const jl=els.filter(e=>!e.session),ss=cur.sessions.filter(s=>els.some(e=>e.session==s.id));let h="";
+ if(jl.length)h+=groups(jl);
+ h+=ss.map(s=>{const l=els.filter(e=>e.session==s.id),pc=ph.session_pct[s.id]||0,open=osess.has(s.id),val=l.filter(e=>["validated","approved"].includes(e.valid)).length;
+  return `<button class="shead" data-act="esess" data-id="${esc(s.id)}"><span class="chev">${open?"▾":"▸"}</span><span class="tl"><div><b>${esc(s.title)}</b></div><small>${val} of ${l.length} validated</small></span>${bar(pc)}<span class="tpct">${pc}%</span></button>${open?`<div class="kids">${groups(l)}</div>`:""}`}).join("");
+ $("left").innerHTML=h||'<div class="empty">Nothing recorded for this phase.</div>'}
+function renderPoints(){const d=ph.discuss;$("left").innerHTML=d.length?d.map(x=>`<div class="prow"><div class="k">${KIND[x.kind]||x.kind}</div><div class="t">${x.session?`<span class="chip">${esc(sessTitle(x.session))}</span> `:""}${x.ref?`<button data-act="ref" data-ref="${esc(x.ref)}">${esc(x.text)}</button>`:esc(x.text)}</div></div>`).join(""):'<div class="empty">Nothing waiting on a decision in this phase.</div>'}
 function renderTree(){const row=(n,depth)=>{const kids=n.children&&n.children.length,open=openSet.has(n.id);
   return `<button class="trow ${selId==n.id?"sel":""}" data-act="node" data-id="${esc(n.id)}"><span class="chev">${kids?(open?"▾":"▸"):""}</span><span class="dot" style="--c:${COL[n.state]||COL.todo}"></span>
    <span class="tl"><div>${esc(n.label)}</div>${n.meta?`<small>${esc(n.meta)}</small>`:""}</span>${n.pct!=null&&kids?`<span class="tpct">${n.pct}%</span>`:""}</button>`+(kids&&open?`<div class="kids">${n.children.map(c=>row(c,depth+1)).join("")}</div>`:"")};
- $("tree").innerHTML=ph.tree.map(n=>row(n,0)).join("")||'<div class="empty">Nothing here yet.</div>'}
+ $("left").innerHTML=ph.tree.map(n=>row(n,0)).join("")||'<div class="empty">Nothing here yet.</div>'}
 function overview(n){const kids=n.children||[];
  return `<div class="vb"><p class="mut">${n.pct!=null?`${n.pct}% complete. `:""}${n.meta?esc(n.meta)+".":""}</p>${kids.length?`<div class="tw"><table><tr><th>Item</th><th>State</th><th>Note</th></tr>${kids.map(k=>`<tr><td><button class="nitem" style="padding:0" data-act="node" data-id="${esc(k.id)}">${esc(k.label)}</button></td><td><span class="chip s" style="--c:${COL[k.state]||COL.todo}">${LAB[k.state]||k.state}</span></td><td class="mut">${esc(k.meta||"")}${k.pct!=null&&k.children?` ${k.pct}%`:""}</td></tr>`).join("")}</table></div>`:'<p class="mut">No further detail.</p>'}</div>`}
-async function showNode(n){selId=n.id;renderTree();
+async function showNode(n){selId=n.id;renderLeft();
  const head=`<div class="vh"><h2>${esc(n.label)}</h2><span class="chip s" style="--c:${COL[n.state]||COL.todo}">${LAB[n.state]||n.state}</span> ${(n.chips||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join(" ")}${n.session?` <span class="chip">${esc(n.session)}</span>`:""}</div>`;
  const foot=n.comment?commentForm(n.comment):"";
- if(!n.ref){$("viewer").innerHTML=head+overview(n)+foot;return bindCf()}
+ if(!n.ref){$("viewer").innerHTML=head+overview(n)+foot;return}
  $("viewer").innerHTML=head+`<div class="vb mut">Loading…</div>`;await loadRef(n.ref,head,foot,n)}
+async function showElem(id){selEl=id;renderLeft();const e=EM[id];if(!e)return;$("viewer").innerHTML=`<div class="vh"><h2>${esc(e.label)}</h2></div><div class="vb mut">Loading…</div>`;
+ const v=await api(`/api/p/${cur.slug}/view?ref=${encodeURIComponent("elem:"+id)}`);if(selEl!=id)return;$("viewer").innerHTML=elementView(v)}
+function srcRef(e){const s=e.source||"";if(/blueprint\.xlsx/.test(s)&&e.session)return"bp:"+e.session;if(/^apps\/.*manifest\.json/.test(s))return"app:manifest.json";if(/\.(md|ya?ml|jsonl?)(#.*)?$/.test(s))return"file:"+s;return""}
+function elementView(v){const e=v.element,ref=srcRef(e);
+ const head=`<div class="vh"><h2>${esc(e.label)}</h2><span class="chip s" style="--c:${COL[e.state]||COL.todo}">${VL[e.valid]}</span> ${e.session?`<span class="chip">${esc(sessTitle(e.session))}</span> `:""}<span class="chip">${esc(e.group)}</span></div>`;
+ let body;
+ if(e.valid=="missing")body=`<div class="vb"><div class="hintbox"><b>Not recorded yet.</b><p>${esc(e.hint||"Nothing has been written for this element.")}</p></div></div>`;
+ else body=`<div class="vb">${e.source?`<div class="small mut" style="margin:10px 0 4px">Recorded in ${ref?`<button class="link" data-act="ref" data-ref="${esc(ref)}">${esc(e.source)}</button>`:esc(e.source)}</div>`:""}${md(v.text||e.summary)}</div>`;
+ return head+body+validateCard(e)+commentForm({level:LV[ph.key],target:e.session||(ph.key=="analyze"?"analysis":"journey")})}
+function validateCard(e){const V=e.validated;
+ if(e.valid=="validated")return `<div class="cf"><b>Validated</b> by ${esc(V.by)} on ${esc(V.ts)}${V.note?": "+esc(V.note):""}.<div class="small mut">A change to this content asks for validation again.</div></div>`;
+ if(["to_validate","changed","approved"].includes(e.valid))return `<div class="cf">${e.valid=="changed"?`<div class="small" style="color:var(--red);margin-bottom:4px">Changed since it was validated on ${esc(V.ts)}.</div>`:e.valid=="approved"?`<div class="small mut" style="margin-bottom:4px">The file already says approved (${esc(e.note)}). Validating records the owner's go on exactly this content.</div>`:""}
+  <input id="vnote" placeholder="Note (optional)"><div style="margin-top:6px"><button class="btn" data-act="validate" data-id="${esc(e.id)}" data-hash="${esc(e.hash)}">Validate this element</button> <span id="vmsg" class="small mut"></span></div></div>`;
+ const why={draft:"The file still says draft. It can be validated once it is in review.",earlier_method:"Built before the page-list method. It is rebuilt first.",out_of_date:"An upstream change made this out of date. Regenerate it first."}[e.valid]||"";
+ return why?`<div class="cf small mut">${esc(why)}</div>`:""}
+async function validateEl(id,hash){const r=await api("/api/validate",{slug:cur.slug,vref:id,hash,note:($("vnote")||{}).value||"",by:"owner"});
+ if(r.error){$("vmsg").textContent=r.error;return}
+ await reloadPhase();showElem(id)}
+async function reloadPhase(){const k=ph.key;ph=await api(`/api/p/${cur.slug}/phase/${k}`);ph.slug=cur.slug;index();PROJ=(await api("/api/projects")).projects;cur=PROJ.find(p=>p.slug==cur.slug);renderNav();
+ document.querySelector(".ph-head").outerHTML=`<div class="ph-head">${ring(ph.pct,84,ph.letter)}<div><h1>${esc(ph.name)} <span class="mut" style="font-weight:400">${ph.pct}%</span></h1><p>${esc(ph.blurb)}</p>${countsLine()}</div></div>`;
+ const sg=document.querySelector(".seg");if(sg)sg.querySelectorAll(".n")[0].textContent=ph.elements.length;renderLeft()}
 async function loadRef(ref,head,foot,n){const v=await api(`/api/p/${cur.slug}/view?ref=${encodeURIComponent(ref)}`);
  const el=$("viewer");if(!el)return;
  if(!head){head=`<div class="vh"><h2>${esc(v.title||ref)}</h2></div>`;foot=""}
  if(v.error){el.innerHTML=head+`<div class="vb mut">${esc(v.error)}</div>`;return}
  const kids=n&&n.children&&n.children.length?`<div class="vb" style="border-top:1px solid var(--line)"><h3 style="margin-top:4px">Inside this item</h3>${overview(n).replace('<div class="vb">',"<div>")}</div>`:"";
- let body="";
  if(v.kind=="html"){el.innerHTML=head+`<div class="vb"><div class="small mut" style="margin:8px 0">${esc(v.path||"")} · as it appears in the training app</div><iframe class="pub" sandbox></iframe></div>`+kids+foot;
   el.querySelector("iframe").srcdoc=`<style>body{font:15px/1.55 system-ui,sans-serif;color:#111;padding:20px;max-width:760px}img{max-width:100%}</style>`+v.text}
  else if(v.kind=="kbcov"){kbData=kbData&&kbData.slug==cur.slug?kbData:Object.assign(await api(`/api/p/${cur.slug}/kb`),{slug:cur.slug});el.innerHTML=head+`<div class="vb">${kbCov(kbData)}</div>`+foot}
  else{const meta=v.meta||{};const keys=["status","content_rev","rev","interaction_type","screen_duration_min","session_id","updated"].filter(k=>meta[k]);
-  body=`<div class="vb">${keys.length?`<div style="margin:8px 0">${keys.map(k=>`<span class="chip">${esc(k.replace(/_/g," "))}: ${esc(meta[k])}</span>`).join(" ")}</div>`:""}${v.path?`<div class="small mut" style="margin-bottom:6px">${esc(v.path)}</div>`:""}${md(v.text||"")}</div>`;
-  el.innerHTML=head+body+kids+foot}
- bindCf()}
+  el.innerHTML=head+`<div class="vb">${keys.length?`<div style="margin:8px 0">${keys.map(k=>`<span class="chip">${esc(k.replace(/_/g," "))}: ${esc(meta[k])}</span>`).join(" ")}</div>`:""}${v.path?`<div class="small mut" style="margin-bottom:6px">${esc(v.path)}</div>`:""}${md(v.text||"")}</div>`+kids+foot}}
 function commentForm(c){return `<div class="cf"><div class="small mut" style="margin-bottom:4px">Add a comment on this item. It is saved to the project's feedback log.</div>
  <div class="two"><select id="cflevel">${["screen","topic","session","screen_plan","design_option","analysis","journey","implement","evaluate"].map(l=>`<option ${l==c.level?"selected":""}>${l}</option>`).join("")}</select><input id="cftarget" value="${esc(c.target)}"></div>
  <textarea id="cfbody" rows="3" placeholder="What should change, or what needs a decision?"></textarea><label class="small"><input type="checkbox" id="cflate" style="width:auto"> Late feedback (item already approved or taught)</label>
- <div style="margin-top:6px"><button class="btn" data-act="addcmt">Add comment</button> <span id="cfmsg" class="small mut"></span></div></div>`}
-function bindCf(){}
+ <div style="margin-top:6px"><button class="btn alt" data-act="addcmt">Add comment</button> <span id="cfmsg" class="small mut"></span></div></div>`}
 async function addComment(){const body=$("cfbody").value.trim();if(!body)return;
  const r=await api("/api/comment",{slug:cur.slug,level:$("cflevel").value,target_id:$("cftarget").value,format:"quick_note",body,late:$("cflate").checked,author:"reviewer"});
  if(r.error){$("cfmsg").textContent=r.error;return}
  $("cfbody").value="";$("cfmsg").textContent="Saved.";const k=ph.key;ph=await api(`/api/p/${cur.slug}/phase/${k}`);ph.slug=cur.slug;index();PROJ=(await api("/api/projects")).projects;cur=PROJ.find(p=>p.slug==cur.slug);renderNav();
- const keep=$("cfmsg");renderDisc();renderTree();document.querySelector("details.log summary").textContent=`Feedback log (${ph.comments.length} open)`}
+ document.querySelector("details.log summary").textContent=`Feedback log (${ph.comments.length} open)`}
 
 /* ---------- knowledge base coverage (ported) ---------- */
 const DOT={full:"Covered",partial:"Partly",missing:"Missing",na:"n/a"};
@@ -217,8 +259,11 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-act]
  else if(a=="project")go(`/p/${t.dataset.slug}`);
  else if(a=="phase")go(`/p/${t.dataset.slug}/${t.dataset.phase}${t.dataset.s?"?s="+t.dataset.s:""}`);
  else if(a=="node"){const n=NM[t.dataset.id];if(!n)return;if(n.children&&n.children.length){if(openSet.has(n.id)&&selId==n.id)openSet.delete(n.id);else openSet.add(n.id)}showNode(n)}
- else if(a=="more"){showAll=!showAll;renderDisc()}
- else if(a=="ref"){selId=null;renderTree();$("viewer").innerHTML=`<div class="vb mut">Loading…</div>`;loadRef(t.dataset.ref,null,"",null)}
+ else if(a=="ptab"){pt=t.dataset.tab;renderPhase()}
+ else if(a=="esess"){const id=t.dataset.id;osess.has(id)?osess.delete(id):osess.add(id);renderElems()}
+ else if(a=="elem")showElem(t.dataset.id)
+ else if(a=="validate")validateEl(t.dataset.id,t.dataset.hash)
+ else if(a=="ref"){$("viewer").innerHTML=`<div class="vb mut">Loading…</div>`;loadRef(t.dataset.ref,null,"",null)}
  else if(a=="kbsel"){ksel=t.dataset.id;const n=NM[selId];$("viewer").querySelector(".vb").innerHTML=kbCov(kbData)}
  else if(a=="addcmt")addComment()});
 route();
