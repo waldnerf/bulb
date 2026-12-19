@@ -1,111 +1,225 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ADDIE Tracker</title>
+<title>ADDIE tracker</title>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--amber:#b45309;--amberbg:#fef3c7;--ok:#166534;--okbg:#dcfce7;--bad:#991b1b;--badbg:#fee2e2;--blue:#1d4ed8}
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;z-index:5}
-h1{font-size:16px;margin:0 0 8px}.strip{display:flex;flex-wrap:wrap;gap:8px}
-.kpi{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}.kpi b{display:block;font-size:15px}.kpi span{color:var(--mut);font-size:12px}
-main{display:grid;grid-template-columns:1fr 340px;gap:16px;padding:16px;max-width:1200px;margin:auto}
-@media(max-width:860px){main{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
-.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:var(--line);color:var(--ink)}
-.stale{background:var(--amberbg);color:var(--amber)}.approved{background:var(--okbg);color:var(--ok)}.changes_needed,.rework_late{background:var(--badbg);color:var(--bad)}
-.row{display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
-.row .t{flex:1}.row small{color:var(--mut)}.topic{font-weight:600;margin-top:8px}
-.over{color:var(--bad)}button{font:inherit;padding:5px 10px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
-button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
-textarea,select,input{font:inherit;width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;margin:3px 0}
-.cmt{border-top:1px solid var(--line);padding:6px 0}.badge{font-size:11px;background:#e0e7ff;color:#3730a3;border-radius:4px;padding:0 5px}
-.link{color:var(--blue);cursor:pointer;text-decoration:underline;border:0;background:none;padding:0}
-.tabs{display:flex;gap:6px;margin:8px 0 0}.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.sp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.sp button{text-align:left;padding:8px 12px}.sp button.on{border-color:var(--blue);box-shadow:0 0 0 2px #dbeafe}
-.bar{height:6px;background:var(--line);border-radius:3px;margin-top:4px;min-width:90px}.bar i{display:block;height:100%;border-radius:3px;background:var(--ok)}
-table{border-collapse:collapse;width:100%}th,td{border-top:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}th{font-size:12px;color:var(--mut);font-weight:600}
-td.c{text-align:center;font-weight:600}.H{background:#dcfce7;color:#166534}.M{background:#fef3c7;color:#92400e}.L{background:#f3f4f6;color:#6b7280}
-.d{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #9ca3af;vertical-align:middle}.d.full{background:var(--ok);border-color:var(--ok)}.d.partial{background:linear-gradient(90deg,#d97706 50%,#fff 50%);border-color:#d97706}.d.missing{border-color:var(--bad)}
-.core{background:var(--okbg);color:var(--ok)}.unplanned{background:var(--badbg);color:var(--bad)}
-.hi{color:var(--bad);font-weight:600}pre.note{white-space:pre-wrap;background:#f9fafb;border:1px solid var(--line);border-radius:6px;padding:8px;max-height:360px;overflow:auto}
+:root{--bg:#fff;--sub:#fafafa;--line:#eaeaea;--line2:#d4d4d8;--ink:#111;--mut:#666;--faint:#8f8f8f;--blue:#0070f3;--blueb:#e6f0ff;--blued:#0b3f8f;
+--todo:#d4d4d8;--amber:#f5a623;--green:#18a058;--red:#e5484d;--violet:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blue)}
+#app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+#nav{border-right:1px solid var(--line);background:var(--sub);padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:700;font-size:15px;padding:4px 8px 12px;letter-spacing:-.01em}.brand small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.navh{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);padding:10px 8px 4px}
+.nitem{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px}
+.nitem:hover{background:#f0f0f0}.nitem.on{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.nitem b{display:block;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nrow{display:flex;align-items:center;gap:8px;margin-top:4px}.nrow small{color:var(--mut);font-size:12px;min-width:30px;text-align:right}
+.bar{flex:1;height:4px;background:#e5e5e5;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--blue));border-radius:3px}
+.legend{margin-top:auto;padding:12px 8px 0;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+.legend div{display:flex;align-items:center;gap:8px;padding:2px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c,var(--todo));flex:none}
+#main{min-width:0}
+#crumbs{display:flex;gap:8px;align-items:center;padding:14px 32px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);z-index:5}
+#crumbs button{background:none;border:0;padding:0;color:var(--mut)}#crumbs button:hover{color:var(--ink)}#crumbs b{color:var(--ink);font-weight:600}
+#page{padding:28px 32px 64px;max-width:1280px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px;letter-spacing:-.01em}
+.mut{color:var(--mut)}.small{font-size:12px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 8px;font-size:12px;line-height:20px;color:var(--mut);background:#fff;white-space:nowrap}
+.chip.s{border-color:transparent;color:#fff;background:var(--c,var(--todo))}.chip.red{background:#fdecec;border-color:#f8cfcf;color:#a4262c}.chip.blue{background:var(--blueb);border-color:#cfe1ff;color:var(--blued)}
+.card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.pcard{text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:16px;transition:box-shadow .15s,border-color .15s}
+.pcard:hover{border-color:#b8b8b8;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.pcard h3{margin:0 0 2px;font-size:16px}.pcard p{margin:0 0 12px;color:var(--mut);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.minis{display:flex;gap:10px;margin:8px 0 14px}.mini{text-align:center;font-size:11px;color:var(--mut)}
+.ring{--p:0;--c:var(--todo);border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#ececec 0);display:grid;place-items:center;position:relative;flex:none}
+.ring::before{content:"";position:absolute;inset:8%;background:#fff;border-radius:50%}
+.ring span{position:relative;font-weight:700;letter-spacing:-.02em}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}
+.addie{display:flex;gap:28px;flex-wrap:wrap;margin:26px 0 30px}
+.letter{background:none;border:0;padding:6px;text-align:center;border-radius:14px;width:150px}
+.letter:hover{background:var(--sub)}.letter .ring{margin:0 auto 10px;transition:transform .15s}.letter:hover .ring{transform:translateY(-2px)}
+.letter b{display:block;font-size:15px}.letter small{display:block;color:var(--mut);font-size:12px}.letter .badges{margin-top:6px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%}th,td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;font-size:13px}th{font-size:12px;color:var(--mut);font-weight:600;border-top:0}
+td.c,th.c{text-align:center}.cell{border:1px solid var(--line);border-radius:6px;background:#fff;padding:2px 8px;font-size:12px;display:inline-flex;gap:6px;align-items:center}.cell:hover{border-color:#999}
+details.card{padding:0}details.card>summary{padding:12px 16px;cursor:pointer;font-weight:600;list-style:none}details.card>summary::-webkit-details-marker{display:none}details.card>summary::before{content:"▸ ";color:var(--faint)}details[open].card>summary::before{content:"▾ "}
+details.card>div{padding:0 16px 16px}
+/* phase page */
+.ph-head{display:flex;gap:18px;align-items:center;margin:6px 0 18px}.ph-head p{margin:2px 0 0;color:var(--mut);max-width:760px}
+.tabs{display:flex;gap:8px;margin-bottom:6px}.tab{background:none;border:1px solid transparent;border-radius:99px;padding:3px 10px 3px 4px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.tab:hover{background:var(--sub)}.tab.on{border-color:var(--line2);color:var(--ink);background:#fff}
+.disc{margin-bottom:18px}.disc .row{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}.disc .row:first-of-type{border-top:0}
+.disc .k{flex:none;width:92px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);padding-top:2px}
+.disc .t{flex:1;min-width:0}.disc .t button{background:none;border:0;padding:0;text-align:left;color:inherit}.disc .t button:hover{color:var(--blue)}
+.work{display:grid;grid-template-columns:minmax(320px,400px) 1fr;gap:16px;align-items:start}
+@media(max-width:1000px){#app{grid-template-columns:1fr}#nav{position:static;height:auto}.work{grid-template-columns:1fr}.letter{width:120px}}
+.tree{padding:8px}.trow{display:flex;align-items:center;gap:6px;border-radius:6px;padding:5px 6px;cursor:pointer;border:0;background:none;width:100%;text-align:left}
+.trow:hover{background:var(--sub)}.trow.sel{background:var(--blueb)}
+.chev{width:14px;color:var(--faint);font-size:11px;flex:none;text-align:center}
+.tl{flex:1;min-width:0}.tl>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl small{display:block;color:var(--mut);font-size:12px;white-space:normal}
+.tpct{font-size:12px;color:var(--mut);flex:none}.kids{margin-left:14px;border-left:1px solid var(--line);padding-left:4px}
+.viewer{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;padding:0}
+.vh{padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2;border-radius:10px 10px 0 0}
+.vh h2{margin:0 0 6px;font-size:18px}.vb{padding:6px 20px 20px}
+.vb h1{font-size:20px}.vb h2{font-size:17px;margin-top:22px}.vb h3{font-size:15px;margin-top:18px}.vb h4,.vb h5{font-size:14px}
+.vb p,.vb li{max-width:78ch}.vb pre{background:var(--sub);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;white-space:pre-wrap;font-size:12px}
+.vb code{background:#f2f2f2;border-radius:4px;padding:0 4px;font-size:12.5px}.vb blockquote{margin:10px 0;padding:2px 14px;border-left:3px solid var(--line2);color:#444}
+.tw{overflow:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px}.tw table{min-width:520px}.tw th{background:var(--sub);border-bottom:1px solid var(--line)}
+.vb hr{border:0;border-top:1px solid var(--line)}
+iframe.pub{width:100%;height:520px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.cf{border-top:1px solid var(--line);padding:14px 20px;background:var(--sub);border-radius:0 0 10px 10px}
+.cf select,.cf input,.cf textarea{font:inherit;width:100%;padding:7px 9px;border:1px solid var(--line2);border-radius:6px;background:#fff;margin:3px 0}
+.cf .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:6px;padding:6px 12px}.btn.alt{background:#fff;color:var(--ink);border-color:var(--line2)}
+.log .c{border-top:1px solid var(--line);padding:8px 0}.log .c:first-of-type{border-top:0}
+.sp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.sp button{text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}.sp button.on{border-color:var(--blue);box-shadow:0 0 0 2px #dbeafe}
+.H{background:#dcfce7;color:#166534}.M{background:#fef3c7;color:#92400e}.L{background:#f3f4f6;color:#6b7280}
+.d{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #9ca3af;vertical-align:middle}.d.full{background:var(--green);border-color:var(--green)}.d.partial{background:linear-gradient(90deg,#d97706 50%,#fff 50%);border-color:#d97706}.d.missing{border-color:var(--red)}
+.empty{padding:40px 20px;text-align:center;color:var(--mut)}
 </style></head><body>
-<header><h1 id="title">ADDIE Tracker</h1><div class="strip" id="strip"></div><div id="banner"></div><div class="tabs"><button id="tab_plan" class="on">Plan</button><button id="tab_kb">KB coverage</button></div></header>
-<main><section id="tree"></section><section id="kbview" style="display:none"></section>
-<aside><div class="card"><b>Add comment</b>
-<select id="level"><option>screen</option><option>topic</option><option>session</option><option>screen_plan</option><option>design_option</option><option>analysis</option><option>journey</option><option>implement</option><option>evaluate</option></select>
-<input id="target" placeholder="Target ID (e.g. S1-02, T1, S1, analysis)">
-<select id="format"><option>quick_note</option><option>persona_check</option><option>transcript_paste</option><option>eval_flag</option><option>excel_cell</option><option>freeform</option></select>
-<textarea id="body" rows="3" placeholder="Feedback…"></textarea>
-<label><input type="checkbox" id="late" style="width:auto"> Late feedback (item already approved/taught)</label>
-<button class="primary" id="add">Add comment</button></div>
-<div class="card"><b>Apply feedback</b><p style="color:var(--mut);margin:4px 0">Flags dependents <i>stale_upstream</i>; never overwrites content.</p>
-<select id="from"><option value="topic">From topic / session</option><option value="design">From design</option><option value="analysis">From analysis</option><option value="screen_plan">From screen plan</option></select>
-<input id="targets" placeholder="Target IDs, comma separated (optional)"><button id="cascade">Apply</button><div id="cres" style="color:var(--mut);margin-top:6px"></div></div>
-<div class="card"><b>Comments</b> <label style="float:right"><input type="checkbox" id="onlyopen" checked style="width:auto"> open only</label><div id="comments"></div></div></aside></main>
+<div id="app"><aside id="nav"></aside><div id="main"><div id="crumbs"></div><div id="page"></div></div></div>
 <script>
-const $=id=>document.getElementById(id);let S=null,filter=null;
+const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const chip=s=>s?`<span class="pill ${esc(s)}">${esc(s)}</span>`:"";
+const COL={todo:"#d4d4d8",draft:"#f5a623",progress:"#f5a623",review:"#0070f3",done:"#18a058",stale:"#e5484d",legacy:"#a78bfa",info:"#d4d4d8"};
+const LAB={todo:"not started",draft:"draft",progress:"in progress",review:"in review",done:"approved",stale:"out of date",legacy:"earlier method",info:""};
+const ringColor=p=>p<=0?COL.todo:p<60?COL.draft:p<99?COL.review:COL.done;
+const KIND={approval:"Owner's go",open_point:"Open point",gap:"Gap",lineage:"Out of step",comment:"Feedback"};
+let PROJ=[],DEF=null,cur=null,ph=null,NM={},openSet=new Set(),selId=null,showAll=false,kbData=null,ksel=null;
 async function api(p,b){const r=await fetch(p,b?{method:"POST",body:JSON.stringify(b)}:{});return r.json()}
-async function load(){S=await api("/api/state");render();if(view=="kb")renderKB()}
-function render(){
- $("title").textContent=S.title+" · ADDIE Tracker";const st=S.stats;
- const open=S.comments.filter(c=>(c.status||"open")=="open");
- const byTier={};open.forEach(c=>byTier[c.level]=(byTier[c.level]||0)+1);
- const gates=[["T1",S.has_analysis],["T2",S.sessions.some(s=>s.topics.length)],["T3",S.sessions.some(s=>s.screens.length)],["T4",S.sessions.some(s=>s.screens.some(x=>x.has_file))]];
- $("strip").innerHTML=
-  `<div class="kpi"><b>${gates.map(g=>g[0]+(g[1]?"✓":"·")).join(" ")}</b><span>Tiers with content</span></div>`+
-  S.sessions.map(s=>{const m=st.screen_planned_min_by_session[s.session_id]??s.screens.reduce((a,x)=>a+Number(x.duration||0),0);const over=s.budget&&m>s.budget;
-   return `<div class="kpi"><b class="${over?"over":""}">${m}/${s.budget}m</b><span>${esc(s.session_id)} budget</span></div>`}).join("")+
-  `<div class="kpi"><b>${S.stale.length}</b><span>Stale queue</span></div>`+
-  `<div class="kpi"><b>${open.length}</b><span>Open comments ${Object.entries(byTier).map(([k,v])=>k+":"+v).join(" ")}</span></div>`+
-  `<div class="kpi"><b>${st.reported_active_ratio_pct}%</b><span>Active ratio (info)</span></div>`+
-  `<div class="kpi"><b>${S.versions}</b><span>Versions logged</span></div>`;
- $("banner").innerHTML=S.stale.length?`<div class="pill stale" style="margin-top:8px">${S.stale.length} screen(s) stale · <button class="link" onclick="filter=filter?null:'stale';render()">${filter?"show all":"show only these"}</button></div>`:"";
- $("tree").innerHTML=S.sessions.map(s=>{
-  const topics=[...s.topics];const orphan=s.screens.filter(x=>!topics.find(t=>t.topic_id==x.topic_id));
-  const scr=x=>(filter&&!S.stale.includes(x.screen_id))?"":`<div class="row"><span class="t"><b>${esc(x.screen_id)}</b> ${esc(x.title)} <small>${esc(x.interaction_type)} · ${esc(x.duration)}m${x.rev?" · "+esc(x.rev):""}</small></span>${chip(x.status)}${x.upstream_state=="stale_upstream"?chip("stale"):""}<button class="link" onclick="pick('screen','${esc(x.screen_id)}')">comment</button></div>`;
-  return `<div class="card"><h3 style="margin:0">${esc(s.session_id)} · ${esc(s.title)} <small style="font-weight:400;color:var(--mut)">${s.break?"suggested break "+esc(s.break)+"m":""}</small></h3>`+
-   topics.map(t=>`<div class="topic">${esc(t.topic_id)} ${esc(t.name)} <small>${t.duration?esc(t.duration)+"m":""} ${esc(t.hands_on_type||"")}</small> ${chip(t.status)} <button class="link" onclick="pick('topic','${esc(t.topic_id)}')">comment</button></div>`+
-    (t.primitives||[]).map(p=>`<div class="row"><span class="t"><small>${esc(p.id)}</small> ${esc(p.primitive)} <small>${esc(p.duration)}m · ${p.mode=="hands_on"?"hands-on":"hands-off"}${p.purpose?" · "+esc(p.purpose):""}</small></span></div>`).join("")+
-    s.screens.filter(x=>x.topic_id==t.topic_id).map(scr).join("")).join("")+orphan.map(scr).join("")+`</div>`}).join("")||"<div class='card'>No sessions in journey.yaml yet.</div>";
- const cs=S.comments.filter(c=>!$("onlyopen").checked||(c.status||"open")=="open").slice().reverse();
- $("comments").innerHTML=cs.map(c=>`<div class="cmt"><span class="badge">${esc(c.level)}</span> <b>${esc(c.target_id)}</b> ${c.timing=="late_feedback"?chip("late"):""} ${chip(c.status)}<br>${esc(c.body)}<br><small style="color:var(--mut)">${esc(c.format)} · ${esc(c.author)}</small></div>`).join("")||"<p style='color:var(--mut)'>None.</p>";
-}
-let view="plan",ksel=null,knote=null;
-const DOT={full:"Covered",partial:"Partly",missing:"Missing",na:"n/a"};
-const dot=v=>v=="na"?"–":`<span class="d ${v}" title="${DOT[v]||v}"></span>`;
-function setView(v){view=v;$("tree").style.display=v=="plan"?"":"none";$("kbview").style.display=v=="kb"?"":"none";$("tab_plan").className=v=="plan"?"on":"";$("tab_kb").className=v=="kb"?"on":"";if(v=="kb")renderKB()}
-async function openNote(n){const r=await api("/api/kb/"+encodeURIComponent(n));knote=r.error?{name:n,text:r.error}:r;renderKB()}
-function renderKB(){
- const kb=S.kb||{},cov=kb.coverage;
- if(!cov){$("kbview").innerHTML=`<div class="card">No <code>kb/coverage.yaml</code> yet. Ask <code>addie-design</code> to build the KB coverage (relevance per role and readiness per session).${kb.error?"<br>"+esc(kb.error):""}</div>`;return}
- const ids=Object.keys(cov.sessions);ksel=ksel||ids[0];const s=cov.sessions[ksel],roles=Object.keys(cov.roles);
- const gapsFor=id=>cov.gaps.filter(g=>g.sessions.includes(id));
- const pills=ids.map(id=>{const x=cov.sessions[id],pct=x.readiness_pct,g=gapsFor(id).filter(z=>z.design_changing).length;
-  return `<button class="${id==ksel?"on":""}" onclick="ksel='${id}';knote=null;renderKB()"><b>${esc(id)}</b> ${esc(x.title)}<div class="bar"><i style="width:${pct||0}%"></i></div><small>${pct==null?"no data":pct+"% KB readiness ("+x.readiness.length+" topics rated)"}${g?` · <span class="hi">${g} design-changing gap${g>1?"s":""}</span>`:""}</small></button>`}).join("")+
-  `<button class="${ksel=="ALL"?"on":""}" onclick="ksel='ALL';knote=null;renderKB()"><b>All</b> Confidence &amp; gaps</button>`;
+const ring=(pct,size,letter)=>`<div class="ring" style="--p:${pct};--c:${ringColor(pct)};width:${size}px;height:${size}px"><span style="font-size:${Math.round(size*.42)}px">${esc(letter)}</span></div>`;
+const bar=(pct,c)=>`<div class="bar" style="--c:${c||ringColor(pct)}"><i style="width:${pct}%"></i></div>`;
+const sessTitle=id=>((cur&&cur.sessions.find(s=>s.id==id))||{}).title||id;
+
+/* ---------- markdown ---------- */
+function inline(s){return s.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|[^*\w])\*([^*\n]+)\*/g,"$1<i>$2</i>").replace(/~~([^~]+)~~/g,"<s>$1</s>").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noreferrer">$1</a>')}
+function md(src){const L=String(src).replace(/\r/g,"").split("\n"),out=[];let i=0;const LI=/^\s*([-*]|\d+\.)\s+/;
+ while(i<L.length){const ln=L[i];
+  if(/^```/.test(ln)){const b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;out.push("<pre>"+esc(b.join("\n"))+"</pre>");continue}
+  let m=ln.match(/^(#{1,6})\s+(.*)/);if(m){out.push(`<h${m[1].length}>${inline(esc(m[2]))}</h${m[1].length}>`);i++;continue}
+  if(/^\s*---+\s*$/.test(ln)){out.push("<hr>");i++;continue}
+  if(/^\|/.test(ln)&&i+1<L.length&&/^\|[\s:|-]+\|?\s*$/.test(L[i+1])){const cells=r=>r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());const h=cells(ln);i+=2;const rows=[];while(i<L.length&&/^\|/.test(L[i]))rows.push(cells(L[i++]));
+   out.push('<div class="tw"><table><tr>'+h.map(c=>`<th>${inline(esc(c))}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+r.map(c=>`<td>${inline(esc(c))}</td>`).join("")+"</tr>").join("")+"</table></div>");continue}
+  if(/^\s*>/.test(ln)){const b=[];while(i<L.length&&/^\s*>/.test(L[i]))b.push(L[i++].replace(/^\s*>\s?/,""));out.push("<blockquote>"+inline(esc(b.join(" ")))+"</blockquote>");continue}
+  if(LI.test(ln)){const ord=/^\s*\d+\./.test(ln),b=[];while(i<L.length&&LI.test(L[i])){b.push(L[i].replace(LI,""));i++}out.push((ord?"<ol>":"<ul>")+b.map(x=>`<li>${inline(esc(x))}</li>`).join("")+(ord?"</ol>":"</ul>"));continue}
+  if(!ln.trim()){i++;continue}
+  const b=[];while(i<L.length&&L[i].trim()&&!/^(#{1,6}\s|```|\||\s*>|\s*---+\s*$)/.test(L[i])&&!LI.test(L[i]))b.push(L[i++]);
+  if(!b.length)b.push(L[i++]);out.push("<p>"+inline(esc(b.join(" ")))+"</p>")}
+ return out.join("\n")}
+
+/* ---------- routing ---------- */
+function go(h){location.hash=h}
+async function route(){
+ const parts=location.hash.replace(/^#\/?/,"").split("?")[0].split("/").filter(Boolean),q=new URLSearchParams(location.hash.split("?")[1]||"");
+ PROJ=(await api("/api/projects")).projects||PROJ;
+ if(!parts.length){cur=null;ph=null;renderNav();return renderHome()}
+ if(parts[0]=="p"&&parts[1]){cur=PROJ.find(p=>p.slug==parts[1]);if(!cur){return go("/")}
+  renderNav();
+  if(parts[2]){const k=parts[2];if(!ph||ph.key!=k||ph.slug!=cur.slug){ph=await api(`/api/p/${cur.slug}/phase/${k}`);ph.slug=cur.slug;selId=null;openSet=new Set()}
+   index();if(q.get("s")){for(const id in NM){if(NM[id].session==q.get("s"))openSet.add(id)}}
+   return renderPhase()}
+  ph=null;return renderProject()}
+ go("/")}
+window.addEventListener("hashchange",route);
+
+/* ---------- nav and crumbs ---------- */
+function renderNav(){
+ $("nav").innerHTML=`<div class="brand">ADDIE tracker<small>Bulb learning journeys</small></div>
+ <button class="nitem ${cur?"":"on"}" data-act="home"><b>All projects</b><span class="small mut">${PROJ.length} in progress</span></button><div class="navh">Projects</div>`+
+ PROJ.map(p=>`<button class="nitem ${cur&&cur.slug==p.slug?"on":""}" data-act="project" data-slug="${esc(p.slug)}"><b>${esc(p.title)}</b><div class="nrow">${bar(p.overall)}<small>${p.overall}%</small></div></button>`).join("")+
+ `<div class="legend"><div class="navh" style="padding:0 0 6px">Colours</div>${["todo","draft","review","done","stale","legacy"].map(k=>`<div><span class="dot" style="--c:${COL[k]}"></span>${LAB[k]}</div>`).join("")}<div class="small" style="margin-top:6px">Rings: grey none, amber under 60%, blue under 99%, green complete.</div></div>`}
+function crumbs(...a){$("crumbs").innerHTML=a.map((x,i)=>i<a.length-1?`<button data-act="${x[1]}" data-slug="${esc(x[2]||"")}">${esc(x[0])}</button><span>/</span>`:`<b>${esc(x[0])}</b>`).join("")}
+
+/* ---------- home ---------- */
+function renderHome(){crumbs(["Projects"]);
+ $("page").innerHTML=`<h1>Projects</h1><p class="mut" style="margin:0 0 20px">${PROJ.length} learning journey${PROJ.length==1?"":"s"}. Open one to see its five ADDIE phases.</p>
+ <div class="grid">${PROJ.map(p=>`<button class="pcard" data-act="project" data-slug="${esc(p.slug)}"><h3>${esc(p.title)}</h3><p>${esc(p.audience||"")}</p>
+  <div class="minis">${(p.phases||[]).map(x=>`<div class="mini">${ring(x.pct,40,x.letter)}<div style="margin-top:3px">${x.pct}%</div></div>`).join("")}</div>
+  <div class="nrow">${bar(p.overall)}<small>${p.overall}% overall</small></div>
+  <div class="stats"><span>${(p.sessions||[]).length} session${(p.sessions||[]).length==1?"":"s"}</span><span>${p.open_comments||0} open comments</span>${p.stale?`<span class="chip red">${p.stale} out of date</span>`:""}<span>${p.updated?"updated "+esc(p.updated):""}</span></div></button>`).join("")}</div>`}
+
+/* ---------- project: the five letters ---------- */
+function renderProject(){const p=cur;crumbs(["Projects","home"],[p.title]);
+ const cells=s=>["design","develop","implement","evaluate"].map(k=>{const c=(p.matrix[s.id]||{})[k]||{pct:0,state:"todo"};return `<td class="c"><button class="cell" data-act="phase" data-slug="${esc(p.slug)}" data-phase="${k}" data-s="${esc(s.id)}"><span class="dot" style="--c:${ringColor(c.pct)}"></span>${c.pct}%</button></td>`}).join("");
+ $("page").innerHTML=`<h1>${esc(p.title)}</h1><div class="mut">${esc(p.audience||"")}</div><div style="margin-top:8px">${p.overlay?`<span class="chip">industry: ${esc(p.overlay)}</span> `:""}<span class="chip">${p.sessions.length} session${p.sessions.length==1?"":"s"}</span> <span class="chip">${p.overall}% overall</span>${p.updated?` <span class="chip">updated ${esc(p.updated)}</span>`:""}</div>
+ <div class="addie">${p.phases.map(x=>`<button class="letter" data-act="phase" data-slug="${esc(p.slug)}" data-phase="${x.key}">${ring(x.pct,132,x.letter)}<b>${esc(x.name)}</b><small>${x.pct}% complete</small>
+  <div class="badges">${x.discuss?`<span class="chip blue">${x.discuss} to discuss</span>`:""}${x.stale?`<span class="chip red">${x.stale} out of date</span>`:""}</div></button>`).join("")}</div>
+ <div class="card" style="margin-bottom:16px"><h2>Sessions across the phases</h2><table><tr><th>Session</th><th class="c">Design</th><th class="c">Develop</th><th class="c">Implement</th><th class="c">Evaluate</th></tr>
+  ${p.sessions.map(s=>`<tr><td><b>${esc(s.title)}</b><div class="small mut">${esc(s.id)} · ${s.budget} min</div></td>${cells(s)}</tr>`).join("")}</table></div>
+ ${p.journey_comments.length?`<details class="card log" style="margin-bottom:16px"><summary>Journey-wide log (${p.journey_comments.length})</summary><div>${p.journey_comments.map(c=>`<div class="c">${esc(c.body)}</div>`).join("")}</div></details>`:""}
+ <details class="card"><summary>How completion is counted</summary><div class="mut"><p>Each piece of work counts by its state: approved 100%, in review 75%, draft 40%, out of date 50%, built with the earlier method 25%, not started 0%. A phase is the average of its parts. The overall figure is the average of the five phases.</p>
+ <p>States come from the files: the status in each file's front matter, the blueprint status column, whether the screen still matches its page-list line, and what is published in the training app. Where no approval is written in a file, the work shows as in review.</p></div></details>`}
+
+/* ---------- phase ---------- */
+function index(){NM={};const walk=(a,par)=>a.forEach(n=>{n._par=par;NM[n.id]=n;if(n.children)walk(n.children,n.id)});walk(ph.tree,null)}
+function tabs(){return `<div class="tabs">${cur.phases.map(x=>`<button class="tab ${ph&&ph.key==x.key?"on":""}" data-act="phase" data-slug="${esc(cur.slug)}" data-phase="${x.key}">${ring(x.pct,34,x.letter)}${esc(x.name)}</button>`).join("")}</div>`}
+function renderPhase(){crumbs(["Projects","home"],[cur.title,"project",cur.slug],[ph.name]);
+ $("page").innerHTML=`${tabs()}<div class="ph-head">${ring(ph.pct,84,ph.letter)}<div><h1>${esc(ph.name)} <span class="mut" style="font-weight:400">${ph.pct}%</span></h1><p>${esc(ph.blurb)}</p></div></div>
+ <div class="card disc" id="disc"></div><div class="work"><div class="card tree" id="tree"></div><div class="card viewer" id="viewer"></div></div>
+ <details class="card log" style="margin-top:16px"><summary>Feedback log (${ph.comments.length} open)</summary><div>${ph.comments.length?ph.comments.map(c=>`<div class="c"><span class="chip">${esc(c.level)}</span> <b>${esc(c.target)}</b> ${c.late?'<span class="chip red">late</span>':""}<div class="mut" style="margin-top:2px">${esc(c.body)}</div></div>`).join(""):'<p class="mut">None open.</p>'}</div></details>`;
+ renderDisc();renderTree();
+ if(selId&&NM[selId])showNode(NM[selId]);else $("viewer").innerHTML=`<div class="empty">Pick an item in the list to read it. Sessions open into steps, steps into pages, pages into their full content.</div>`}
+function renderDisc(){const d=ph.discuss,n=showAll?d.length:6;
+ $("disc").innerHTML=`<h2>To discuss <span class="mut" style="font-weight:400">${d.length}</span></h2>`+(d.length?d.slice(0,n).map(x=>`<div class="row"><div class="k">${KIND[x.kind]||x.kind}</div><div class="t">${x.session?`<span class="chip">${esc(sessTitle(x.session))}</span> `:""}${x.ref?`<button data-act="ref" data-ref="${esc(x.ref)}">${esc(x.text)}</button>`:esc(x.text)}</div></div>`).join("")+(d.length>6?`<button class="btn alt" style="margin-top:8px" data-act="more">${showAll?"Show fewer":"Show all "+d.length}</button>`:""):`<p class="mut" style="margin:0">Nothing waiting on a decision in this phase.</p>`)}
+function renderTree(){const row=(n,depth)=>{const kids=n.children&&n.children.length,open=openSet.has(n.id);
+  return `<button class="trow ${selId==n.id?"sel":""}" data-act="node" data-id="${esc(n.id)}"><span class="chev">${kids?(open?"▾":"▸"):""}</span><span class="dot" style="--c:${COL[n.state]||COL.todo}"></span>
+   <span class="tl"><div>${esc(n.label)}</div>${n.meta?`<small>${esc(n.meta)}</small>`:""}</span>${n.pct!=null&&kids?`<span class="tpct">${n.pct}%</span>`:""}</button>`+(kids&&open?`<div class="kids">${n.children.map(c=>row(c,depth+1)).join("")}</div>`:"")};
+ $("tree").innerHTML=ph.tree.map(n=>row(n,0)).join("")||'<div class="empty">Nothing here yet.</div>'}
+function overview(n){const kids=n.children||[];
+ return `<div class="vb"><p class="mut">${n.pct!=null?`${n.pct}% complete. `:""}${n.meta?esc(n.meta)+".":""}</p>${kids.length?`<div class="tw"><table><tr><th>Item</th><th>State</th><th>Note</th></tr>${kids.map(k=>`<tr><td><button class="nitem" style="padding:0" data-act="node" data-id="${esc(k.id)}">${esc(k.label)}</button></td><td><span class="chip s" style="--c:${COL[k.state]||COL.todo}">${LAB[k.state]||k.state}</span></td><td class="mut">${esc(k.meta||"")}${k.pct!=null&&k.children?` ${k.pct}%`:""}</td></tr>`).join("")}</table></div>`:'<p class="mut">No further detail.</p>'}</div>`}
+async function showNode(n){selId=n.id;renderTree();
+ const head=`<div class="vh"><h2>${esc(n.label)}</h2><span class="chip s" style="--c:${COL[n.state]||COL.todo}">${LAB[n.state]||n.state}</span> ${(n.chips||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join(" ")}${n.session?` <span class="chip">${esc(n.session)}</span>`:""}</div>`;
+ const foot=n.comment?commentForm(n.comment):"";
+ if(!n.ref){$("viewer").innerHTML=head+overview(n)+foot;return bindCf()}
+ $("viewer").innerHTML=head+`<div class="vb mut">Loading…</div>`;await loadRef(n.ref,head,foot,n)}
+async function loadRef(ref,head,foot,n){const v=await api(`/api/p/${cur.slug}/view?ref=${encodeURIComponent(ref)}`);
+ const el=$("viewer");if(!el)return;
+ if(!head){head=`<div class="vh"><h2>${esc(v.title||ref)}</h2></div>`;foot=""}
+ if(v.error){el.innerHTML=head+`<div class="vb mut">${esc(v.error)}</div>`;return}
+ const kids=n&&n.children&&n.children.length?`<div class="vb" style="border-top:1px solid var(--line)"><h3 style="margin-top:4px">Inside this item</h3>${overview(n).replace('<div class="vb">',"<div>")}</div>`:"";
  let body="";
- if(ksel=="ALL"){
-  body=`<div class="card"><b>How confident are we on content?</b><table><tr><th>Question</th><th>Confidence</th><th>Basis</th></tr>${cov.confidence.map(c=>`<tr><td>${esc(c.question)}</td><td><b>${esc(c.level)}</b></td><td>${esc(c.basis)}</td></tr>`).join("")}</table></div>`+
-   `<div class="card"><b>All gaps</b>${gapTable(cov.gaps)}</div>`+
-   ((cov.cross_cutting_readiness||[]).length?`<div class="card"><b>Cross-cutting</b>${readTable(cov.cross_cutting_readiness)}</div>`:"");
- }else{
-  body=`<div class="card"><h3 style="margin:0 0 6px">${esc(ksel)} · ${esc(s.title)} — topic relevance by role</h3><small style="color:var(--mut)">H central · M useful · L rarely. ${roles.map(r=>r+" = "+esc(cov.roles[r])).join(" · ")}</small>
-   <table><tr><th>Topic</th>${roles.map(r=>`<th class="c">${r}</th>`).join("")}<th>Priority</th><th>Why</th></tr>${s.topics.map(t=>`<tr><td>${esc(t.name)}</td>${roles.map(r=>`<td class="c ${esc(t.relevance[r])}">${esc(t.relevance[r])}</td>`).join("")}<td><span class="pill ${/core/i.test(t.priority)?"core":/unplanned/i.test(t.priority)?"unplanned":""}">${esc(t.priority)}</span></td><td><small>${esc(t.why)}</small></td></tr>`).join("")}</table></div>`+
-   `<div class="card"><b>KB readiness</b> <small style="color:var(--mut)">${dot("full")} covered ${dot("partial")} partly ${dot("missing")} missing (facts, evidence, currency, company fit drive the %; examples and assessment come later)</small>${readTable(s.readiness)}</div>`+
-   `<div class="card"><b>Gaps affecting ${esc(ksel)}</b>${gapTable(gapsFor(ksel))}</div>`+
-   `<div class="card"><b>Source note</b> ${s.note?`<button class="link" onclick="openNote('${esc(s.note)}')">${esc(s.note)}</button>`:""} <button class="link" onclick="openNote('${esc((cov.source_note||"relevance_and_gaps.md"))}')">${esc(cov.source_note||"relevance_and_gaps.md")}</button>${knote?`<pre class="note">${esc(knote.text)}</pre>`:""}</div>`;
- }
- $("kbview").innerHTML=`<div class="sp">${pills}</div>`+body;
-}
-function readTable(rows){return rows.length?`<table><tr><th>Topic</th><th class="c">Facts</th><th class="c">Evidence</th><th class="c">Examples</th><th class="c">Currency</th><th class="c">Company fit</th><th class="c">Assess.</th><th>Main gap</th></tr>${rows.map(r=>`<tr><td>${esc(r.topic)}</td>${["facts","evidence","examples","currency","company_fit","assessment"].map(k=>`<td class="c">${dot(r[k])}</td>`).join("")}<td><small>${esc(r.gap)}</small></td></tr>`).join("")}</table>`:"<p style='color:var(--mut)'>No readiness rows.</p>"}
-function gapTable(g){return g.length?`<table><tr><th>#</th><th>Gap</th><th>Impact</th><th>How to close</th><th>Who</th><th></th></tr>${g.map(x=>`<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.gap)}${x.design_changing?` <span class="pill stale">design-changing</span>`:""}${x.status?` <span class="pill ${x.status=="closed"?"approved":x.status=="open"?"":"stale"}">${esc(x.status)}</span>`:""}${x.progress?`<br><small style="color:var(--mut)">${esc(x.progress)}</small>`:""}</td><td><small>${esc(x.impact)}</small></td><td><small>${esc(x.close)}</small></td><td>${esc(x.owner)}</td><td><button class="link" onclick="pick('design_option','KB-${esc(x.id)}')">comment</button></td></tr>`).join("")}</table>`:"<p style='color:var(--mut)'>None for this session.</p>"}
-$("tab_plan").onclick=()=>setView("plan");$("tab_kb").onclick=()=>setView("kb");
-function pick(l,t){$("level").value=l;$("target").value=t;$("body").focus()}
-$("onlyopen").onchange=render;
-$("add").onclick=async()=>{const r=await api("/api/comment",{level:$("level").value,target_id:$("target").value,format:$("format").value,body:$("body").value,late:$("late").checked,author:"reviewer"});
- if(r.error)return alert(r.error);$("body").value="";load()};
-$("cascade").onclick=async()=>{const t=$("targets").value.split(",").map(x=>x.trim()).filter(Boolean);
- const r=await api("/api/cascade",{from:$("from").value,targets:t});$("cres").textContent=r.error||JSON.stringify(r);load()};
-load();
+ if(v.kind=="html"){el.innerHTML=head+`<div class="vb"><div class="small mut" style="margin:8px 0">${esc(v.path||"")} · as it appears in the training app</div><iframe class="pub" sandbox></iframe></div>`+kids+foot;
+  el.querySelector("iframe").srcdoc=`<style>body{font:15px/1.55 system-ui,sans-serif;color:#111;padding:20px;max-width:760px}img{max-width:100%}</style>`+v.text}
+ else if(v.kind=="kbcov"){kbData=kbData&&kbData.slug==cur.slug?kbData:Object.assign(await api(`/api/p/${cur.slug}/kb`),{slug:cur.slug});el.innerHTML=head+`<div class="vb">${kbCov(kbData)}</div>`+foot}
+ else{const meta=v.meta||{};const keys=["status","content_rev","rev","interaction_type","screen_duration_min","session_id","updated"].filter(k=>meta[k]);
+  body=`<div class="vb">${keys.length?`<div style="margin:8px 0">${keys.map(k=>`<span class="chip">${esc(k.replace(/_/g," "))}: ${esc(meta[k])}</span>`).join(" ")}</div>`:""}${v.path?`<div class="small mut" style="margin-bottom:6px">${esc(v.path)}</div>`:""}${md(v.text||"")}</div>`;
+  el.innerHTML=head+body+kids+foot}
+ bindCf()}
+function commentForm(c){return `<div class="cf"><div class="small mut" style="margin-bottom:4px">Add a comment on this item. It is saved to the project's feedback log.</div>
+ <div class="two"><select id="cflevel">${["screen","topic","session","screen_plan","design_option","analysis","journey","implement","evaluate"].map(l=>`<option ${l==c.level?"selected":""}>${l}</option>`).join("")}</select><input id="cftarget" value="${esc(c.target)}"></div>
+ <textarea id="cfbody" rows="3" placeholder="What should change, or what needs a decision?"></textarea><label class="small"><input type="checkbox" id="cflate" style="width:auto"> Late feedback (item already approved or taught)</label>
+ <div style="margin-top:6px"><button class="btn" data-act="addcmt">Add comment</button> <span id="cfmsg" class="small mut"></span></div></div>`}
+function bindCf(){}
+async function addComment(){const body=$("cfbody").value.trim();if(!body)return;
+ const r=await api("/api/comment",{slug:cur.slug,level:$("cflevel").value,target_id:$("cftarget").value,format:"quick_note",body,late:$("cflate").checked,author:"reviewer"});
+ if(r.error){$("cfmsg").textContent=r.error;return}
+ $("cfbody").value="";$("cfmsg").textContent="Saved.";const k=ph.key;ph=await api(`/api/p/${cur.slug}/phase/${k}`);ph.slug=cur.slug;index();PROJ=(await api("/api/projects")).projects;cur=PROJ.find(p=>p.slug==cur.slug);renderNav();
+ const keep=$("cfmsg");renderDisc();renderTree();document.querySelector("details.log summary").textContent=`Feedback log (${ph.comments.length} open)`}
+
+/* ---------- knowledge base coverage (ported) ---------- */
+const DOT={full:"Covered",partial:"Partly",missing:"Missing",na:"n/a"};
+const dotk=v=>v=="na"?"–":`<span class="d ${v}" title="${DOT[v]||v}"></span>`;
+function readTable(rows){return rows.length?`<div class="tw"><table><tr><th>Topic</th><th class="c">Facts</th><th class="c">Evidence</th><th class="c">Examples</th><th class="c">Currency</th><th class="c">Company fit</th><th class="c">Assess.</th><th>Main gap</th></tr>${rows.map(r=>`<tr><td>${esc(r.topic)}</td>${["facts","evidence","examples","currency","company_fit","assessment"].map(k=>`<td class="c">${dotk(r[k])}</td>`).join("")}<td><small>${esc(r.gap)}</small></td></tr>`).join("")}</table></div>`:'<p class="mut">No readiness rows.</p>'}
+function gapTable(g){return g.length?`<div class="tw"><table><tr><th>#</th><th>Gap</th><th>Impact</th><th>How to close</th><th>Who</th></tr>${g.map(x=>`<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.gap)}${x.design_changing?` <span class="chip red">design-changing</span>`:""}${x.status?` <span class="chip">${esc(x.status)}</span>`:""}${x.progress?`<br><small class="mut">${esc(x.progress)}</small>`:""}</td><td><small>${esc(x.impact)}</small></td><td><small>${esc(x.close)}</small></td><td>${esc(x.owner)}</td></tr>`).join("")}</table></div>`:'<p class="mut">None for this session.</p>'}
+function kbCov(kb){const cov=kb.coverage;if(!cov)return`<p class="mut">No <code>kb/coverage.yaml</code> yet.${kb.error?" "+esc(kb.error):""}</p>`;
+ const ids=Object.keys(cov.sessions);if(!ksel||(ksel!="ALL"&&!cov.sessions[ksel]))ksel=ids[0];const roles=Object.keys(cov.roles);const gapsFor=id=>cov.gaps.filter(g=>g.sessions.includes(id));
+ const pills=ids.map(id=>{const x=cov.sessions[id],pct=x.readiness_pct,g=gapsFor(id).filter(z=>z.design_changing).length;return `<button class="${id==ksel?"on":""}" data-act="kbsel" data-id="${esc(id)}"><b>${esc(id)}</b> ${esc(x.title)}<div class="nrow">${bar(pct||0)}</div><small class="mut">${pct==null?"no data":pct+"% ready"}${g?` · ${g} design-changing gap${g>1?"s":""}`:""}</small></button>`}).join("")+`<button class="${ksel=="ALL"?"on":""}" data-act="kbsel" data-id="ALL"><b>All</b> Confidence and gaps</button>`;
+ let body="";
+ if(ksel=="ALL"){body=`<h3>How confident are we on content?</h3><div class="tw"><table><tr><th>Question</th><th>Confidence</th><th>Basis</th></tr>${cov.confidence.map(c=>`<tr><td>${esc(c.question)}</td><td><b>${esc(c.level)}</b></td><td>${esc(c.basis)}</td></tr>`).join("")}</table></div><h3>All gaps</h3>${gapTable(cov.gaps)}`+((cov.cross_cutting_readiness||[]).length?`<h3>Cross-cutting</h3>${readTable(cov.cross_cutting_readiness)}`:"")}
+ else{const s=cov.sessions[ksel];body=`<h3>${esc(s.title)}: topic relevance by role</h3><p class="small mut">H central · M useful · L rarely. ${roles.map(r=>r+" = "+esc(cov.roles[r])).join(" · ")}</p><div class="tw"><table><tr><th>Topic</th>${roles.map(r=>`<th class="c">${esc(r)}</th>`).join("")}<th>Priority</th><th>Why</th></tr>${s.topics.map(t=>`<tr><td>${esc(t.name)}</td>${roles.map(r=>`<td class="c ${esc(t.relevance[r])}">${esc(t.relevance[r])}</td>`).join("")}<td>${esc(t.priority)}</td><td><small>${esc(t.why)}</small></td></tr>`).join("")}</table></div><h3>Readiness</h3><p class="small mut">Facts, evidence, currency and company fit drive the percentage.</p>${readTable(s.readiness)}<h3>Gaps affecting this session</h3>${gapTable(gapsFor(ksel))}`}
+ return `<div class="sp" style="margin-top:10px">${pills}</div>${body}`}
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act;
+ if(a=="home")go("/");
+ else if(a=="project")go(`/p/${t.dataset.slug}`);
+ else if(a=="phase")go(`/p/${t.dataset.slug}/${t.dataset.phase}${t.dataset.s?"?s="+t.dataset.s:""}`);
+ else if(a=="node"){const n=NM[t.dataset.id];if(!n)return;if(n.children&&n.children.length){if(openSet.has(n.id)&&selId==n.id)openSet.delete(n.id);else openSet.add(n.id)}showNode(n)}
+ else if(a=="more"){showAll=!showAll;renderDisc()}
+ else if(a=="ref"){selId=null;renderTree();$("viewer").innerHTML=`<div class="vb mut">Loading…</div>`;loadRef(t.dataset.ref,null,"",null)}
+ else if(a=="kbsel"){ksel=t.dataset.id;const n=NM[selId];$("viewer").querySelector(".vb").innerHTML=kbCov(kbData)}
+ else if(a=="addcmt")addComment()});
+route();
 </script></body></html>
