@@ -9,7 +9,7 @@ Multi-surface learning system: trainers run upskilling sessions for different le
 | `.claude/skills/` | ADDIE skills, repo-wide (run Claude Code from the repo root) |
 | `scripts/` | `sync_addie.py`, `validate_journey.py`, `export_web.py`, `init_ui.py` |
 | `style/` | Shared learning principles and interaction primitives |
-| `journeys/<slug>/` | One authoring workspace per pathway: analysis, blueprint, screens, reviews, history, |
+| `journeys/<slug>/` | One authoring workspace per pathway: analysis, blueprint, screens, reviews, history, and a local `tracker/` |
 | `apps/training/` | Training web app (trainer, learner, display surfaces); published pathways live in `apps/training/content/pathways/<slug>/`, written only by `addie-publish` |
 | `packages/content-schema/` | Zod `JourneySchema`: contract between the skills and the apps |
 | `docs/prd/` | Product requirement docs, one per product |
@@ -17,7 +17,7 @@ Multi-surface learning system: trainers run upskilling sessions for different le
 ## ADDIE flow
 
 `init-addie-journey` → `addie-analyze` → `addie-design` → `addie-develop` → `addie-implement` → `addie-evaluate`.
-Each journey is self-contained under `journeys/<slug>/`. `init-addie-journey` pastes the tracker (a single HTML page plus a tiny local server) into `tools/tracker/`; run `python3 tools/tracker/serve.py`. The tracker shows every journey under `journeys/`: an overview of all projects, the five ADDIE phases per project, and, per phase, the elements that stage records, each with a Validate action for the owner.
+Each journey is self-contained under `journeys/<slug>/`. `init-addie-journey` pastes the tracker (a single HTML page plus a tiny local server) into `journeys/<slug>/tracker/`; run `python3 journeys/<slug>/tracker/serve.py`. The tracker shows every journey under `journeys/`: an overview of all projects, the five ADDIE phases per project, and, per phase, the elements that stage records, each with a Validate action for the owner.
 Original kit notes: `docs/addie-kit-readme.md`.
 
 ## Training app surfaces
