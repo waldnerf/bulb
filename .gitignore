@@ -8,8 +8,6 @@ dist/
 __pycache__/
 .venv/
 
-# Generated per-journey tracker copies (source of truth: .claude/skills/init-addie-journey/templates/tracker/)
-journeys/*/tracker/
 
 # Downloaded third-party reports (copyright); keep local
 journeys/*/kb/reports/*
