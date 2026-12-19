@@ -55,7 +55,7 @@ PHASE_LEVELS = {
 PHASE_BLURB = {
     "analyze": "The analysis file: topic, audience and its maturity, constraints, goals, learning need and hypotheses, objectives and the hand-off to design. Each element below is what the file records; the owner validates it.",
     "design": "Decided in this order: the research brief, then the course structure (sessions, titles, goals, budgets), then for each session its frame (goal, skills, outcomes, assessment), the method trail (concept map to visuals) and last the blueprint rows. A session waits until the structure is validated.",
-    "develop": "Built from the approved blueprint rows, in order: page list, screens, attendee text, then interactions, graphics and the trainer screen. The screens, checked against the approved page list: attendee text, interactions, graphics on the audience side; speaker notes, engagement figures, deep dives and sources on the trainer side.",
+    "develop": "Built from the approved blueprint rows and checked against the approved page list, in order: page list, screens, attendee text, then interactions and graphics on the audience side, and speaker notes, engagement figures, deep dives and sources on the trainer side.",
     "implement": "What is released to learners: screens approved for delivery, pages and interactions published in the training app, the run sheet for the trainer.",
     "evaluate": "What is learned from delivery: evaluation notes, the recalibration thresholds, the simulated panel read, and the real signals a live session will add.",
 }
@@ -1053,7 +1053,7 @@ class Model(Elements):
             self._els[e["id"]] = e
             nd = [n for n in self.needs_of(e["id"]) if n in g]
             e["needs"], e["blocked"] = nd, None
-            if e["valid"] not in ok:
+            if e["valid"] not in ok and e["valid"] != "missing":
                 for n in nd:
                     if g[n]["valid"] not in ok:
                         e["blocked"] = {"id": n, "label": g[n]["label"], "phase": n.split(":")[0], "session": g[n].get("session")}
